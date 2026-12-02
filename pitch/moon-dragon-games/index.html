@@ -109,7 +109,9 @@ nav .wrap{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);fle
 /* crew cards */
 .crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;margin-top:30px}
 .crew .tcg{flex:none;margin:0;width:100%;--r:0deg;cursor:default;transform:perspective(800px) rotateX(var(--cx,0deg)) rotateY(var(--cy,0deg))}
-.crew .tcg .art{min-height:130px;position:relative}
+.crew .tcg .art{min-height:170px;position:relative}
+.crew .tcg .art .crewph{object-position:50% 25%}
+.crew .tcg .art .rar{z-index:2}
 .crew .tcg .art .mono{font-family:Yellowtail,cursive;font-size:54px;color:var(--ink);text-shadow:0 0 20px rgba(111,184,255,.6)}
 .rar{position:absolute;top:8px;right:8px;font-size:11px;font-weight:800;background:var(--moonb);color:#fff;border-radius:999px;padding:2px 8px}
 .tcg .holo{position:absolute;inset:0;border-radius:14px;pointer-events:none;background:radial-gradient(circle at var(--hx,50%) var(--hy,50%),rgba(255,255,255,.35),transparent 45%);opacity:0;transition:opacity 250ms ease}
@@ -395,11 +397,11 @@ else{for(let k=1;k<7;k++){const d=days[(ti+k)%7],e=(EVENTS[d]||[])[0];if(e){nl.t
 
 /* crew trading cards */
 const CREW=[
-['Michael Brigham','MB','Legendary','Tournament Champion · Judge','Level 1 Magic judge. Champion in BattleTech, Magic and Warhammer 40k. Former tournament warlord for Mage Knight and HeroClix.'],
-['Adam Boucher','AB','Rare','Veteran · Teacher','Retired Army veteran who knows every product on the shelf. Any new player he teaches leaves the table knowing how to play.'],
-['Sarah Boucher','SB','Rare','Ambassador of Fun','Runs charity fundraisers for a children\'s hospital and animal rescues. Also handles parties and celebrations at the lair.'],
-['Princess Lambchop','PL','Mythic','Shop Dog · Daytime Security','Rescued from the Everett Animal Shelter. Greets every adventurer at the door and leads the animal rescue donation drives.']];
-document.getElementById('crewGrid').innerHTML=CREW.map((c,i)=>`<article class="tcg"><div class="in"><div class="nm">${esc(c[0])}</div><div class="art"><span class="mono">${esc(c[1])}</span><span class="rar">${esc(c[2])}</span></div><div class="ty">${esc(c[3])}</div><div class="tx">${esc(c[4])}</div><div class="ft"><span>Moon Dragon crew</span><span>${i+1}/${CREW.length}</span></div></div><div class="holo"></div></article>`).join('');
+['Michael Brigham','MB','https://www.moon-dragon-games.com/resources/me.jpg','Legendary','Tournament Champion · Judge','Level 1 Magic judge. Champion in BattleTech, Magic and Warhammer 40k. Former tournament warlord for Mage Knight and HeroClix.'],
+['Adam Boucher','AB','https://www.moon-dragon-games.com/resources/adam.jpg','Rare','Veteran · Teacher','Retired Army veteran who knows every product on the shelf. Any new player he teaches leaves the table knowing how to play.'],
+['Sarah Boucher','SB','https://www.moon-dragon-games.com/resources/Sarah%20Stitch.jpg','Rare','Ambassador of Fun','Runs charity fundraisers for a children\'s hospital and animal rescues. Also handles parties and celebrations at the lair.'],
+['Princess Lambchop','PL','https://www.moon-dragon-games.com/resources/lamby.jpg','Mythic','Shop Dog · Daytime Security','Rescued from the Everett Animal Shelter. Greets every adventurer at the door and leads the animal rescue donation drives.']];
+document.getElementById('crewGrid').innerHTML=CREW.map((c,i)=>`<article class="tcg"><div class="in"><div class="nm">${esc(c[0])}</div><div class="art"><span class="mono">${esc(c[1])}</span><img class="ph crewph" src="${esc(c[2])}" alt="${esc(c[0])}" loading="lazy" onerror="this.remove()"><span class="rar">${esc(c[3])}</span></div><div class="ty">${esc(c[4])}</div><div class="tx">${esc(c[5])}</div><div class="ft"><span>Moon Dragon crew</span><span>${i+1}/${CREW.length}</span></div></div><div class="holo"></div></article>`).join('');
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.querySelectorAll('.crew .tcg').forEach(c=>{
     c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--cy',((x-.5)*12).toFixed(1)+'deg');c.style.setProperty('--cx',((.5-y)*10).toFixed(1)+'deg');c.style.setProperty('--hx',(x*100)+'%');c.style.setProperty('--hy',(y*100)+'%')});

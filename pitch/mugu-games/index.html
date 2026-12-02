@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#070a06">
+<title>MuGu Games Everett</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="MuGu Games: Magic, Pokémon, One Piece, Warhammer and weekly events on Evergreen Way in Everett, WA.">
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: a local game shop that is loud about its community, friendly, no corporate tone
+   IDEA: the shop's event board by the register, lit by the logo's neon stone glow
+   PICTURE: the glowing logo over a stone tabletop, with a live "today at MuGu" card
+   COLOUR and TYPE: brand black, moss stone, logo green accent; Cinzel (from the logo) + Barlow
+   LAYOUT: hero, this week board, tournaments, games, store picks, Discord, visit, footer */
+:root{color-scheme:dark;--bg:#070a06;--stone:#121810;--stone2:#1a2317;--line:#2a3626;--ink:#eef3ea;--mute:#a7b3a1;--g:#7dff3a;--g2:#3fbf18;--glow:0 0 24px rgba(125,255,58,.35);--ease-out:cubic-bezier(0.23,1,0.32,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:20px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.sub{color:var(--mute);max-width:62ch;margin-top:12px}
+button,a.btn,[role=button]{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--stone2);transition:transform 160ms var(--ease-out),background-color 200ms ease,box-shadow 200ms ease;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--g);color:#0b1407;border-color:var(--g);box-shadow:var(--glow)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(7,10,6,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.nav .brand{font-family:Cinzel,serif;font-weight:800;color:var(--g);text-decoration:none;font-size:20px;text-shadow:var(--glow);white-space:nowrap}
+.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--mute);font-weight:600;padding:10px 12px;border-radius:10px;transition:color 200ms ease}
+.nav .btn{min-height:42px;padding:0 16px}
+@media(max-width:760px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+/* hero */
+.hero{position:relative;min-height:min(88svh,820px);display:grid;align-content:center;padding:clamp(28px,5vw,64px) max(5vw,16px);background:
+radial-gradient(60% 50% at 50% 30%,rgba(125,255,58,.16),transparent 70%),
+radial-gradient(120% 80% at 50% 120%,#1d2a18,transparent 60%),
+repeating-linear-gradient(115deg,rgba(255,255,255,.015) 0 2px,transparent 2px 9px),var(--bg);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;width:100%}
+.logo{width:100%;height:auto;display:block;filter:drop-shadow(0 0 30px rgba(125,255,58,.28))}
+.tag{font-size:clamp(18px,2vw,22px);color:var(--ink);margin-top:18px;max-width:34ch}
+.tag b{color:var(--g)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.today{background:linear-gradient(180deg,var(--stone2),var(--stone));border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.today .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px;background:#0c1209;border:1px solid var(--line);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#e5484d}
+.open .dot{background:var(--g);box-shadow:0 0 10px var(--g)}
+.today h3{margin-top:16px;font-size:24px}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.ev .t{color:var(--g);font-weight:700;white-space:nowrap}
+.ev .n{font-weight:700}
+.ev .d{grid-column:2;color:var(--mute);font-size:15px}
+.today .more{display:block;margin-top:10px;color:var(--g);font-weight:700;text-decoration:none}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}}
+/* week board */
+.week{background:var(--stone);border-block:1px solid var(--line)}
+.board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:32px}
+.day{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:200px;display:flex;flex-direction:column;gap:12px}
+.day.now{border-color:var(--g);box-shadow:var(--glow)}
+.day .dn{font-family:Cinzel,serif;font-weight:800;font-size:18px}
+.day .dh{font-size:13px;color:var(--mute);white-space:nowrap}
+.day .item{border-left:3px solid var(--g2);padding-left:10px}
+.day .item b{display:block;font-size:15px;line-height:1.25}
+.day .item span{font-size:13px;color:var(--mute);white-space:nowrap}
+.day .none{font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.board{grid-template-columns:minmax(0,1fr)}.day{min-height:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:start}.day .head{grid-row:span 4}}
+/* tournaments */
+.tgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+.card{background:var(--stone);border:1px solid var(--line);border-radius:18px;padding:24px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.facts div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.facts small{display:block;color:var(--mute);font-size:13px}
+.facts b{font-size:20px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:600;font-size:14px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.r{color:var(--g);font-weight:700}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+/* games */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:28px}
+.game{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px;border-radius:14px;background:var(--stone);border:1px solid var(--line);text-decoration:none;font-weight:700;min-height:64px;transition:transform 160ms var(--ease-out),border-color 200ms ease}
+.game:active{transform:scale(.97)}
+.game span{color:var(--g);font-size:14px;white-space:nowrap}
+/* store picks */
+.shop{background:linear-gradient(180deg,var(--stone),var(--bg))}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.pick{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg);text-decoration:none;display:flex;flex-direction:column;transition:transform 160ms var(--ease-out),border-color 200ms ease}
+.pick:active{transform:scale(.98)}
+.art{aspect-ratio:4/3;display:grid;place-items:center;font-family:Cinzel,serif;font-weight:800;font-size:22px;text-align:center;padding:16px;color:#0b1407}
+.pick .info{padding:14px 16px}
+.pick .info small{color:var(--mute);display:block}
+.pick .info b{display:block;line-height:1.3;margin-top:2px}
+.pick .info span{display:inline-block;margin-top:8px;color:var(--g);font-weight:700;font-size:14px}
+.searchbar{display:flex;gap:10px;margin-top:26px;max-width:640px}
+.searchbar input{flex:1;font:inherit;font-size:16px;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.searchbar input:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media(max-width:900px){.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.picks{grid-template-columns:minmax(0,1fr)}.searchbar{flex-direction:column}}
+/* discord */
+.discord{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:radial-gradient(80% 140% at 100% 0%,rgba(88,101,242,.28),transparent 60%),var(--stone);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,48px)}
+@media(max-width:700px){.discord{grid-template-columns:minmax(0,1fr)}}
+.btn.dc{background:#5865f2;border-color:#5865f2;color:#fff}
+/* visit */
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px}
+.hours td{padding:9px 4px}
+.hours tr.now td{color:var(--g);font-weight:700}
+.addr{font-size:22px;font-weight:700;line-height:1.35}
+.contact{display:grid;gap:8px;margin-top:18px;color:var(--mute)}
+@media(max-width:760px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (hover:hover) and (pointer:fine){
+.btn:hover{background:#24301f}.btn.go:hover{background:#9bff66}.btn.dc:hover{background:#6c78ff}
+.nav nav a:hover{color:var(--g)}
+.game:hover,.pick:hover{border-color:var(--g2);transform:translateY(-2px)}
+}
+.rise{opacity:0;transform:translateY(14px);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out)}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{transform:none;transition:opacity 300ms ease}.game,.pick,.btn{transition:none}}
+
+/* alive layer */
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.logo{animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{filter:drop-shadow(0 0 22px rgba(125,255,58,.22))}50%{filter:drop-shadow(0 0 46px rgba(125,255,58,.5))}}
+.today{position:relative}
+.today::before{content:"";position:absolute;inset:-1px;border-radius:21px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--g) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.next{margin-top:14px;padding:14px;border-radius:14px;background:#0c1209;border:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.next small{color:var(--mute);display:block;font-size:13px}
+.next b{font-size:16px}
+.cd{font-family:Cinzel,serif;font-weight:800;font-size:24px;color:var(--g);text-shadow:var(--glow);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ticker{overflow:hidden;background:var(--g);color:#0b1407;border-block:1px solid var(--g2)}
+.ticker div{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker span{font-family:Cinzel,serif;font-weight:800;font-size:18px;padding:12px 22px;white-space:nowrap}
+.ticker span::after{content:"\2726";margin-left:44px;opacity:.55}
+@keyframes tick{to{transform:translateX(-50%)}}
+.game{position:relative;overflow:hidden;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 30%,var(--stone)) 0%,var(--stone) 62%);border-color:color-mix(in srgb,var(--c) 40%,var(--line))}
+.game::before{content:attr(data-i);position:absolute;right:-6px;bottom:-26px;font-family:Cinzel,serif;font-weight:800;font-size:84px;color:var(--c);opacity:.16;line-height:1;pointer-events:none}
+.game span{position:relative}
+.day .item{border-left-color:var(--c,var(--g2));background:linear-gradient(90deg,color-mix(in srgb,var(--c,#3fbf18) 16%,transparent),transparent);padding:6px 8px 6px 10px;border-radius:0 8px 8px 0}
+.day.now{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 14px rgba(125,255,58,.2)}50%{box-shadow:0 0 30px rgba(125,255,58,.45)}}
+.day.now .dn::after{content:" \00B7 Today";color:var(--g);font-size:13px;font-family:Barlow,sans-serif}
+.art{position:relative;overflow:hidden}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);transform:translateX(-120%);transition:transform 700ms var(--ease-out)}
+.pick:hover .art::after{transform:translateX(120%)}
+@media (prefers-reduced-motion:reduce){.logo,.today::before,.ticker div,.day.now{animation:none}#fx{display:none}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="#top">MuGu Games</a>
+  <nav aria-label="Main"><a href="#events">Events</a><a href="#tournaments">Tournaments</a><a href="#games">Games</a><a href="#shop">Shop</a><a href="#visit">Visit</a></nav>
+  <a class="btn go" href="https://www.mugugames.com/advanced_search">Shop online</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><canvas id="fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <img class="logo" src="logo.webp" alt="MuGu Games" width="1200" height="400">
+      <p class="tag">Everett's home for <b>Magic, Pokémon, One Piece, Warhammer</b> and every game in between. Singles, sealed, minis, paints and a table waiting for you.</p>
+      <div class="ctas">
+        <a class="btn go" href="#events">This week's events</a>
+        <a class="btn" href="https://www.mugugames.com/advanced_search">Search singles</a>
+      </div>
+    </div>
+    <aside class="today" aria-live="polite">
+      <div class="top"><span class="pill" id="status"><i class="dot"></i><span>Checking hours</span></span><span class="pill" id="todayName">Today</span></div>
+      <h3>Today at MuGu</h3>
+      <div id="todayList"></div>
+      <div class="next"><div><small>Next event</small><b id="nextName">Loading</b></div><span class="cd" id="cd"></span></div>
+      <a class="more" href="#events">See the full week</a>
+    </aside>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band week" id="events">
+  <div class="wrap">
+    <h2>Every week at MuGu</h2>
+    <p class="sub">Open play, casual nights and tournaments, seven days a week. Bring your deck or army, or just come learn.</p>
+    <div class="board" id="board"></div>
+  </div>
+</section>
+
+<section class="band" id="tournaments">
+  <div class="wrap">
+    <h2>Modern tournaments, twice a week</h2>
+    <p class="sub">Wednesday Night Modern and Friday Night Modern run the same way, with prizes paid in store credit based on your record.</p>
+    <div class="tgrid">
+      <div class="card rise">
+        <h3>How it works</h3>
+        <div class="facts">
+          <div><small>Format</small><b>Modern</b></div>
+          <div><small>Entry</small><b>$10</b></div>
+          <div><small>Rounds</small><b>Swiss, up to 4</b></div>
+        </div>
+        <p class="note">Wednesdays 7:00 to 10:30 pm. Fridays 7:00 to 10:00 pm. Commander open play every Saturday is free.</p>
+      </div>
+      <div class="card rise">
+        <h3>Prize payout</h3>
+        <table>
+          <thead><tr><th>Record (4 rounds)</th><th class="r">Store credit</th></tr></thead>
+          <tbody><tr><td>4-0-0</td><td class="r">$60</td></tr><tr><td>3-0-1</td><td class="r">$40</td></tr><tr><td>3-1-0</td><td class="r">$20</td></tr><tr><td>2-1-1</td><td class="r">$10</td></tr></tbody>
+        </table>
+        <table>
+          <thead><tr><th>Record (3 rounds)</th><th class="r">Store credit</th></tr></thead>
+          <tbody><tr><td>3-0-0</td><td class="r">$40</td></tr><tr><td>2-0-1</td><td class="r">$20</td></tr><tr><td>2-1-0</td><td class="r">$10</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band week" id="games">
+  <div class="wrap">
+    <h2>Games we carry</h2>
+    <p class="sub">Tap any game to jump straight to it in our online store.</p>
+    <div class="games" id="games-list"></div>
+  </div>
+</section>
+
+<section class="band shop" id="shop">
+  <div class="wrap">
+    <h2>New and coming soon</h2>
+    <p class="sub">Preorders and new arrivals from the shelf. Checkout, stock and pricing live in our online store.</p>
+    <form class="searchbar" id="search" role="search">
+      <input id="q" type="search" placeholder="Search cards, sets or products" aria-label="Search the MuGu store" autocomplete="off">
+      <button class="btn go" type="submit">Search store</button>
+    </form>
+    <div class="picks" id="picks"></div>
+    <p class="note">Sample picks for this demo, taken from the current store.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap discord rise">
+    <div>
+      <h2>Join the MuGu Discord</h2>
+      <p class="sub">Find people to play, ask what's in stock, and hear about events first.</p>
+    </div>
+    <a class="btn dc" href="https://discord.gg/cA9pKbYyFU">Join the server</a>
+  </div>
+</section>
+
+<section class="band week" id="visit">
+  <div class="wrap">
+    <h2>Come play</h2>
+    <div class="vgrid">
+      <div>
+        <p class="addr">5233 Evergreen Way<br>Everett, WA 98203</p>
+        <div class="contact">
+          <span>Call 425-322-4826</span>
+          <span>Email contact@mugugames.com</span>
+        </div>
+        <div class="ctas">
+          <a class="btn go" href="https://www.google.com/maps/search/?api=1&query=MuGu+Games+5233+Evergreen+Way+Everett+WA">Get directions</a>
+          <a class="btn" href="tel:4253224826">Call the shop</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Store hours</h3>
+        <table class="hours"><tbody id="hours"></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 MuGu Games, Everett WA</span>
+  <span>Demo site by Evergreen Digital Co.</span>
+</div></footer>
+
+<script>
+{
+const S='https://www.mugugames.com/advanced_search?search%5Bfuzzy_search%5D=';
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const HOURS=[[12,20],[10,20],[10,20],[10,20],[10,20],[10,22],[11,20]];
+const EVENTS=[
+ {d:0,h:12,c:'#e04b3a',n:'Warhammer 40K Gaming Day',t:'All day',x:'Bring your army. 40K and other tabletop games.'},
+ {d:2,h:17,c:'#4aa3ff',n:'Gundam TCG Night',t:'5:00 pm',x:'Casual constructed, 3-round mini tournament, no buy-in. Check-in at 4:30.'},
+ {d:3,h:19,c:'#b57bff',n:'Wednesday Night Modern',t:'7:00 pm',x:'MTG Modern, $10 entry, Swiss rounds, store credit prizes.'},
+ {d:4,h:16,c:'#ffd23f',n:'Pokémon TCG Open Play',t:'4:00 pm',x:'New or experienced, come learn and play until 8.'},
+ {d:5,h:19,c:'#b57bff',n:'Friday Night Modern',t:'7:00 pm',x:'FNM. MTG Modern, $10 entry, Swiss rounds, store credit prizes.'},
+ {d:6,h:11,c:'#b57bff',n:'Commander Open Play',t:'11:00 am',x:'Casual Commander all day. Free.'},
+ {d:6,h:11,c:'#e0a13a',n:'Sigmar Saturday',t:'11:00 am',x:'Age of Sigmar and other tabletop games.'}
+];
+const GAMES=[['Magic: The Gathering','#b57bff'],['Pokémon TCG','#ffd23f'],['One Piece TCG','#ff5a3c'],['Disney Lorcana','#5ec8ff'],['Star Wars Unlimited','#e8e8e8'],['Gundam','#4aa3ff'],['Riftbound','#3fe0c5'],['Digimon','#ff9a3c'],['Dragon Ball Super','#ff7a1a'],['Yu-Gi-Oh','#d9a441'],['Warhammer 40K','#e04b3a'],['Age of Sigmar','#e0a13a'],['Horus Heresy','#c7c7c7'],['Battletech','#9fb3a0'],['Role-playing games','#c13b5a'],['Board games','#7dff3a'],['Paints and hobby','#ff6fb1'],['Dice and card protection','#8ea6ff']];
+const PICKS=[
+ {c:'One Piece TCG',n:'The Dominance of God Booster Box (OP18)',q:'Dominance of God',bg:'linear-gradient(135deg,#ff5a3c,#ffcf4a)'},
+ {c:'Gundam',n:'Gundam Assemble Expansion Pack 01',q:'Gundam Assemble',bg:'linear-gradient(135deg,#4aa3ff,#d8e6ff)'},
+ {c:'Warhammer',n:'Khazalite Holds High Kyng Valankrom',q:'Khazalite',bg:'linear-gradient(135deg,#c89b4a,#f3dfa8)'},
+ {c:'One Piece TCG',n:'Gift Collection, One Piece Heroines',q:'One Piece Heroines',bg:'linear-gradient(135deg,#ff7ab6,#ffd6ea)'}
+];
+const fmt=h=>{const p=h>=12?'pm':'am';const v=h%12||12;return v+' '+p};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let now;try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=k=>p.find(x=>x.type===k).value;now={d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),h:(+g('hour')%24)+(+g('minute'))/60}}catch(e){const d=new Date();now={d:d.getDay(),h:d.getHours()+d.getMinutes()/60}}
+const [o,c]=HOURS[now.d];const isOpen=now.h>=o&&now.h<c;
+const st=document.getElementById('status');
+st.classList.toggle('open',isOpen);
+st.querySelector('span').textContent=isOpen?'Open until '+fmt(c):(now.h<o?'Opens at '+fmt(o):'Closed now');
+document.getElementById('todayName').textContent=DAYS[now.d];
+const today=EVENTS.filter(e=>e.d===now.d);
+document.getElementById('todayList').innerHTML=today.length?today.map(e=>`<div class="ev"><span class="t">${esc(e.t)}</span><span class="n">${esc(e.n)}</span><span class="d">${esc(e.x)}</span></div>`).join(''):`<div class="ev"><span class="t">${fmt(o)}</span><span class="n">Open tables and shopping</span><span class="d">No scheduled event today. Come browse, trade or grab a table.</span></div>`;
+const order=[1,2,3,4,5,6,0];
+document.getElementById('board').innerHTML=order.map(d=>{const ev=EVENTS.filter(e=>e.d===d);return `<div class="day rise${d===now.d?' now':''}"><div class="head"><div class="dn">${DAYS[d]}</div><div class="dh">${fmt(HOURS[d][0])} to ${fmt(HOURS[d][1])}</div></div>${ev.length?ev.map(e=>`<div class="item" style="--c:${e.c}"><b>${esc(e.n)}</b><span>${esc(e.t)}</span></div>`).join(''):'<div class="none">Open tables, no scheduled event</div>'}</div>`}).join('');
+document.getElementById('games-list').innerHTML=GAMES.map(([g,c])=>`<a class="game" style="--c:${c}" data-i="${esc(g[0])}" href="${S+encodeURIComponent(g.split(':')[0])}">${esc(g)}<span>Shop</span></a>`).join('');
+document.getElementById('picks').innerHTML=PICKS.map(p=>`<a class="pick rise" href="${S+encodeURIComponent(p.q)}"><div class="art" style="background:${p.bg}">${esc(p.c)}</div><div class="info"><small>${esc(p.c)}</small><b>${esc(p.n)}</b><span>View in store</span></div></a>`).join('');
+document.getElementById('hours').innerHTML=order.map(d=>`<tr${d===now.d?' class="now"':''}><td>${DAYS[d]}</td><td class="r" style="color:inherit;font-weight:inherit">${fmt(HOURS[d][0])} to ${fmt(HOURS[d][1])}</td></tr>`).join('');
+document.getElementById('search').addEventListener('submit',ev=>{ev.preventDefault();const q=document.getElementById('q').value.trim();const a=document.createElement('a');a.href=q?S+encodeURIComponent(q):'https://www.mugugames.com/advanced_search';a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
+
+document.getElementById('tick').innerHTML=[0,1].map(()=>GAMES.map(([g])=>`<span>${esc(g)}</span>`).join('')).join('');
+const wk=now.d*24+now.h;const nx=EVENTS.map(e=>{let t=e.d*24+e.h-wk;if(t<=0)t+=168;return{e,t}}).sort((a,b)=>a.t-b.t)[0];
+document.getElementById('nextName').textContent=nx.e.n+', '+DAYS[nx.e.d];
+const cdEl=document.getElementById('cd');const t0=Date.now();
+const tickCd=()=>{const m=Math.max(0,Math.round(nx.t*60-(Date.now()-t0)/60000));const d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;cdEl.textContent=m<=0?'Starting now':(d?d+'d ':'')+h+'h '+String(mm).padStart(2,'0')+'m'};tickCd();setInterval(tickCd,30000);
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,P=[];
+const rs=()=>{W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;P=Array.from({length:Math.min(70,Math.round(W/22))},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.8+.6)*devicePixelRatio,v:(Math.random()*.35+.12)*devicePixelRatio,a:Math.random()*.6+.2,w:Math.random()*6.28}))};
+const ro=new ResizeObserver(rs);ro.observe(cv);
+const mq=matchMedia('(prefers-reduced-motion: reduce)');
+const loop=()=>{if(!mq.matches){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.w+=.02;p.x+=Math.sin(p.w)*.3;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}cx.globalAlpha=p.a*(.6+.4*Math.sin(p.w*2));cx.fillStyle='#7dff3a';cx.shadowColor='#7dff3a';cx.shadowBlur=8*devicePixelRatio;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}requestAnimationFrame(loop)};loop();
+const items=[...document.querySelectorAll('.rise')];
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),(i%6)*55);io.unobserve(e.target)}}),{threshold:.12});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>

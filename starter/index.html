@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Starter Websites for Individuals &amp; Nonprofits, $30/mo | Evergreen Digital</title>
+    <meta name="description" content="A simple, professional website for individuals and nonprofits. Up to 3 pages, hosting and security included, $30 a month. We price match." />
+    <!-- Unlisted page: shared by link only. Not in the nav, sitemap, or search results. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.evergreendigitalco.com/starter/" />
+    <meta property="og:title" content="Starter Websites for Individuals &amp; Nonprofits, $30/mo | Evergreen Digital" />
+    <meta property="og:description" content="A simple, professional website for individuals and nonprofits. Hosting and security included, $30 a month. We price match." />
+    <meta property="og:image" content="https://www.evergreendigitalco.com/assets/og-image.png" />
+    <meta property="og:site_name" content="Evergreen Digital" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <style>
+      .st-who { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-top: var(--space-10); }
+      .st-who__card { background: var(--color-white); border: 1px solid var(--color-border); border-radius: 20px; padding: var(--space-8); }
+      .st-who__card h3 { font-size: 24px; margin: var(--space-2) 0 var(--space-3); }
+      .st-who__card p { color: var(--color-muted); }
+      .st-who__card ul { margin: var(--space-4) 0 0; padding-left: 18px; color: var(--color-muted); line-height: 1.8; }
+      .st-who__emoji { font-size: 32px; }
+
+      .st-plan { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-10); align-items: start; }
+      .st-card { background: var(--color-dark); color: #eaf5ef; border-radius: 24px; padding: clamp(24px, 4vw, 40px); box-shadow: var(--shadow-lg); }
+      .st-card h3 { color: #fff; font-size: 28px; margin: var(--space-2) 0 var(--space-1); }
+      .st-card__tag { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #9fd8b4; }
+      .st-card__price { display: flex; align-items: baseline; gap: 6px; margin: var(--space-5) 0 var(--space-1); }
+      .st-card__price b { font: 800 56px var(--font-display); color: #6ee89a; line-height: 1; }
+      .st-card__price span { color: #b8cfc1; }
+      .st-card__terms { color: #b8cfc1; font-size: 14px; margin-bottom: var(--space-6); }
+      .st-card ul { list-style: none; padding: 0; margin: 0 0 var(--space-6); }
+      .st-card li { padding: 9px 0 9px 26px; border-bottom: 1px solid rgba(255,255,255,.1); position: relative; font-size: 15px; }
+      .st-card li::before { content: "✓"; position: absolute; left: 0; color: #6ee89a; font-weight: 700; }
+      .st-card .btn-primary { width: 100%; justify-content: center; text-align: center; }
+      .st-card__note { font-size: 13px; color: #b8cfc1; margin-top: var(--space-4); }
+
+      .st-match { background: var(--color-white); border: 2px solid var(--color-green); border-radius: 20px; padding: var(--space-8); }
+      .st-match__badge { display: inline-block; background: var(--color-green); color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; }
+      .st-match h3 { font-size: 26px; margin: var(--space-4) 0 var(--space-3); }
+      .st-match p { color: var(--color-muted); }
+      .st-match ol { list-style: decimal; margin: var(--space-4) 0 0; padding-left: 20px; color: var(--color-muted); line-height: 1.8; }
+
+      .st-work { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-top: var(--space-10); }
+      .st-work a { display: block; text-decoration: none; color: inherit; background: var(--color-white); border: 1px solid var(--color-border); border-radius: 18px; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+      .st-work a:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+      .st-work a:active { transform: scale(.98); }
+      .st-work img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+      .st-work span { display: block; padding: var(--space-4) var(--space-5); font-weight: 600; }
+      .st-work small { display: block; font-weight: 400; color: var(--color-muted); }
+
+      .st-link { font-weight: 700; color: var(--color-green); text-decoration: none; border-bottom: 2px solid currentColor; }
+      .st-match ol li { list-style: decimal; }
+
+      @media (max-width: 900px) {
+        .st-who, .st-plan, .st-work { grid-template-columns: 1fr; }
+      }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0JSYKGG8L"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-X0JSYKGG8L", { page_title: "Starter plan (unlisted)" });
+    </script>
+  </head>
+  <body class="lp">
+    <!-- Unlisted Starter plan page (Ultra-Lite). Send the link directly:
+         https://www.evergreendigitalco.com/starter/
+         Kept off the nav, sitemap, and search on purpose. Not linked from the main site. -->
+
+    <nav class="nav" id="main-nav" aria-label="Main navigation">
+      <a href="/" class="nav__logo" aria-label="Evergreen Digital, Home">
+        <img src="/assets/brand/logo.svg" alt="Evergreen Digital" width="160" height="36" />
+      </a>
+      <div class="nav__links">
+        <a href="#who">Who it's for</a>
+        <a href="#plan">The plan</a>
+        <a href="#price-match">Price match</a>
+        <a href="#faq">Questions</a>
+      </div>
+      <div class="nav__actions">
+        <a class="nav__phone" href="tel:+12532545368" aria-label="Call Evergreen Digital at (253) 254-5368">
+          <span aria-hidden="true">📞</span><span class="nav__phone-num">(253) 254-5368</span>
+        </a>
+        <a class="nav__cta" href="/#contact">Book a Free Call →</a>
+      </div>
+    </nav>
+
+    <header class="lp-hero">
+      <div class="section-wrap">
+        <p class="hero__tag">Starter Plan · For individuals &amp; nonprofits</p>
+        <h1 class="lp-hero__h1">A simple, professional website for you or your nonprofit</h1>
+        <p class="lp-hero__intro">You don't need a big budget to have a real website. Our Starter plan gives you a clean site at your own domain, built for you, with hosting, security, and backups handled every month. $30 a month, and we price match.</p>
+        <div class="hero__actions">
+          <a class="btn-primary" href="/#contact">Book a Free Discovery Call →</a>
+          <a class="btn-ghost" href="#plan">See what's included ↓</a>
+        </div>
+        <p class="lp-hero__price">$30/mo · Up to 3 pages · Live in about a week · Local to Snohomish County</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="lp-section" id="who" aria-labelledby="who-h">
+        <div class="section-wrap">
+          <p class="section-label">Who it's for</p>
+          <h2 id="who-h">Built for people and causes, not storefronts</h2>
+          <div class="st-who">
+            <div class="st-who__card">
+              <div class="st-who__emoji" aria-hidden="true">🙋</div>
+              <h3>Individuals</h3>
+              <p>One place online that's yours, at your own name, that you never have to fight with.</p>
+              <ul>
+                <li>Personal and resume sites</li>
+                <li>Artists, photographers, and designers</li>
+                <li>Freelancers and solo creators</li>
+                <li>Side projects and personal brands</li>
+              </ul>
+            </div>
+            <div class="st-who__card">
+              <div class="st-who__emoji" aria-hidden="true">🤝</div>
+              <h3>Nonprofits</h3>
+              <p>Tell people what you do, how to help, and how to reach you, without spending donor money on a big agency.</p>
+              <ul>
+                <li>Registered nonprofits and charities</li>
+                <li>Community groups and clubs</li>
+                <li>Mission, events, and volunteer info</li>
+                <li>A link to your donation page</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section lp-section--tint" id="plan" aria-labelledby="plan-h">
+        <div class="section-wrap st-plan">
+          <div>
+            <p class="section-label">The plan</p>
+            <h2 id="plan-h">Everything you need, nothing you don't</h2>
+            <p class="section-sub">
+              We build it from our proven layouts, write it with you, and launch
+              it. After that we keep it online, fast, and secure every month, so
+              you never think about hosting or updates.
+            </p>
+            <p class="section-sub">
+              Need more later? Move up to our Basic, Growth, or Elite plans any
+              time. Nothing has to be rebuilt.
+            </p>
+            <a class="st-link" href="/#services">See our business plans →</a>
+          </div>
+          <div class="st-card">
+            <p class="st-card__tag">🌱 Starter</p>
+            <h3>A presence that just works</h3>
+            <div class="st-card__price"><b>$30</b><span>/mo</span></div>
+            <p class="st-card__terms">+ $500 one-time setup · 3, 6, or 12-month term</p>
+            <ul>
+              <li>Up to 3 pages, built from our proven layouts</li>
+              <li>Mobile-friendly design</li>
+              <li>Contact form that goes straight to your email</li>
+              <li>Your own domain connected</li>
+              <li>Managed hosting, SSL certificate &amp; renewal</li>
+              <li>Daily backups &amp; uptime monitoring</li>
+              <li>Email support</li>
+              <li>Changes billed per request</li>
+            </ul>
+            <a class="btn-primary" href="/#contact">Get Started →</a>
+            <p class="st-card__note">Split the setup fee into monthly payments over your term with no interest.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="price-match" aria-labelledby="match-h">
+        <div class="section-wrap">
+          <div class="st-match">
+            <span class="st-match__badge">Price match</span>
+            <h3 id="match-h">Found it cheaper? We'll match it.</h3>
+            <p>If another web provider quotes you less for a comparable site, show us the quote and we'll match their price.</p>
+            <ol>
+              <li>Send us the written quote (an email or PDF is fine).</li>
+              <li>We confirm it covers a comparable site and service.</li>
+              <li>You get that price on your Starter plan.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section lp-section--tint" aria-labelledby="work-h">
+        <div class="section-wrap">
+          <p class="section-label">Real examples</p>
+          <h2 id="work-h">Sites we've built on this plan</h2>
+          <div class="st-work">
+            <a href="https://www.sarahdenby.com/" target="_blank" rel="noopener">
+              <img src="/assets/images/work/sarahdenby.webp" alt="Sarah Denby artist portfolio website with a gallery of paintings and sculpture" loading="lazy" width="1280" height="800" />
+              <span>Sarah Denby ↗<small>Painting &amp; sculpture, Mount Vernon</small></span>
+            </a>
+            <a href="https://www.teganrogers.org/" target="_blank" rel="noopener">
+              <img src="/assets/images/work/teganrogers.webp" alt="Tegan Rogers personal portfolio website" loading="lazy" width="1280" height="800" />
+              <span>Tegan Rogers ↗<small>Personal portfolio</small></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="faq" aria-labelledby="faq-h">
+        <div class="section-wrap lp-faq">
+          <p class="section-label">Questions</p>
+          <h2 id="faq-h">Common questions</h2>
+          <details class="lp-faq__item"><summary>Is it really $30 a month?</summary><p>Yes. Starter is $30 a month with a one-time $500 setup and a 3, 6, or 12-month term. That covers the build, hosting, security, backups, and support. Changes after launch are billed only when you ask for them.</p></details>
+          <details class="lp-faq__item"><summary>Who can get this plan?</summary><p>Individuals (personal sites, portfolios, freelancers, creators) and nonprofits. If you run a business, our Basic plan and up are built for that, with SEO, Google Business Profile, and monthly edits.</p></details>
+          <details class="lp-faq__item"><summary>How does the price match work?</summary><p>Send us a written quote from another web provider for a comparable site. Once we confirm it covers similar pages and service, we match the price.</p></details>
+          <details class="lp-faq__item"><summary>How long does it take?</summary><p>Most Starter sites are live in about a week. We do the setup and launch. You review it and tell us what to change.</p></details>
+          <details class="lp-faq__item"><summary>Can I upgrade later?</summary><p>Yes. Move up to Basic, Growth, or Elite any time. Your site carries over, nothing has to be rebuilt.</p></details>
+        </div>
+      </section>
+
+      <section class="lp-cta" aria-label="Book a call">
+        <div class="section-wrap">
+          <h2>Let's get you online.</h2>
+          <p>Free 20-minute call. Tell us what you want your site to do and we'll take it from there. Based in Mill Creek, serving all of Snohomish County.</p>
+          <a class="btn-primary" href="/#contact">Book a Free Call →</a>
+          <p class="lp-cta__phone">Or call or text <a href="tel:+12532545368">(253) 254-5368</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer__brand">
+        <img src="/assets/brand/logo-light.svg" alt="Evergreen Digital" width="130" height="28" />
+      </div>
+      <p class="footer__copy">
+        © 2026 Evergreen Digital LLC · Built for local business.<br />
+        <span class="footer__area">Serving Everett, Mill Creek, Lynnwood, Bothell, Marysville, Edmonds, Snohomish &amp; all of Snohomish County, WA</span>
+      </p>
+      <nav class="footer__links" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/#contact">Contact</a>
+        <a href="/privacy-policy.html">Privacy Policy</a>
+      </nav>
+    </footer>
+
+    <script type="module" src="/js/landing.js"></script>
+  </body>
+</html>

@@ -1,46 +1,7 @@
 /* =============================================================================
-   revamp.css, Nov 2026 story flow: scroll before/after, how it works,
+   revamp.css, Nov 2026 story flow: how it works,
    plan builder, section dots, sticky call-to-action
    ============================================================================= */
-
-/* ── Story: scroll through a real sample site ─────────────────────────────── */
-.story { padding: var(--space-24) 0 0; background: linear-gradient(180deg, var(--color-white), var(--color-off-white)); }
-.story__head { padding-bottom: var(--space-10); }
-
-.ba { height: 300vh; position: relative; }
-.ba--still { height: auto; padding-bottom: var(--space-16); }
-.ba__sticky {
-  position: sticky; top: 88px;
-  height: calc(100vh - 104px); min-height: 520px; max-height: 820px;
-  display: flex; flex-direction: column; gap: var(--space-4);
-  width: min(1120px, 100% - 40px); margin-inline: auto;
-}
-.ba--still .ba__sticky { position: static; height: auto; max-height: none; }
-.ba__frame {
-  flex: 1; min-height: 0; display: flex; flex-direction: column;
-  background: var(--color-dark); border-radius: var(--radius-lg); padding: var(--space-4); box-shadow: var(--shadow-lg);
-}
-.ba__frame .mockup-bar { margin-bottom: var(--space-3); }
-.ba__stage { position: relative; flex: 1; min-height: 340px; border-radius: 10px; overflow: hidden; background: #fff; }
-.ba--still .ba__stage { min-height: 560px; }
-.ba__iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; background: #fff; }
-.ba--still .ba__iframe { pointer-events: auto; }
-
-/* Annotation chips */
-.ba__chips { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin: 0; padding: 0; list-style: none; z-index: 3; }
-.ba__chip {
-  background: rgba(14, 26, 19, 0.92); color: #e9fff1; font: 600 13px/1 var(--font-body); padding: 9px 14px; border-radius: 999px;
-  opacity: 0; transform: translateY(10px) scale(0.96); transition: opacity .4s ease, transform .4s ease; width: fit-content;
-  border: 1px solid rgba(110, 232, 154, 0.4);
-}
-.ba__chip.is-on { opacity: 1; transform: none; }
-
-.ba__caption { display: flex; align-items: center; gap: var(--space-5); padding: 0 var(--space-2); }
-.ba__state { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--color-green-dark); }
-.ba__bar { flex: 1; height: 6px; border-radius: 999px; background: var(--color-border); overflow: hidden; }
-.ba__bar i { display: block; height: 100%; background: var(--color-green); transform-origin: left; transform: scaleX(0); }
-.ba--still .ba__bar { display: none; }
-.ba__next { font-weight: 700; font-size: 14px; color: var(--color-green); text-decoration: none; white-space: nowrap; }
 
 /* ── How it works ─────────────────────────────────────────────────────────── */
 .how { padding: var(--space-24) 0; background: var(--color-off-white); }
@@ -58,7 +19,7 @@
 .builder__grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--space-10); margin-top: var(--space-8); align-items: start; }
 .builder__group { border: 0; padding: 0; margin: 0 0 var(--space-8); }
 .builder__group legend { font-weight: 800; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--color-green-dark); margin-bottom: var(--space-3); padding: 0; }
-.builder__plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.builder__plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .builder__plan input { position: absolute; opacity: 0; pointer-events: none; }
 .builder__plan span { display: block; border: 1.5px solid var(--color-border); border-radius: 14px; padding: 12px 10px; text-align: center; cursor: pointer; transition: all .15s ease; }
 .builder__plan b { display: block; font-size: 15px; }
@@ -128,21 +89,16 @@
   .how__steps::before { display: none; }
 }
 @media (max-width: 700px) {
-  .ba { height: 220vh; }
-  .ba__sticky { top: 72px; height: calc(100vh - 88px); }
   .old__body { grid-template-columns: 1fr; }
   .old__img { height: 70px; }
   .new__cards { grid-template-columns: 1fr; }
   .new__nav span { display: none; }
-  .ba__chips { right: 8px; bottom: 8px; gap: 6px; }
-  .ba__chip { font-size: 12px; padding: 7px 11px; }
-  .ba__next { display: none; }
-  .builder__plans { grid-template-columns: repeat(2, 1fr); }
+  .builder__plans { grid-template-columns: 1fr; }
   .sticky-cta span { display: none; }
   .sticky-cta { padding: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ba__chip, .sticky-cta, .dots__dot { transition: none; }
+  .sticky-cta, .dots__dot { transition: none; }
 }
 
 /* ── Showcase: demo on top at full width, plan underneath ─────────────────── */

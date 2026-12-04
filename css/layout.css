@@ -419,7 +419,7 @@
 /* Four equal columns — one per pricing tier */
 .packages__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-4);
 }
 
@@ -622,9 +622,11 @@
    ============================================================================= */
 
 @media (max-width: 1024px) {
-  /* Collapse 4 package columns to 2×2 grid */
+  /* Stack the 3 package cards on tablets */
   .packages__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin-inline: auto;
   }
 }
 

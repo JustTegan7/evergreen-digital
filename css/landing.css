@@ -336,3 +336,138 @@ a.nav__cta {
   color: var(--color-white);
   font-weight: 600;
 }
+
+/* ── Cost calculator (calcBlock in build-landing-pages.mjs) ─────────────── */
+
+.lp-calc__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.lp-calc__grid > *,
+.lp-calc__card > * {
+  min-width: 0;
+}
+
+.lp-calc__card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+  display: grid;
+  gap: var(--space-5);
+  box-shadow: 0 10px 30px rgba(14, 26, 19, 0.06);
+}
+
+.lp-calc__field {
+  display: grid;
+  gap: var(--space-1);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.lp-calc__field small {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.lp-calc__field input,
+.lp-calc__field select {
+  margin-top: var(--space-1);
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px; /* 16px stops iOS zooming on focus */
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-off-white);
+  color: var(--color-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lp-calc__field input:focus,
+.lp-calc__field select:focus {
+  outline: none;
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 3px var(--color-green-pale);
+}
+
+.lp-calc__results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  background: var(--color-dark);
+  border-radius: var(--radius-sm);
+  padding: var(--space-5);
+}
+
+.lp-calc__stat {
+  display: grid;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.lp-calc__num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-green-glow);
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-calc__label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lp-calc__breakeven {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-green-pale);
+  border-radius: var(--radius-sm);
+  color: var(--color-green-dark);
+  font-weight: 500;
+}
+
+.lp-calc__breakeven:empty {
+  display: none;
+}
+
+.lp-calc__card .btn-primary {
+  justify-self: start;
+}
+
+.lp-calc__card .btn-primary:active {
+  transform: scale(0.97);
+}
+
+.lp-calc__fine {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 900px) {
+  .lp-calc__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}
+
+@media (max-width: 520px) {
+  .lp-calc__card {
+    padding: var(--space-5);
+  }
+  .lp-calc__results {
+    grid-template-columns: 1fr;
+  }
+  .lp-calc__card .btn-primary {
+    justify-self: stretch;
+    text-align: center;
+  }
+}

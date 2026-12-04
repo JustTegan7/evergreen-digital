@@ -278,6 +278,42 @@ const PAGES = [
       FAQ_LOCAL("Edmonds"),
     ],
   },
+  {
+    slug: "game-store-websites-everett",
+    niche: "Game & Hobby Stores",
+    nicheShort: "game store",
+    city: "Everett",
+    showcase: "game-store",
+    plan: "Growth",
+    calculator: true,
+    title: "Game Store & Card Shop Websites in Everett, WA | Evergreen Digital",
+    description:
+      "Websites for game stores, card shops, and hobby shops in Everett and Snohomish County. Event calendars with RSVPs, trade-in pages, and local SEO. Free cost calculator. From $50/mo.",
+    h1: "Websites for game stores and card shops in Everett",
+    intro:
+      "Game stores run on regulars. People find you when they search for a Friday night tournament, a place to sell their cards, or somewhere to play on the weekend. If your events, hours, and trade-in info aren't easy to find online, they end up at another shop. We build game store sites around getting those players through your door.",
+    problemsHeading: "Where game store websites lose players",
+    problems: [
+      ["Events are buried on Facebook", "Players search \"Magic tournament near me\" or \"Pokemon league Everett.\" If your schedule only lives in a Facebook post, Google can't show it and new players never find you."],
+      ["Nobody knows you buy and trade", "Trade-ins bring in some of your best inventory and new customers. A clear page explaining what you buy and how it works turns searches into walk-ins."],
+      ["Hours and stock questions go to the phone", "When the site doesn't answer basic questions, people call during your busiest hours or just don't come. A clean site answers them before they ask."],
+    ],
+    includes: [
+      "Event calendar with online RSVPs for tournaments and game nights",
+      "Buy, sell, and trade-in page that explains how it works",
+      "Featured products and new arrivals",
+      "Hours, directions, and parking info that's easy to find on a phone",
+      "Helcim card readers and POS on Growth and Elite",
+      "Local SEO for Everett and nearby cities",
+    ],
+    faqs: [
+      { q: "Can you list our weekly events and tournaments?", a: "Yes. Every game store site includes an event calendar. Players can see what's coming up and RSVP online, and you can see who's coming before the night starts." },
+      { q: "Can we sell cards and games online?", a: "Yes. A managed online store is available as an add-on. Many shops start by listing featured items and trade-in info, then add online sales later." },
+      { q: "Is the cost calculator accurate for my shop?", a: "It's an estimate. It uses your own visitor and spending numbers plus typical local retail conversion rates. On a free call we can look at your real Google and website numbers together." },
+      FAQ_PRICE,
+      FAQ_LOCAL("Everett"),
+    ],
+  },
 ];
 
 /* ── Templates ────────────────────────────────────────────────────────────── */
@@ -396,6 +432,51 @@ function auditBlock(p) {
     </section>`;
 }
 
+function calcBlock(p) {
+  if (!p.calculator) return "";
+  return `
+    <section class="lp-section lp-calc" id="calculator" aria-labelledby="calc-h">
+      <div class="section-wrap lp-calc__grid">
+        <div class="lp-calc__intro">
+          <p class="section-label">Free Calculator</p>
+          <h2 id="calc-h">What is your website costing your ${esc(p.nicheShort)}?</h2>
+          <p class="section-sub">
+            Put in your own numbers and see roughly how many customers a weak
+            website sends somewhere else each month, and what that adds up to.
+          </p>
+        </div>
+        <form class="lp-calc__card" data-cost-calc novalidate>
+          <label class="lp-calc__field">
+            <span>People who find you online each month</span>
+            <small>Website visits plus Google Business Profile views. 400 is a common starting point for a local shop.</small>
+            <input type="number" name="visitors" min="0" step="10" value="400" inputmode="numeric" />
+          </label>
+          <label class="lp-calc__field">
+            <span>Your website today</span>
+            <select name="site">
+              <option value="0.005">No website, Facebook or Google only</option>
+              <option value="0.015" selected>Outdated or hard to use on a phone</option>
+              <option value="0.025">Decent, but events and trade-ins are hard to find</option>
+            </select>
+          </label>
+          <label class="lp-calc__field">
+            <span>Average spend per visit ($)</span>
+            <small>Event entry, snacks, and purchases.</small>
+            <input type="number" name="spend" min="0" step="1" value="30" inputmode="numeric" />
+          </label>
+          <div class="lp-calc__results" aria-live="polite">
+            <div class="lp-calc__stat"><span class="lp-calc__num" data-out="customers">0</span><span class="lp-calc__label">customers missed per month</span></div>
+            <div class="lp-calc__stat"><span class="lp-calc__num" data-out="monthly">$0</span><span class="lp-calc__label">missed per month</span></div>
+            <div class="lp-calc__stat"><span class="lp-calc__num" data-out="yearly">$0</span><span class="lp-calc__label">missed per year</span></div>
+          </div>
+          <p class="lp-calc__breakeven" data-out="breakeven"></p>
+          <a class="btn-primary" href="/#contact" data-calc-cta>Get a Free Demo of Your Site →</a>
+          <p class="lp-calc__fine">Estimate only. Assumes a well-built local site turns about 4% of visitors into customers, compared with 0.5 to 2.5% for the options above. First visits only, so repeat visits from new regulars are not counted.</p>
+        </form>
+      </div>
+    </section>`;
+}
+
 function landingPage(p) {
   const url = `${SITE}/websites/${p.slug}/`;
   const schema = {
@@ -480,6 +561,7 @@ ${nav}
           </ul>
         </div>
       </section>
+${calcBlock(p)}
 ${auditBlock(p)}
 
       <section class="lp-section" aria-labelledby="faq-h">

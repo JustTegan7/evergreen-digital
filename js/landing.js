@@ -6,3 +6,5 @@ import { initAuditWidgets } from "./audit.js";
 
 initNavShadow();
 initAuditWidgets();
+import { initCostCalculators } from "./calc.js";
+initCostCalculators();

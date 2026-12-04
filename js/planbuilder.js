@@ -4,8 +4,8 @@
  *
  * KEEP IN SYNC with the contract (Schedule A) and the Packages and Add-Ons
  * sections. Prices here are hand-written on purpose, like industry.js.
- *   Plans:   Ultra-Lite $30 / Basic $50 / Growth $150 / Elite $350
- *   Setup:   $500 / $1,000 / $1,500 / $2,000
+ *   Plans:   Basic $50 / Growth $150 / Elite $350 (Ultra-Lite retired Dec 2026)
+ *   Setup:   $1,000 / $1,500 / $2,000
  *   Prepay:  12 months for the price of 10 (plan fee only)
  *   ACH:     2% off the plan setup fee and the annual prepay, not monthly bills
  *   Juniper and Grove are included with Growth and Elite. Reputation Monitoring
@@ -15,7 +15,6 @@
 "use strict";
 
 const PLANS = {
-  ultralite: { name: "Ultra-Lite", fee: 30, setup: 500 },
   basic: { name: "Basic", fee: 50, setup: 1000 },
   growth: { name: "Growth", fee: 150, setup: 1500 },
   elite: { name: "Elite", fee: 350, setup: 2000 },

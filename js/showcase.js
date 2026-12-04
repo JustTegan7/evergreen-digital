@@ -9,7 +9,7 @@
        price, setup fee, and what that tier gets a business like theirs
 
    GROUPS: entries with group: "individual" (portfolios, artists, photographers)
-   show under "For individuals" and recommend Ultra-Lite. Everything else
+   show under "For individuals" and recommend Basic. Everything else
    shows under "For businesses".
 
    ADDING / UPDATING DEMOS (Karl)
@@ -31,25 +31,12 @@
    showcase_select, showcase_tier, showcase_demo_click.
 
    PRICES: keep TIERS in sync with the Packages section and the pricing
-   master sheet (Nov 2026, contract v4 Schedule A: Ultra-Lite $30 / Basic $50 / Growth $150 / Elite $350, setup $500/$1,000/$1,500/$2,000).
+   master sheet (Nov 2026, Basic $50 / Growth $150 / Elite $350, setup $1,000/$1,500/$2,000. Ultra-Lite retired Dec 2026).
    ============================================================================= */
 
 "use strict";
 
 const TIERS = {
-  ultralite: {
-    name: "Ultra-Lite",
-    price: "$30",
-    setup: "$500 setup",
-    term: "3, 6, or 12-month term",
-    pages: 3,
-    includes: [
-      "Up to 3 pages, built from our proven layouts",
-      "Mobile-friendly design + contact form",
-      "Hosting, SSL, daily backups, uptime monitoring",
-      "Changes billed per request ($60/hr)",
-    ],
-  },
   basic: {
     name: "Basic",
     price: "$50",
@@ -92,13 +79,13 @@ const TIERS = {
 };
 
 const BUSINESSES = [
-  /* ── For individuals (Ultra-Lite) ── */
+  /* ── For individuals (Basic) ── */
   {
     key: "portfolio",
     group: "individual",
     label: "Personal Portfolio",
     emoji: "💼",
-    recommended: "ultralite",
+    recommended: "basic",
     why: "A portfolio is the first thing a recruiter, client, or collaborator checks after your name. A fast, clean site at your own domain looks more serious than a social profile, and it stays yours.",
     pages: ["Home", "Work", "Contact", "About", "Resume", "Blog"],
     addon: "Extra edit time when you add new work",
@@ -113,7 +100,7 @@ const BUSINESSES = [
     group: "individual",
     label: "Artist & Photographer",
     emoji: "📷",
-    recommended: "ultralite",
+    recommended: "basic",
     why: "Your work is the website. A fast gallery that gets out of the way, a short about, and an easy way to inquire or book are all most artists and photographers need to start.",
     pages: ["Gallery", "About", "Contact", "Exhibitions", "Prints", "Blog"],
     addon: "eCommerce Storefront when you're ready to sell prints",
@@ -370,7 +357,7 @@ export function initShowcase() {
       ${businesses.map(chip).join("")}
     </div>
     <div class="sc-chips__group sc-chips__group--individual" role="presentation">
-      <span class="sc-chips__label" role="presentation">For individuals <em>from $30/mo</em></span>
+      <span class="sc-chips__label" role="presentation">For individuals <em>from $50/mo</em></span>
       ${individuals.map(chip).join("")}
     </div>`;
 

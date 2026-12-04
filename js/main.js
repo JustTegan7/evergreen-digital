@@ -42,5 +42,5 @@ initCounters();       // Animate numeric stats on first viewport entry
 initBookingModal();   // Wire up the 2-step booking modal funnel
 initAuditWidgets();   // Free website check (homepage + landing pages)
 initShowcase();       // "Choose your business" demo showcase
-initStory();         // Scroll-driven before/after, progress dots, sticky call-to-action
+initStory();         // Section progress dots, sticky call-to-action
 initPlanBuilder();   // Interactive plan and add-on price builder

@@ -23,6 +23,13 @@
   </url>
 
   <url>
+    <loc>https://www.evergreendigitalco.com/game-shops/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://www.evergreendigitalco.com/starter/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -81,6 +88,13 @@
 
   <url>
     <loc>https://www.evergreendigitalco.com/websites/boutique-websites-edmonds/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.evergreendigitalco.com/websites/game-store-websites-everett/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

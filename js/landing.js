@@ -8,3 +8,5 @@ initNavShadow();
 initAuditWidgets();
 import { initCostCalculators } from "./calc.js";
 initCostCalculators();
+import { initTextKits } from "./textkit.js";
+initTextKits();

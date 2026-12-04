@@ -181,6 +181,7 @@ const PAGES = [
   },
   {
     slug: "contractor-websites-everett",
+    ownerPage: { href: "/trades/", text: "Own a painting, handyman, landscaping, or cleaning business? See websites built for trades, plus a free missed-call text generator →" },
     niche: "Contractors & Home Services",
     nicheShort: "contractor",
     city: "Everett",
@@ -280,6 +281,7 @@ const PAGES = [
   },
   {
     slug: "game-store-websites-everett",
+    ownerPage: { href: "/game-shops/", text: "Own a game, card, or hobby shop? See everything we build for game shops →" },
     niche: "Game & Hobby Stores",
     nicheShort: "game store",
     city: "Everett",
@@ -527,7 +529,8 @@ ${nav}
           <a class="btn-primary" href="/#contact">Book a Free Discovery Call →</a>
           <a class="btn-ghost" href="/#showcase?biz=${p.showcase}">See a ${esc(p.nicheShort)} demo →</a>
         </div>
-        <p class="lp-hero__price">Plans from $50/mo · Most sites live in 2 to 3 weeks · Local to Snohomish County</p>
+        <p class="lp-hero__price">Plans from $50/mo · Most sites live in 2 to 3 weeks · Local to Snohomish County</p>${p.ownerPage ? `
+        <p class="lp-hero__price"><a class="lp-owner-link" href="${p.ownerPage.href}">${esc(p.ownerPage.text)}</a></p>` : ""}
       </div>
     </header>
 

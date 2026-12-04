@@ -17,4 +17,7 @@ Disallow: /credit/
 # Private prospect pitch demos, shared by direct link only
 Disallow: /pitch/
 
+# Unlisted Starter plan page (individuals and nonprofits), shared by direct link only
+Disallow: /starter/
+
 Sitemap: https://www.evergreendigitalco.com/sitemap.xml

@@ -10,6 +10,7 @@
     "dev": "node scripts/dev-server.mjs",
     "pages": "node scripts/build-landing-pages.mjs",
     "demos": "node scripts/build-demos.mjs",
-    "css": "node scripts/build-css.mjs"
+    "css": "node scripts/build-css.mjs",
+    "community": "node scripts/build-community.mjs"
   }
 }

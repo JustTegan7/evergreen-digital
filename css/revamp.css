@@ -108,7 +108,6 @@
 .sc-plan__side { display: flex; flex-direction: column; }
 .sc-plan__cta { margin-top: auto; }
 @media (max-width: 900px) { .sc-plan { grid-template-columns: 1fr; gap: var(--space-6); } }
-#showcase .builder { margin-top: var(--space-16); }
 
 /* ── Hero shows immediately: no waiting for JavaScript to fade it in ──────── */
 .hero .reveal, .hero .reveal-right { opacity: 1; transform: none; transition: none; animation: hero-in .8s ease both; }

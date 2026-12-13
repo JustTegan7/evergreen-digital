@@ -28,6 +28,7 @@
 import { initNavShadow, initNavToggle } from './nav.js';
 import { initScrollReveal, initCounters } from './animations.js';
 import { initBookingModal }            from './modal.js';
+import { initDemoModal }               from './demo-modal.js';
 import { initAuditWidgets }            from './audit.js';
 import { initSpecialties }            from './specialties.js';
 import './campaign.js';
@@ -42,6 +43,7 @@ initNavToggle();      // Mobile menu button
 initScrollReveal();   // Observe + reveal elements as they enter viewport
 initCounters();       // Animate numeric stats on first viewport entry
 initBookingModal();   // Wire up the 2-step booking modal funnel
+initDemoModal();      // Free demo popup (website or business page + email)
 initAuditWidgets();   // Free website check (homepage + landing pages)
 initSpecialties();    // Our Specialties scroll section
 initStory();         // Section progress dots, sticky call-to-action

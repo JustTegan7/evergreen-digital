@@ -257,3 +257,11 @@ em { font-style: italic; }
 .focus__in { max-width: 1360px; margin: 0 auto; padding: clamp(36px, 5vw, 64px) var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
 .focus__text { font-family: var(--font-display); font-weight: 500; font-size: clamp(24px, 3vw, 40px); line-height: 1.15; letter-spacing: -0.015em; color: var(--color-deep-forest); max-width: 28ch; margin: 0; }
 .focus__text em { color: var(--color-evergreen); }
+
+.focus__points { list-style: none; margin: 0 auto; padding: 0 var(--gutter) clamp(36px, 5vw, 64px); max-width: 1360px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.focus__points li { padding: 8px 32px 8px 0; margin-right: 32px; border-right: var(--rule); }
+.focus__points li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.focus__points h3 { font-size: clamp(20px, 1.8vw, 26px); margin-bottom: 10px; color: var(--color-deep-forest); }
+.focus__points p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--color-text); }
+@media (max-width: 900px) { .focus__points { grid-template-columns: 1fr; } .focus__points li { border-right: 0; border-bottom: var(--rule); margin: 0; padding: 20px 0; } .focus__points li:last-child { border-bottom: 0; } }
+.modal__hint { font-size: 12px; line-height: 1.5; color: var(--color-muted); }

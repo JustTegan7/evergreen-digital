@@ -12,9 +12,11 @@ function initDots() {
     ["how", "How it works"],
     ["audit", "Free site check"],
     ["work", "Our work"],
-    ["showcase", "Demos"],
+    ["specialties", "Specialties"],
+    ["pricing-calc", "Price it"],
     ["services", "Plans"],
     ["addons", "Add-ons"],
+    ["community", "Community"],
     ["about", "About"],
     ["contact", "Contact"],
   ].filter(([id]) => document.getElementById(id));

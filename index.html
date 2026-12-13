@@ -151,9 +151,10 @@
       <div class="nav__links" id="nav-links">
         <a href="#audit">Free Site Check</a>
         <a href="#work">Our Work</a>
-        <a href="#showcase">Demos</a>
+        <a href="#specialties">Specialties</a>
         <a href="#services">Packages</a>
         <a href="#addons">Add-Ons</a>
+        <a href="#community">Community</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </div>
@@ -372,22 +373,83 @@
     </section>
 
     <!-- =====================================================================
-       Demo Showcase: "Choose your business"
-       Chips + panel are rendered by js/showcase.js (edit BUSINESSES there to
-       add demo links). Deep link: /#showcase?biz=auto-detailing
+       Our Specialties. Text on the left, sticky image panel on the right
+       (desktop). Stacked on mobile. Driven by js/specialties.js.
+       Swap assets/images/specialties/*-placeholder.svg for real photography.
        ===================================================================== -->
-    <section class="showcase" id="showcase" aria-label="Choose your business, see a sample site, and price your plan">
+    <section class="specialties" id="specialties" aria-label="Our specialties" data-specialties>
+      <div class="specialties__head">
+        <p class="section-label reveal">Our Specialties</p>
+        <h2 class="reveal">Different businesses.<br />Same commitment to growth.</h2>
+      </div>
+      <div class="specialties__body">
+        <div class="specialties__rail" aria-hidden="true"><span data-spec-fill></span></div>
+        <div class="spec-list">
+          <article class="spec-item" data-spec-item>
+            <p class="spec-item__num">01 · Trades &amp; Home Services</p>
+            <h3>Be the call they make first.</h3>
+            <p>Owner-operated crews win on trust and response time. We build sites that make your service area, your work and a quote request obvious on every page, so a homeowner can reach you in one tap.</p>
+            <ul>
+              <li>Service area and service pages built for local search</li>
+              <li>Click-to-call and quote request on every screen</li>
+              <li>Project galleries that show your real work</li>
+            </ul>
+            <div class="spec-item__links"><a href="/trades/">Websites for trades</a><a href="/websites/contractor-websites-everett/">Contractors in Everett</a></div>
+            <figure class="spec-item__fig">
+              <div class="spec-panel__frame"><img src="assets/images/specialties/trades-placeholder.svg" alt="" width="1280" height="800" loading="lazy" decoding="async" /></div>
+              <figcaption>Client photography coming soon</figcaption>
+            </figure>
+          </article>
+          <article class="spec-item" data-spec-item>
+            <p class="spec-item__num">02 · Salons &amp; Barbershops</p>
+            <h3>Show the work. Make booking easy.</h3>
+            <p>People choose a stylist with their eyes and book with their thumbs. We build salon and barbershop sites around real work, clear services and a short path to booking.</p>
+            <ul>
+              <li>Service menus with clear pricing</li>
+              <li>Stylist and barber profiles</li>
+              <li>Booking-first layouts for phones</li>
+            </ul>
+            <div class="spec-item__links"><a href="/websites/salon-websites-mill-creek/">Websites for salons</a></div>
+            <figure class="spec-item__fig">
+              <div class="spec-panel__frame"><img src="assets/images/specialties/salons-placeholder.svg" alt="" width="1280" height="800" loading="lazy" decoding="async" /></div>
+              <figcaption>Client photography coming soon</figcaption>
+            </figure>
+          </article>
+          <article class="spec-item" data-spec-item>
+            <p class="spec-item__num">03 · Game &amp; Hobby Stores</p>
+            <h3>Events, trade-ins and the regulars who fill the room.</h3>
+            <p>Game stores run on community. We build sites that put your event calendar, your buy and trade-in process and your hours where players look first.</p>
+            <ul>
+              <li>Event calendar with RSVPs</li>
+              <li>Buy, sell and trade-in pages</li>
+              <li>Hours, directions and featured products</li>
+            </ul>
+            <div class="spec-item__links"><a href="/game-shops/">Websites for game stores</a><a href="https://reloved-website-chi.vercel.app/" target="_blank" rel="noopener">See ReLoved Gaming<span class="sr-only"> (opens in a new tab)</span> ↗</a></div>
+            <figure class="spec-item__fig">
+              <div class="spec-panel__frame"><img src="assets/images/work/reloved.webp" alt="ReLoved Gaming website, a game store site built by Evergreen Digital" width="1280" height="800" loading="lazy" decoding="async" /></div>
+              <figcaption>Client project, ReLoved Gaming</figcaption>
+            </figure>
+          </article>
+        </div>
+        <div class="spec-panel" aria-hidden="true">
+          <div class="spec-panel__frame">
+            <div class="spec-slide" data-spec-slide><img src="assets/images/specialties/trades-placeholder.svg" alt="" width="1280" height="800" loading="lazy" decoding="async" /></div>
+            <div class="spec-slide" data-spec-slide><img src="assets/images/specialties/salons-placeholder.svg" alt="" width="1280" height="800" loading="lazy" decoding="async" /></div>
+            <div class="spec-slide" data-spec-slide><img src="assets/images/work/reloved.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" /></div>
+          </div>
+          <div class="spec-panel__cap"><span data-spec-count>01 / 03</span><span>Evergreen Digital</span></div>
+        </div>
+      </div>
+      <p class="specialties__other">Run a different kind of business? We take on other projects too. <a href="#contact">Get in touch</a>.</p>
+    </section>
+
+    <!-- =====================================================================
+       Pricing calculator. Standalone component: js/planbuilder.js renders
+       into [data-builder-controls] and [data-builder-summary]. No dependency
+       on the removed industry showcase.
+       ===================================================================== -->
+    <section class="calc-section" id="pricing-calc" aria-label="Plan builder">
       <div class="section-wrap">
-        <p class="section-label reveal">See It For Your Business</p>
-        <h2 class="reveal">Not sure where to start?<br />Choose your business.</h2>
-        <p class="section-sub reveal">
-          Pick what you do. See a sample site, the pages it would have, and the plan we'd recommend. Then build your exact price right below.
-        </p>
-
-        <div class="sc-chips reveal" role="tablist" aria-label="Business type"></div>
-        <div class="sc-panel" id="sc-panel" role="tabpanel" aria-live="polite"></div>
-
-        <!-- Plan builder: js/planbuilder.js renders the controls and summary -->
         <div class="builder reveal" id="builder" aria-label="Plan builder">
           <div class="builder__head">
             <p class="section-label">Build your plan</p>
@@ -687,6 +749,33 @@
           roll over. We'll walk you through everything on your free call. No
           surprises, ever.
         </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+       Evergreen Community Initiative promo. Dates and terms: js/campaign-config.js
+       ===================================================================== -->
+    <section class="community-promo" id="community" aria-label="Evergreen Community Initiative">
+      <div class="community-promo__grid">
+        <div>
+          <p class="section-label reveal">Evergreen Community Initiative</p>
+          <h2 class="reveal">Helping those who help others grow.</h2>
+        </div>
+        <div class="reveal">
+          <ul class="community-promo__facts">
+            <li><span>Applications</span><span data-campaign="window" style="min-width:0;margin:0;letter-spacing:0;text-transform:none;font-family:inherit;font-size:inherit;color:inherit">December 14 to 27, 2026</span></li>
+            <li><span>Selected</span>Three nonprofit or charitable organizations</li>
+            <li><span>Includes</span>Free website design and development, up to five pages</li>
+          </ul>
+          <div data-campaign-show="upcoming open">
+            <p>We are building three websites for nonprofits and charities at no cost. Tell us about your organization.</p>
+            <a class="btn-primary" href="/community/">See details and apply →</a>
+          </div>
+          <div data-campaign-show="closed" hidden>
+            <p>Applications for the Evergreen Community Initiative are now closed. Thank you to everyone who applied.</p>
+            <a class="btn-primary" href="/community/">Read about the initiative →</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1012,6 +1101,7 @@
       <nav class="footer__links" aria-label="Footer navigation">
         <a href="#services">Packages</a>
         <a href="#contact">Contact</a>
+        <a href="/community/">Community</a>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a
           href="https://www.teganrogers.org/"

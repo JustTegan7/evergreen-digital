@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FILES = ["base", "animations", "components", "layout", "audit", "showcase", "landing", "revamp"];
+const FILES = ["fonts", "base", "animations", "components", "layout", "audit", "showcase", "landing", "revamp", "redesign"];
 
 const min = (css) => css
   .replace(/\/\*[\s\S]*?\*\//g, "")

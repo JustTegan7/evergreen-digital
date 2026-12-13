@@ -106,21 +106,9 @@
     <!-- ── Favicon ── -->
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
 
-    <!-- ── Fonts ── -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap"
-      />
-    </noscript>
+    <!-- ── Fonts: self-hosted (Instrument Serif, Manrope, IBM Plex Mono), declared in css/base.css ── -->
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin-500-normal.woff2" crossorigin />
 
     <!-- ── Stylesheet ── -->
     <link rel="stylesheet" href="css/site.min.css" />
@@ -146,6 +134,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- =====================================================================
        Navigation
        ===================================================================== -->
@@ -159,7 +148,7 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="160" height="37" role="img" aria-label="Evergreen Digital" viewBox="0 0 200 46" fill="none"><polygon points="19,1 37,25 1,25" fill="#2a7a4b" opacity="0.6"/><polygon points="19,11 38,38 0,38" fill="#2a7a4b"/><rect x="15.5" y="38" width="7" height="8" rx="1.5" fill="#1d5c37"/><text x="48" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" fill="#0e1a13" letter-spacing="-0.5">Evergreen Digital</text></svg>
       </a>
 
-      <div class="nav__links">
+      <div class="nav__links" id="nav-links">
         <a href="#audit">Free Site Check</a>
         <a href="#work">Our Work</a>
         <a href="#showcase">Demos</a>
@@ -169,9 +158,12 @@
         <a href="#contact">Contact</a>
       </div>
 
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
       <div class="nav__actions">
         <a class="nav__phone" href="tel:+12532545368" aria-label="Call Evergreen Digital at (253) 254-5368">
-          <span aria-hidden="true">📞</span><span class="nav__phone-num">(253) 254-5368</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span class="nav__phone-num">(253) 254-5368</span>
         </a>
         <button class="nav__cta" data-modal-trigger aria-haspopup="dialog">
           Book a Free Call →
@@ -185,44 +177,30 @@
     <main id="main">
     <section class="hero" aria-label="Hero">
       <div class="hero__grid">
-        <!-- Left: Copy -->
         <div class="hero__content">
-          <p class="hero__tag reveal">Local Website Care Plans</p>
-
+          <p class="hero__tag reveal">Websites and software · Snohomish County, WA</p>
           <h1 class="hero__heading reveal reveal-delay-1">
-            Your site,<br />
-            <em>managed</em>.<br />
-            Always on.
+            Rooted locally.<br />
+            <em>Built to grow.</em>
           </h1>
-
           <p class="hero__subheading reveal reveal-delay-2">
-            We keep your website running, growing, and bringing in customers,
-            month after month. Plans start at $50/mo, with month-to-month
-            options and no surprises.
+            Evergreen designs, builds and manages websites and business
+            software for local companies. Plans start at $50/mo, with
+            month-to-month options and no surprises.
           </p>
-
           <div class="hero__actions reveal reveal-delay-3">
-            <button
-              class="btn-primary"
-              data-modal-trigger
-              aria-haspopup="dialog"
-            >
+            <button class="btn-primary" data-modal-trigger aria-haspopup="dialog">
               Book a Free Discovery Call →
             </button>
             <a href="#audit" class="btn-ghost">Free Website Check ↓</a>
           </div>
-
           <div class="hero__stats reveal reveal-delay-4">
             <div class="hero__stat">
-              <div class="hero__stat-num" data-count="50" data-prefix="$">
-                $50
-              </div>
+              <div class="hero__stat-num" data-count="50" data-prefix="$">$50</div>
               <div class="hero__stat-label">Starting monthly</div>
             </div>
             <div class="hero__stat">
-              <div class="hero__stat-num" data-count="20" data-suffix=" min">
-                20 min
-              </div>
+              <div class="hero__stat-num" data-count="20" data-suffix=" min">20 min</div>
               <div class="hero__stat-label">Free discovery call</div>
             </div>
             <div class="hero__stat">
@@ -231,144 +209,27 @@
             </div>
           </div>
         </div>
-
-        <!-- Right: Browser Mockup -->
-        <div class="hero__mockup reveal-right" aria-hidden="true">
-          <div class="badge badge--top-left">
-            <div class="badge__icon">⚡</div>
-            <div>
-              <div class="badge__value">Agency quality.</div>
-              <div class="badge__label">Local price.</div>
-            </div>
+        <figure class="hero__figure reveal-right">
+          <div class="hero__figure-frame">
+            <img src="assets/images/work/reloved.webp" width="1280" height="800" fetchpriority="high" decoding="async"
+                 alt="ReLoved Gaming website, a game store site built by Evergreen Digital" />
           </div>
-
-          <div class="mockup-frame">
-            <div class="mockup-bar">
-              <div class="mockup-bar__dot mockup-bar__dot--red"></div>
-              <div class="mockup-bar__dot mockup-bar__dot--yellow"></div>
-              <div class="mockup-bar__dot mockup-bar__dot--green"></div>
-              <div class="mockup-bar__url">evergreendigitalco.com</div>
-            </div>
-
-            <div class="mockup-site">
-              <div class="mockup-hero">
-                <div class="mockup-nav">
-                  <div class="mockup-nav__logo"></div>
-                  <div class="mockup-nav__links">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="mockup-nav__btn"></div>
-                </div>
-                <div class="mockup-headline">Your Business | Book Online</div>
-                <div class="mockup-sub">
-                  Professional. Modern. Built to convert.
-                </div>
-                <div class="mockup-cta">Book Now →</div>
-              </div>
-
-              <div class="mockup-body">
-                <div class="mockup-cards">
-                  <div class="mockup-card">
-                    <div class="mockup-card__icon"></div>
-                    <div class="mockup-card__line"></div>
-                    <div
-                      class="mockup-card__line mockup-card__line--short"
-                    ></div>
-                  </div>
-                  <div class="mockup-card">
-                    <div class="mockup-card__icon"></div>
-                    <div class="mockup-card__line"></div>
-                    <div
-                      class="mockup-card__line mockup-card__line--short"
-                    ></div>
-                  </div>
-                  <div class="mockup-card">
-                    <div class="mockup-card__icon"></div>
-                    <div class="mockup-card__line"></div>
-                    <div
-                      class="mockup-card__line mockup-card__line--short"
-                    ></div>
-                  </div>
-                </div>
-                <div class="mockup-images">
-                  <div class="mockup-img mockup-img--primary"></div>
-                  <div class="mockup-img mockup-img--secondary"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="badge badge--bot-right">
-            <div class="badge__icon">🔒</div>
-            <div>
-              <div class="badge__value">Secured &amp; updated.</div>
-              <div class="badge__label">Every month.</div>
-            </div>
-          </div>
-        </div>
+          <figcaption>
+            <span>Client project, ReLoved Gaming</span>
+            <a href="#work">See our work</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- =====================================================================
-       Marquee Trust Strip
-       ===================================================================== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <!-- Items are duplicated to create a seamless infinite loop -->
-        <span class="marquee__item"
-          >Clear, simple pricing<span class="marquee__dot"></span
-        ></span>
-        <span class="marquee__item"
-          >Month-to-month plans<span class="marquee__dot"></span
-        ></span>
-        <span class="marquee__item"
-          >Local, and we pick up the phone<span class="marquee__dot"></span
-        ></span>
-        <span class="marquee__item"
-          >Free 20-minute discovery call<span class="marquee__dot"></span
-        ></span>
-        <span class="marquee__item"
-          >Daily backups &amp; uptime monitoring<span
-            class="marquee__dot"
-          ></span
-        ></span>
-        <span class="marquee__item"
-          >WooCommerce &amp; Shopify care<span class="marquee__dot"></span
-        ></span>
-        <span class="marquee__item"
-          >Local SEO included in Growth+<span class="marquee__dot"></span
-        ></span>
-        <span class="marquee__item"
-          >Sites live in 2–3 weeks<span class="marquee__dot"></span
-        ></span>
-        <!-- Duplicate set -->
-        <span class="marquee__item"
-          >Clear, simple pricing<span class="marquee__dot"></span
-        ></span>
-        <span class="marquee__item"
-          >Month-to-month plans<span class="marquee__dot"></span
-        ></span>
-        <span class="marquee__item"
-          >Local, and we pick up the phone<span class="marquee__dot"></span
-        ></span>
-        <span class="marquee__item"
-          >Free 20-minute discovery call<span class="marquee__dot"></span
-        ></span>
-        <span class="marquee__item"
-          >Daily backups &amp; uptime monitoring<span
-            class="marquee__dot"
-          ></span
-        ></span>
-        <span class="marquee__item"
-          >WooCommerce &amp; Shopify care<span class="marquee__dot"></span
-        ></span>
-        <span class="marquee__item"
-          >Local SEO included in Growth+<span class="marquee__dot"></span
-        ></span>
-        <span class="marquee__item"
-          >Sites live in 2–3 weeks<span class="marquee__dot"></span
-        ></span>
-      </div>
+    <!-- Facts strip: static, no motion -->
+    <div class="facts">
+      <ul class="facts__list" aria-label="What you get">
+        <li class="facts__item">Clear, simple pricing</li>
+        <li class="facts__item">Month-to-month plans</li>
+        <li class="facts__item">Local, and we pick up the phone</li>
+        <li class="facts__item">Free 20-minute discovery call</li>
+      </ul>
     </div>
 
     <section class="how" id="how" aria-label="How it works">
@@ -443,46 +304,66 @@
         <p class="section-label reveal">Our Work</p>
         <h2 class="reveal">Real sites.<br />Built for real businesses.</h2>
         <p class="section-sub reveal">
-          Client sites and working demos, built on the same layouts you would
-          get. Open any of them and click around.
+          Client projects, demonstration sites and personal builds, labeled as
+          what they are. Open any of them and click around.
         </p>
 
-        <div class="more-work">
-          <div class="more-work__grid">
-            <a class="work-card reveal reveal-delay-1" href="https://www.sarahdenby.com/" target="_blank" rel="noopener">
-              <span class="work-card__frame"><img src="assets/images/work/sarahdenby.webp" alt="Sarah Denby artist portfolio website with a filterable gallery of paintings and sculpture" loading="lazy" width="1280" height="800" /></span>
+        <div class="work-group">
+          <div class="work-group__head">
+            <h3 class="work-group__title">01 · Client projects</h3>
+            <p class="work-group__note">Sites built for real businesses.</p>
+          </div>
+          <div class="work-group__grid">
+            <a class="work-card" href="https://reloved-website-chi.vercel.app/" target="_blank" rel="noopener">
+              <span class="work-card__frame"><img src="assets/images/work/reloved.webp" alt="ReLoved Gaming website for buying, selling, trading and repairing video game consoles" width="1280" height="800" loading="lazy" decoding="async" /></span>
               <span class="work-card__body">
-                <span class="work-card__tags"><span class="more-work__tag">Client site</span></span>
-                <span class="work-card__name">Sarah Denby</span>
-                <span class="work-card__sub">Painting & sculpture, Mount Vernon</span>
-                <span class="work-card__go">Visit site ↗</span>
-              </span>
-            </a>
-            <a class="work-card reveal reveal-delay-2" href="https://reloved-website-chi.vercel.app/" target="_blank" rel="noopener">
-              <span class="work-card__frame"><img src="assets/images/work/reloved.webp" alt="ReLoved Gaming website for buying, selling, trading and repairing video game consoles" loading="lazy" width="1280" height="800" /></span>
-              <span class="work-card__body">
-                <span class="work-card__tags"><span class="more-work__tag">Client site</span></span>
+                <span class="work-card__tags"><span class="more-work__tag">Client project</span></span>
                 <span class="work-card__name">ReLoved Gaming</span>
                 <span class="work-card__sub">Game store, Seattle</span>
-                <span class="work-card__go">Visit site ↗</span>
+                <span class="work-card__go">Visit site<span class="sr-only"> (opens in a new tab)</span> ↗</span>
               </span>
             </a>
-            <a class="work-card reveal reveal-delay-3" href="https://tatas-mexican-restaurant.vercel.app/" target="_blank" rel="noopener">
-              <span class="work-card__frame"><img src="assets/images/work/tatas.webp" alt="Tata's Mexican Restaurant demo website with weekly specials, menu and online ordering" loading="lazy" width="1280" height="800" /></span>
+            <a class="work-card" href="https://www.sarahdenby.com/" target="_blank" rel="noopener">
+              <span class="work-card__frame"><img src="assets/images/work/sarahdenby.webp" alt="Sarah Denby artist portfolio website with a filterable gallery of paintings and sculpture" width="1280" height="800" loading="lazy" decoding="async" /></span>
               <span class="work-card__body">
-                <span class="work-card__tags"><span class="more-work__tag">Demo</span></span>
+                <span class="work-card__tags"><span class="more-work__tag">Client project</span></span>
+                <span class="work-card__name">Sarah Denby</span>
+                <span class="work-card__sub">Painting &amp; sculpture, Mount Vernon</span>
+                <span class="work-card__go">Visit site<span class="sr-only"> (opens in a new tab)</span> ↗</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="work-group">
+          <div class="work-group__head">
+            <h3 class="work-group__title">02 · Demonstration sites</h3>
+            <p class="work-group__note">Built to show what a site for your industry could look like. Not a client.</p>
+          </div>
+          <div class="work-group__grid">
+            <a class="work-card work-card--solo" href="https://tatas-mexican-restaurant.vercel.app/" target="_blank" rel="noopener">
+              <span class="work-card__frame"><img src="assets/images/work/tatas.webp" alt="Tata's Mexican Restaurant demo website with weekly specials, menu and online ordering" width="1280" height="800" loading="lazy" decoding="async" /></span>
+              <span class="work-card__body">
+                <span class="work-card__tags"><span class="more-work__tag">Demonstration</span></span>
                 <span class="work-card__name">Tata's Mexican Restaurant</span>
-                <span class="work-card__sub">Birria & tacos, Everett</span>
-                <span class="work-card__go">Visit site ↗</span>
+                <span class="work-card__sub">Birria &amp; tacos, Everett</span>
+                <span class="work-card__go">Visit site<span class="sr-only"> (opens in a new tab)</span> ↗</span>
               </span>
             </a>
-            <a class="work-card reveal reveal-delay-4" href="https://www.teganrogers.org/" target="_blank" rel="noopener">
-              <span class="work-card__frame"><img src="assets/images/work/teganrogers.webp" alt="Tegan Rogers personal portfolio website, dark design with large name headline" loading="lazy" width="1280" height="800" /></span>
+          </div>
+        </div>
+        <div class="work-group">
+          <div class="work-group__head">
+            <h3 class="work-group__title">03 · Personal projects</h3>
+            <p class="work-group__note">Built by our team for ourselves.</p>
+          </div>
+          <div class="work-group__grid">
+            <a class="work-card work-card--solo" href="https://www.teganrogers.org/" target="_blank" rel="noopener">
+              <span class="work-card__frame"><img src="assets/images/work/teganrogers.webp" alt="Tegan Rogers personal portfolio website, dark design with large name headline" width="1280" height="800" loading="lazy" decoding="async" /></span>
               <span class="work-card__body">
-                <span class="work-card__tags"><span class="more-work__tag">Our co-founder</span></span>
+                <span class="work-card__tags"><span class="more-work__tag">Personal project</span></span>
                 <span class="work-card__name">Tegan Rogers</span>
-                <span class="work-card__sub">Personal portfolio</span>
-                <span class="work-card__go">Visit site ↗</span>
+                <span class="work-card__sub">Personal portfolio, our co-founder</span>
+                <span class="work-card__go">Visit site<span class="sr-only"> (opens in a new tab)</span> ↗</span>
               </span>
             </a>
           </div>

@@ -14,38 +14,40 @@
    4. Accessibility Utilities
    ============================================================================= */
 
-
-/* =============================================================================
-   1. Design Tokens
-   These variables are the single source of truth for the entire design system.
-   Change a value here and it updates everywhere.
-   ============================================================================= */
-
 :root {
+  /* ── Color Palette (Evergreen redesign, Dec 2026) ──
+     Legacy token names are kept so older rules keep working. */
+  --color-deep-forest:  #10271F;
+  --color-evergreen:    #24563E;
+  --color-moss:         #ADC2AA;
+  --color-parchment:    #F4F2E9;
+  --color-charcoal-new: #171C19;
+  --color-copper:       #B78E62;
+  --color-copper-dark:  #8A6638;   /* copper text on parchment (AA contrast) */
 
-  /* ── Color Palette ── */
-  --color-green:        #2a7a4b;   /* Primary brand green */
-  --color-green-light:  #35975d;   /* Hover state */
-  --color-green-dark:   #1d5c37;   /* Active / pressed state */
-  --color-green-pale:   #eaf5ef;   /* Tint backgrounds */
-  --color-green-mid:    #bde0cc;   /* Borders, dividers */
-  --color-green-glow:   #6ee89a;   /* Dark-bg accents */
+  --color-green:        #24563E;
+  --color-green-light:  #2F6B4D;
+  --color-green-dark:   #10271F;
+  --color-green-pale:   #E7EADC;
+  --color-green-mid:    #ADC2AA;
+  --color-green-glow:   #ADC2AA;
 
-  --color-dark:         #0e1a13;   /* Primary dark (hero, footer) */
-  --color-charcoal:     #1a2e20;   /* Secondary dark */
-  --color-text:         #1e2d24;   /* Body text */
-  --color-muted:        #607568;   /* Secondary text, labels */
-  --color-border:       #dce8e0;   /* Dividers, input borders */
+  --color-dark:         #10271F;
+  --color-charcoal:     #171C19;
+  --color-text:         #171C19;
+  --color-muted:        #4F5B53;
+  --color-border:       #D3D1C2;   /* hairline */
 
-  --color-white:        #ffffff;
-  --color-off-white:    #f6faf7;   /* Section backgrounds */
-  --color-cream:        #faf9f6;   /* Alternate section bg */
+  --color-white:        #FFFFFF;
+  --color-off-white:    #F4F2E9;
+  --color-cream:        #EDEBDF;
 
   /* ── Typography ── */
-  --font-display: 'Playfair Display', Georgia, serif;   /* Headings */
-  --font-body:    'Outfit', system-ui, sans-serif;       /* Body text */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body:    'Manrope', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
-  /* ── Spacing Scale (multiples of 4px) ── */
+/* ── Spacing Scale (multiples of 4px) ── */
   --space-1:  4px;
   --space-2:  8px;
   --space-3:  12px;
@@ -60,16 +62,16 @@
   --space-24: 96px;
 
   /* ── Border Radius ── */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 24px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
 
   /* ── Shadows ── */
-  --shadow-sm:    0 2px 12px rgba(0, 0, 0, 0.04);
-  --shadow-md:    0 8px 32px rgba(0, 0, 0, 0.08);
-  --shadow-lg:    0 24px 60px rgba(0, 0, 0, 0.14);
-  --shadow-green: 0 8px 32px rgba(42, 122, 75, 0.25);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-green: none;
 
   /* ── Transitions ── */
   --transition-fast:   0.15s ease;
@@ -108,8 +110,9 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--color-text);
-  background: var(--color-white);
+  background: var(--color-parchment);
   overflow-x: hidden;
+  font-synthesis-weight: none;
 }
 
 /* Remove default list styling when using semantic lists for layout */
@@ -154,27 +157,28 @@ button {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  line-height: 1.1;
-  letter-spacing: -0.5px;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
   color: var(--color-dark);
 }
 
 h1 {
-  font-size: clamp(46px, 5.5vw, 72px);
-  font-weight: 900;
-  letter-spacing: -2px;
+  font-size: clamp(48px, 6.4vw, 92px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 h2 {
-  font-size: clamp(32px, 4vw, 50px);
-  font-weight: 900;
-  letter-spacing: -1.5px;
+  font-size: clamp(36px, 4.6vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
   margin-bottom: var(--space-4);
 }
 
 h3 {
-  font-size: 21px;
-  font-weight: 900;
+  font-size: 24px;
+  font-weight: 400;
 }
 
 p {

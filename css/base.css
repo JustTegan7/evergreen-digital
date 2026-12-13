@@ -43,7 +43,7 @@
   --color-cream:        #EDEBDF;
 
   /* ── Typography ── */
-  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-display: 'Fraunces', Georgia, serif;
   --font-body:    'Manrope', system-ui, sans-serif;
   --font-mono:    'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
@@ -157,28 +157,28 @@ button {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   color: var(--color-dark);
 }
 
 h1 {
-  font-size: clamp(48px, 6.4vw, 92px);
-  font-weight: 400;
+  font-size: clamp(40px, 5.2vw, 76px);
+  font-weight: 500;
   letter-spacing: -0.02em;
 }
 
 h2 {
-  font-size: clamp(36px, 4.6vw, 64px);
-  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 52px);
+  font-weight: 500;
   letter-spacing: -0.015em;
   margin-bottom: var(--space-4);
 }
 
 h3 {
-  font-size: 24px;
-  font-weight: 400;
+  font-size: 22px;
+  font-weight: 500;
 }
 
 p {

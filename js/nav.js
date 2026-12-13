@@ -40,3 +40,22 @@ const initNavShadow = () => {
 };
 
 export { initNavShadow };
+
+/**
+ * initNavToggle, mobile menu button. Keeps the links reachable by keyboard,
+ * closes on Escape or when a link is chosen.
+ */
+export function initNavToggle() {
+  const nav = document.getElementById("main-nav");
+  const btn = nav && nav.querySelector(".nav__toggle");
+  if (!btn) return;
+  const set = (open) => {
+    nav.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  btn.addEventListener("click", () => set(!nav.classList.contains("is-open")));
+  nav.addEventListener("click", (e) => { if (e.target.closest(".nav__links a")) set(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) { set(false); btn.focus(); }
+  });
+}

@@ -8,12 +8,8 @@
 
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin-500-normal.woff2" crossorigin />
 
     <!-- Google Analytics -->
     <script
@@ -36,14 +32,15 @@
       });
     </script>
 
+    <link rel="stylesheet" href="/css/fonts.css" />
     <style>
       /* Page-specific styles. Shared variables are redeclared here
        since this page doesn't load styles.css */
       :root {
-        --green: #2a7a4b;
-        --green-light: #35975d;
+        --green: #24563E;
+        --green-light: #2F6B4D;
         --green-dark: #1d5c37;
-        --dark: #0e1a13;
+        --dark: #10271F;
         --muted: #607568;
         --font-display: "Playfair Display", Georgia, serif;
         --font-body: "Outfit", system-ui, sans-serif;
@@ -266,6 +263,8 @@
           font-size: 28px;
         }
       }
+    h1,h2,h3,h4{font-weight:400;font-synthesis-weight:none}
+      body{background:#F4F2E9}
     </style>
   </head>
   <body>

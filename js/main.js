@@ -25,7 +25,7 @@
  *   <script type="module" src="js/main.js"></script>
  */
 
-import { initNavShadow }               from './nav.js';
+import { initNavShadow, initNavToggle } from './nav.js';
 import { initScrollReveal, initCounters } from './animations.js';
 import { initBookingModal }            from './modal.js';
 import { initAuditWidgets }            from './audit.js';
@@ -37,6 +37,7 @@ import { initPlanBuilder }             from './planbuilder.js';
 // Modules execute after DOM parsing is complete (ES module default behaviour).
 
 initNavShadow();      // Attach nav scroll shadow listener
+initNavToggle();      // Mobile menu button
 initScrollReveal();   // Observe + reveal elements as they enter viewport
 initCounters();       // Animate numeric stats on first viewport entry
 initBookingModal();   // Wire up the 2-step booking modal funnel

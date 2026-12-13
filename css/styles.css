@@ -22,6 +22,7 @@
    converted to bundled imports automatically.
    ============================================================================= */
 
+@import url('fonts.css');
 @import url('base.css');
 @import url('animations.css');
 @import url('components.css');
@@ -30,3 +31,4 @@
 @import url('showcase.css');
 @import url('landing.css');
 @import url('revamp.css');
+@import url('redesign.css');

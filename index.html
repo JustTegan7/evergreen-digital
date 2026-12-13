@@ -166,7 +166,7 @@
         <a class="nav__phone" href="tel:+12532545368" aria-label="Call Evergreen Digital at (253) 254-5368">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span class="nav__phone-num">(253) 254-5368</span>
         </a>
-        <button class="nav__cta" data-modal-trigger aria-haspopup="dialog">
+        <button class="nav__cta" data-demo-trigger aria-haspopup="dialog">
           Get Your Free Demo →
         </button>
       </div>
@@ -185,12 +185,13 @@
             <em>Built to grow.</em>
           </h1>
           <p class="hero__subheading reveal reveal-delay-2">
-            Evergreen designs, builds and manages websites and business
-            software for local companies. Plans start at $50/mo, with
-            month-to-month options and no surprises.
+            Evergreen is a small, local team that designs, builds and manages
+            websites and business software for local companies. Agency quality
+            without the agency prices, made by real people, never AI slop.
+            Plans start at $50/mo, month-to-month, no surprises.
           </p>
           <div class="hero__actions reveal reveal-delay-3">
-            <button class="btn-primary" data-modal-trigger aria-haspopup="dialog">
+            <button class="btn-primary" data-demo-trigger aria-haspopup="dialog">
               Get Your Free Demo →
             </button>
             <a href="#audit" class="btn-ghost">Free Website Check ↓</a>
@@ -223,11 +224,16 @@
       </div>
     </section>
 
-    <section class="focus" aria-label="Our focus">
+    <section class="focus" aria-label="Why Evergreen">
       <div class="focus__in">
-        <p class="focus__text reveal">We focus on your online presence, <em>so you can focus on your business.</em></p>
-        <button class="btn-primary reveal reveal-delay-1" data-modal-trigger aria-haspopup="dialog">Get Your Free Demo →</button>
+        <p class="focus__text reveal">Your online presence is our full-time job. <em>Your business gets your full attention.</em></p>
+        <button class="btn-primary reveal reveal-delay-1" data-demo-trigger aria-haspopup="dialog">Get Your Free Demo →</button>
       </div>
+      <ul class="focus__points">
+        <li class="reveal"><h3>Agency experience, local prices</h3><p>Strategy, design, hosting, security and ongoing care from one small team who knows your name. The same experience a big digital agency gives you, without paying their prices.</p></li>
+        <li class="reveal reveal-delay-1"><h3>Made by people, not AI slop</h3><p>Every site is designed and written for your business, by hand. No generic templates, no copy-and-paste filler, no robotic AI text.</p></li>
+        <li class="reveal reveal-delay-2"><h3>More than just a website</h3><p>Local SEO, updates, edits, bookings, online stores and business software, all handled so you can get back to running your day.</p></li>
+      </ul>
     </section>
 
     <!-- Facts strip: static, no motion -->
@@ -312,7 +318,7 @@
         <p class="section-label reveal">Our Work</p>
         <h2 class="reveal">Real sites.<br />Built for real businesses.</h2>
         <p class="section-sub reveal">
-          Client projects, demonstration sites and personal builds, labeled as
+          Client projects and personal builds, labeled as
           what they are. Open any of them and click around.
         </p>
 
@@ -344,24 +350,7 @@
         </div>
         <div class="work-group">
           <div class="work-group__head">
-            <h3 class="work-group__title">02 · Demonstration sites</h3>
-            <p class="work-group__note">Built to show what a site for your industry could look like. Not a client.</p>
-          </div>
-          <div class="work-group__grid">
-            <a class="work-card work-card--solo" href="https://tatas-mexican-restaurant.vercel.app/" target="_blank" rel="noopener">
-              <span class="work-card__frame"><img src="assets/images/work/tatas.webp" alt="Tata's Mexican Restaurant demo website with weekly specials, menu and online ordering" width="1280" height="800" loading="lazy" decoding="async" /></span>
-              <span class="work-card__body">
-                <span class="work-card__tags"><span class="more-work__tag">Demonstration</span></span>
-                <span class="work-card__name">Tata's Mexican Restaurant</span>
-                <span class="work-card__sub">Birria &amp; tacos, Everett</span>
-                <span class="work-card__go">Visit site<span class="sr-only"> (opens in a new tab)</span> ↗</span>
-              </span>
-            </a>
-          </div>
-        </div>
-        <div class="work-group">
-          <div class="work-group__head">
-            <h3 class="work-group__title">03 · Personal projects</h3>
+            <h3 class="work-group__title">02 · Personal projects</h3>
             <p class="work-group__note">Built by our team for ourselves.</p>
           </div>
           <div class="work-group__grid">
@@ -1082,7 +1071,7 @@
     <nav class="dots" aria-label="Page sections" data-dots></nav>
     <div class="sticky-cta" data-sticky-cta aria-hidden="true">
       <span>Free 20-minute call. No pressure.</span>
-      <button class="sticky-cta__btn" data-modal-trigger aria-haspopup="dialog" tabindex="-1">Get Your Free Demo →</button>
+      <button class="sticky-cta__btn" data-demo-trigger aria-haspopup="dialog" tabindex="-1">Get Your Free Demo →</button>
     </div>
 
     </main>
@@ -1124,6 +1113,48 @@
        Step 1: Lead form  →  Step 2: Inline Calendly embed
        Triggered by any [data-modal-trigger] element.
        ===================================================================== -->
+    <div class="modal-overlay" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-heading" hidden>
+      <div class="modal">
+        <button class="modal__close" type="button" aria-label="Close">&times;</button>
+        <div class="modal__step">
+          <div class="modal__header">
+            <p class="modal__label">Free Demo</p>
+            <h2 class="modal__heading" id="demo-heading">See what your site could be. Free.</h2>
+            <p class="modal__urgency">
+              <span class="urgency-dot" aria-hidden="true"></span>
+              Real design by real people, never AI slop. No cost, no pressure.
+            </p>
+          </div>
+          <form class="modal__form" action="https://formspree.io/f/mzdjabqr" method="POST">
+            <div class="modal__form-row">
+              <div class="modal__form-group">
+                <label class="modal__label-field" for="demo-name">Your Name <span aria-hidden="true">*</span></label>
+                <input class="modal__input" type="text" id="demo-name" name="name" placeholder="John Smith" required autocomplete="name" />
+              </div>
+              <div class="modal__form-group">
+                <label class="modal__label-field" for="demo-email">Email <span aria-hidden="true">*</span></label>
+                <input class="modal__input" type="email" id="demo-email" name="email" placeholder="john@yourbusiness.com" required autocomplete="email" />
+              </div>
+            </div>
+            <div class="modal__form-group">
+              <label class="modal__label-field" for="demo-link">Your website or business page <span aria-hidden="true">*</span></label>
+              <input class="modal__input" type="text" id="demo-link" name="current_site_or_page" placeholder="yourbusiness.com or facebook.com/yourbusiness" required autocomplete="url" />
+              <span class="modal__hint">No site yet? Paste your Facebook, Yelp, Google or Instagram page, or wherever customers find you. We will look it over.</span>
+            </div>
+            <div class="modal__form-group">
+              <label class="modal__label-field" for="demo-business">Business Name <span class="optional">(optional)</span></label>
+              <input class="modal__input" type="text" id="demo-business" name="business" placeholder="Smith's Auto Repair" autocomplete="organization" />
+            </div>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+            <input type="hidden" name="_subject" value="Free Demo Request" />
+            <input type="hidden" name="_next" value="https://www.evergreendigitalco.com/thank-you.html" />
+            <button class="modal__submit" type="submit">Send Me My Free Demo →</button>
+            <p class="modal__disclaimer">We review it and email you within 1 business day. No spam, no obligation.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+
     <div
       class="modal-overlay"
       id="booking-modal"
@@ -1141,7 +1172,7 @@
         <!-- ── Step 1: Lead Capture Form ── -->
         <div class="modal__step" id="modal-step-1">
           <div class="modal__header">
-            <p class="modal__label">Your Free Demo</p>
+            <p class="modal__label">Free Discovery Call</p>
             <h2 class="modal__heading" id="modal-heading">
               Let's talk about your business.
             </h2>

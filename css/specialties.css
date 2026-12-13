@@ -74,3 +74,8 @@
 .has-campaign-bar .hero__grid, .has-campaign-bar .cm-hero { padding-top: calc(88px + var(--bar-h) + clamp(24px, 5vw, 72px)); }
 @media (max-width: 640px) { :root { --bar-h: 56px; } .campaign-bar { font-size: 12.5px; padding-block: 6px; } .campaign-bar__tag { display: none; } }
 @media (max-width: 900px) { .has-campaign-bar .hero__grid { padding-top: calc(130px + var(--bar-h)); } }
+
+/* ReLoved panel: show the whole landing page, gliding top to bottom, so nothing is cropped */
+.scroll-shot { object-position: top center; animation: hero-scroll 36s ease-in-out 1s infinite alternate; }
+.spec-panel__frame:hover .scroll-shot { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .scroll-shot { animation: none; } }

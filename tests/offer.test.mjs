@@ -5,8 +5,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PLANS, PLAN_ORDER, FEATURES, ADDONS, POS, TERMS, RETIRED, featureList } from "../js/offer.js";
-import { includesHTML } from "../js/planbuilder.js";
+import { PLANS, PLAN_ORDER, FEATURE_ROWS, ADDONS, POS, TERMS, RETIRED, featureList, addedFeatures, installments, buyoutPrice } from "../js/offer.js";
+import { includesHTML, estimate } from "../js/planbuilder.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -29,13 +29,14 @@ const num = (s) => Number(s.replace(/,/g, ""));
 const plans = Object.values(PLANS);
 const monthly = new Set([
   ...plans.map((p) => p.fee),
-  ...ADDONS.map((a) => a.fee),
-  ...ADDONS.filter((a) => a.extraPlatformFee).map((a) => a.extraPlatformFee),
-  ...ADDONS.filter((a) => a.extraSeatFee).map((a) => a.extraSeatFee),
-  POS.reader,
-  POS.terminal,
+  ...ADDONS.filter((a) => a.fee != null).map((a) => a.fee),
+  POS.basic,
+  POS.smart,
+  // Setup installments (MSA section 3), e.g. Growth $125/mo over 12 months
+  ...plans.flatMap((p) => [3, 6, 12].map((n) => Math.round(installments(p.setup, n).each))),
 ]);
-const setups = new Set([...plans.map((p) => p.setup), ...ADDONS.filter((a) => a.setup).map((a) => a.setup)]);
+// Add-ons have no setup fees in the MSA, so only plan setup fees may appear.
+const setups = new Set(plans.map((p) => p.setup));
 
 test("there are pages to check", () => {
   assert.ok(pages.length >= 10, `only found ${pages.length} pages`);
@@ -73,6 +74,13 @@ test("plan cards show the right price for each plan", () => {
         bad.push(`${rel}:${lineOf(text, m.index)} ${plan.name} shows $${m[2]} + $${m[3]}`);
     }
   }
+  assert.deepEqual(bad, []);
+});
+
+test("no bank-transfer (ACH) discount is offered (not in the MSA)", () => {
+  const bad = [];
+  for (const { rel, text } of pages)
+    for (const m of text.matchAll(/take 2% off|save 2%|\(ACH\)/gi)) bad.push(`${rel}:${lineOf(text, m.index)} "${m[0]}"`);
   assert.deepEqual(bad, []);
 });
 
@@ -123,8 +131,39 @@ test("retired offerings are gone", () => {
 /* ── Plan features: homepage cards and the plan builder ────────────────── */
 const decode = (t) => t.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/<[^>]+>/g, "").trim();
 
-test("every plan has features in offer.js", () => {
-  for (const k of PLAN_ORDER) assert.ok(FEATURES[k]?.items.length, `${k} has no features`);
+test("MSA section 1: plan features", () => {
+  const has = (k, label) => featureList(k).concat(addedFeatures(k)).some((f) => f.startsWith(label));
+  const full = (k) => FEATURE_ROWS.filter((r) => r[k]).length;
+  assert.ok(full("basic") < full("growth") && full("growth") < full("elite"), "each plan includes more than the one below");
+  assert.ok(!has("basic", "Google Business Profile setup"), "Basic does not include GBP setup (MSA table)");
+  assert.ok(has("growth", "Google Business Profile setup") && !has("growth", "Google Business Profile management"));
+  for (const f of ["Google Business Profile management", "Review monitoring", "Review responses", "Review generation", "Priority email and phone support"]) assert.ok(has("elite", f), `Elite missing ${f}`);
+  assert.ok(!featureList("elite").some((f) => /\d+ (campaign|post)/i.test(f)), "no Elite quantities until approved");
+});
+
+test("MSA section 3: setup installments", () => {
+  const want = { basic: [333.33, 166.67, 83.33], growth: [500, 250, 125], elite: [666.67, 333.33, 166.67] };
+  for (const [k, each] of Object.entries(want))
+    [3, 6, 12].forEach((n, i) => {
+      const p = installments(PLANS[k].setup, n);
+      assert.equal(p.each, each[i], `${k} ${n} months`);
+      assert.equal(Math.round((p.each * (n - 1) + p.last) * 100) / 100, PLANS[k].setup, `${k} ${n} months adds up`);
+    });
+});
+
+test("MSA section 5: buyout prices", () => {
+  assert.deepEqual(PLAN_ORDER.map((k) => [buyoutPrice(k, false), buyoutPrice(k, true)]), [[600, 300], [1800, 900], [4200, 2100]]);
+});
+
+test("builder: due at signing is the first setup payment; custom quotes and included add-ons add nothing", () => {
+  const pre = estimate({ plan: "growth", prepay: true });
+  assert.equal(pre.prepayAmount, 1500);
+  assert.equal(pre.firstYear, 1500 + 1500);
+  const e = estimate({ plan: "elite", addons: ["rep", "photo", "ads"], split: 3, smartPos: 1 });
+  assert.equal(e.dueAtSigning, 666.67);
+  assert.equal(e.monthly, 350 + 350 + 30);
+  assert.equal(e.quotes, 1);
+  assert.ok(!e.lines.some(([n]) => n === "Reputation management"), "included with Elite, not charged");
 });
 
 test("homepage plan cards list exactly the features in offer.js", () => {
@@ -148,5 +187,21 @@ test("plan builder shows the picked plan's features from offer.js", () => {
   // Elite must show what it adds over Growth
   const elite = includesHTML("elite");
   assert.match(elite, /Everything in Growth/);
-  for (const f of FEATURES.elite.items) assert.ok(decode(elite).includes(f), `Elite builder missing "${f}"`);
+  for (const f of addedFeatures("elite")) assert.ok(decode(elite).includes(f), `Elite builder missing "${f}"`);
+});
+
+test("homepage FAQ buyout table matches the MSA formula", () => {
+  const home = pages.find((p) => p.rel === "index.html").text;
+  for (const k of PLAN_ORDER)
+    for (const [when, after] of [["before", false], ["after", true]]) {
+      const m = home.match(new RegExp(`data-buyout="${k}-${when}">\\$([\\d,]+)<`));
+      assert.ok(m, `missing ${k} ${when}`);
+      assert.equal(num(m[1]), buyoutPrice(k, after), `${k} ${when}`);
+    }
+});
+
+test("/starter/ stays unlisted: noindex and not in the sitemap", () => {
+  const starter = fs.readFileSync(path.join(ROOT, "starter/index.html"), "utf8");
+  assert.match(starter, /<meta name="robots" content="noindex/);
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8"), /\/starter\//);
 });

@@ -5,17 +5,17 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CAMPAIGN as C } from "../js/campaign-config.js";
+import { CAMPAIGN as C, campaignWindowText } from "../js/campaign-config.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.evergreendigitalco.com";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const f = (iso, o) => new Intl.DateTimeFormat("en-US", { timeZone: C.timeZone, ...o }).format(new Date(iso));
 const md = { month: "long", day: "numeric" };
-const windowText = `${f(C.opensAt, md)} to ${f(C.closesAt, { day: "numeric" })}, ${f(C.closesAt, { year: "numeric" })}`;
+const windowText = campaignWindowText(C);
 const url = SITE + C.path;
 const title = `${C.name} | Free Websites for Nonprofits | Evergreen Digital`;
-const desc = `Evergreen Digital is building free websites for ${C.slots} nonprofit and charitable organizations in Snohomish County and beyond. Applications ${windowText}, Pacific Time.`;
+const desc = `Free Basic websites, with 12 months of hosting and care, for nonprofits, charities and approved small businesses in Snohomish County and beyond. Applications ${windowText}, Pacific Time.`;
 
 const terms = C.terms.map((t) => `          <li>${esc(t)}</li>`).join("\n");
 const phone = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" width="15" height="15"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>';
@@ -84,7 +84,7 @@ const html = `<!doctype html>
       <section class="cm-wrap cm-split" aria-label="What is included">
         <div>
           <p class="section-label">What is included</p>
-          <h2>Three organizations. One full website each.</h2>
+          <h2>A free Basic website, and a year of care.</h2>
         </div>
         <div>
           <ul class="cm-terms">
@@ -129,7 +129,7 @@ ${terms}
               <div><label class="cm-label" for="cphone">Phone <span class="cm-hint">Optional</span></label><input type="tel" id="cphone" name="phone" autocomplete="tel" /></div>
             </div>
             <div>
-              <label class="cm-label" for="status">Charitable status</label>
+              <label class="cm-label" for="status">Organization type</label>
               <select id="status" name="charitable_status" required>
                 <option value="">Select one</option>
                 <option>Registered 501(c)(3) public charity</option>
@@ -137,6 +137,7 @@ ${terms}
                 <option>Fiscally sponsored</option>
                 <option>Application for status in progress</option>
                 <option>Other community or charitable organization</option>
+                <option>Small business</option>
               </select>
             </div>
             <div><label class="cm-label" for="mission">Your mission <span class="cm-hint">Who do you serve and how?</span></label><textarea id="mission" name="mission" required></textarea></div>

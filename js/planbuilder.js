@@ -2,8 +2,7 @@
  * planbuilder.js, interactive plan and add-on price estimate
  * Evergreen Digital · evergreendigitalco.com
  *
- * KEEP IN SYNC with the contract (Schedule A) and the Packages and Add-Ons
- * sections. Prices here are hand-written on purpose, like industry.js.
+ * Prices, add-ons and terms come from js/offer.js (single source of truth).
  *   Plans:   Basic $50 / Growth $150 / Elite $350 (Ultra-Lite retired Dec 2026)
  *   Setup:   $1,000 / $1,500 / $2,000
  *   Prepay:  12 months for the price of 10 (plan fee only)
@@ -12,28 +11,7 @@
  *   is included with Growth and Elite. POS is Growth and Elite only.
  */
 
-"use strict";
-
-const PLANS = {
-  basic: { name: "Basic", fee: 50, setup: 1000 },
-  growth: { name: "Growth", fee: 150, setup: 1500 },
-  elite: { name: "Elite", fee: 350, setup: 2000 },
-};
-
-// included: plan keys where the add-on costs nothing extra
-const ADDONS = [
-  { id: "sms", name: "SMS + Email Marketing", fee: 149, setup: 300, note: "Email is included with Elite" },
-  { id: "rep", name: "Reputation Monitoring", fee: 99, setup: 150, included: ["growth", "elite"] },
-  { id: "social", name: "Social Media Management (2 platforms)", fee: 399, setup: 300, note: "+$100/mo per extra platform" },
-  { id: "ads", name: "Google Ads Management", fee: 350, setup: 500, note: "Ad spend billed by Google" },
-  { id: "shop", name: "eCommerce Storefront", fee: 149, setup: 500, note: "Plus 1% of sales" },
-  { id: "portal", name: "Custom Business Portal (from)", fee: 199, setup: 500, note: "Final price quoted by scope" },
-  { id: "juniper", name: "Juniper (booking, storefront, staff)", fee: 69, included: ["growth", "elite"] },
-  { id: "grove", name: "Grove (CRM)", fee: 39, included: ["growth", "elite"] },
-];
-const POS = { reader: 20, terminal: 30 };
-
-const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+import { PLANS, ADDONS, POS, money } from "./offer.js";
 
 export function initPlanBuilder() {
   const controls = document.querySelector("[data-builder-controls]");

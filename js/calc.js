@@ -4,9 +4,9 @@
    generate_lead (lead_source: cost_calculator) fires on the CTA click. */
 
 const GOOD_RATE = 0.04; // well-built local site, visitor to customer
-const PLAN_PRICE = 150; // Growth plan, per month
+import { PLANS, money } from "./offer.js";
 
-const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+const PLAN_PRICE = PLANS.growth.fee; // Growth plan, per month
 const track = (name, params = {}) => {
   if (typeof gtag === "function") gtag("event", name, params);
 };

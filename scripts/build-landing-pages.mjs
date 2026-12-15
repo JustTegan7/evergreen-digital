@@ -21,6 +21,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { PLANS, COPY, money } from "../js/offer.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.evergreendigitalco.com";
@@ -32,7 +33,7 @@ const NEARBY = "Everett, Mill Creek, Lynnwood, Bothell, Marysville, Edmonds, Sno
 
 const FAQ_PRICE = {
   q: "How much does a website cost?",
-  a: "Our plans run from $50 to $350 a month with a one-time setup fee of $1,000 to $2,000 depending on the plan. Hosting, security, backups, and updates are included in every plan, so there's no surprise bill later. Growth and Elite are month-to-month, and you can split your setup fee into monthly payments with no interest.",
+  a: `Our plans run from ${COPY.feeRange} with a one-time setup fee of ${COPY.setupRange} depending on the plan. Hosting, security, backups, and updates are included in every plan, so there's no surprise bill later. ${COPY.termSentence}`,
 };
 const FAQ_TIME = {
   q: "How long does it take?",
@@ -54,12 +55,12 @@ const PAGES = [
     showcase: "portfolio",
     plan: "Basic",
     problemsHeading: "Why your work deserves its own site",
-    title: "Portfolio Websites from $50/mo | Artists & Photographers | Evergreen Digital",
+    title: `Portfolio Websites from ${COPY.from} | Artists & Photographers | Evergreen Digital`,
     description:
-      "Portfolio websites for artists, photographers, designers, and job seekers in Snohomish County. Your own domain, a fast gallery, and hosting included from $50/mo.",
+      `Portfolio websites for artists, photographers, designers, and job seekers in Snohomish County. Your own domain, a fast gallery, and hosting included from ${COPY.from}.`,
     h1: "Portfolio websites for artists, photographers, and creatives",
     intro:
-      "You don't need a business to need a website. A clean portfolio at your own name shows your work better than any social profile, and with our Basic plan it's $50 a month with hosting, security, backups, and monthly edits included.",
+      `You don't need a business to need a website. A clean portfolio at your own name shows your work better than any social profile, and with our Basic plan it's ${COPY.fromFee} a month with hosting, security, backups, and monthly edits included.`,
     problems: [
       ["Your work is scattered", "Instagram, Behance, a Google Drive link, a PDF resume. One site at your own name pulls it together so people see your best work first, every time."],
       ["Site builders eat your weekends", "Template builders look easy until you're fighting a layout at midnight. We build it for you from layouts that already work, so you can get back to the actual work."],
@@ -74,7 +75,7 @@ const PAGES = [
       "Room to grow into more pages or a print shop later",
     ],
     faqs: [
-      { q: "What does a portfolio site cost?", a: "Our Basic plan is $50 a month with a one-time $1,000 setup and a 3, 6, or 12-month term. You can split the setup into monthly payments with no interest. That covers the build, hosting, security, backups, 30 minutes of edits a month, and a monthly check-in." },
+      { q: "What does a portfolio site cost?", a: `Our Basic plan is ${COPY.fromFee} a month with a one-time ${money(PLANS.basic.setup)} setup, month-to-month. ${COPY.splitSentence} That covers the build, hosting, security, backups, 30 minutes of edits a month, and a monthly check-in.` },
       { q: "Can I sell prints or book shoots later?", a: "Yes. You can move up to a bigger plan any time, or add our eCommerce Storefront to sell prints online. Nothing has to be rebuilt." },
       { q: "Do I need to be a business?", a: "No. Plenty of our sites are for individuals: artists, photographers, designers, students, and anyone who wants a professional home for their work or resume." },
       FAQ_TIME,
@@ -89,7 +90,7 @@ const PAGES = [
     plan: "Growth",
     title: "Websites for Auto Detailers in Everett, WA | Evergreen Digital",
     description:
-      "Websites for auto detailing businesses in Everett, WA. Before and after galleries, clear packages, quote requests, and local SEO. Plans from $50/mo.",
+      `Websites for auto detailing businesses in Everett, WA. Before and after galleries, clear packages, quote requests, and local SEO. Plans from ${COPY.from}.`,
     h1: "Websites for auto detailers in Everett",
     intro:
       "Detailing sells on before and after photos and on how fast someone can get a quote. If your best work lives only on Instagram, the people searching \"car detailing near me\" in Everett are finding someone else first.",
@@ -122,7 +123,7 @@ const PAGES = [
     plan: "Growth",
     title: "Church Websites in Snohomish County, WA | Evergreen Digital",
     description:
-      "Church websites for congregations in Snohomish County. Service times, Plan Your Visit, events, sermons, and online giving, kept up to date for you. From $50/mo.",
+      `Church websites for congregations in Snohomish County. Service times, Plan Your Visit, events, sermons, and online giving, kept up to date for you. From ${COPY.from}.`,
     h1: "Church websites for Snohomish County congregations",
     intro:
       "Almost every first-time guest visits your website before they visit on Sunday. They want three things: when services are, what to expect, and whether they'll feel welcome. Most church sites make them dig for all three.",
@@ -155,7 +156,7 @@ const PAGES = [
     plan: "Growth",
     title: "Salon & Barbershop Websites in Mill Creek, WA | Evergreen Digital",
     description:
-      "Websites for hair salons and barbershops in Mill Creek and Snohomish County. Service menus, stylist pages, galleries, and online booking. Plans from $50/mo.",
+      `Websites for hair salons and barbershops in Mill Creek and Snohomish County. Service menus, stylist pages, galleries, and online booking. Plans from ${COPY.from}.`,
     h1: "Websites for salons and barbershops in Mill Creek",
     intro:
       "People choose a stylist with their eyes, then book with their thumbs. Your site has to show off real work, make prices clear, and get someone into the booking calendar in a few taps. We build salon sites around exactly that.",
@@ -189,7 +190,7 @@ const PAGES = [
     plan: "Growth",
     title: "Websites for Contractors & Home Services in Everett, WA | Evergreen Digital",
     description:
-      "Websites for plumbers, electricians, HVAC, roofers, and contractors in Everett, WA. Tap-to-call, service area pages, reviews, and quote forms. From $50/mo.",
+      `Websites for plumbers, electricians, HVAC, roofers, and contractors in Everett, WA. Tap-to-call, service area pages, reviews, and quote forms. From ${COPY.from}.`,
     h1: "Websites for contractors and home service pros in Everett",
     intro:
       "When a water heater fails at 7am, homeowners call the first company that looks trustworthy on their phone. Plumbers, electricians, HVAC techs, and roofers win that call with a fast site, a big phone button, and reviews right up front.",
@@ -222,7 +223,7 @@ const PAGES = [
     plan: "Growth",
     title: "Restaurant Websites in Lynnwood, WA | Evergreen Digital",
     description:
-      "Restaurant websites in Lynnwood and Snohomish County. Mobile-friendly menus, hours, online ordering links, and catering pages, kept current for you. From $50/mo.",
+      `Restaurant websites in Lynnwood and Snohomish County. Mobile-friendly menus, hours, online ordering links, and catering pages, kept current for you. From ${COPY.from}.`,
     h1: "Restaurant websites in Lynnwood",
     intro:
       "Hungry people decide where to eat in under a minute, almost always on a phone. If your menu is a blurry PDF or your hours are out of date, they're already heading somewhere else.",
@@ -255,7 +256,7 @@ const PAGES = [
     plan: "Elite",
     title: "Boutique & Gift Shop Websites in Edmonds, WA | Evergreen Digital",
     description:
-      "Websites and online stores for boutiques and gift shops in Edmonds and Snohomish County. Managed storefronts at 1% per sale, not 5 to 8%. From $50/mo.",
+      `Websites and online stores for boutiques and gift shops in Edmonds and Snohomish County. Managed storefronts at 1% per sale, not 5 to 8%. From ${COPY.from}.`,
     h1: "Websites and online stores for Edmonds boutiques",
     intro:
       "A boutique wins on feel, not price. Your site should feel like walking into your shop, and it should keep selling after you lock the door. Most shop owners just don't have time to run an online store on top of a real one.",
@@ -290,7 +291,7 @@ const PAGES = [
     calculator: true,
     title: "Game Store & Card Shop Websites in Everett, WA | Evergreen Digital",
     description:
-      "Websites for game stores, card shops, and hobby shops in Everett and Snohomish County. Event calendars with RSVPs, trade-in pages, and local SEO. Free cost calculator. From $50/mo.",
+      `Websites for game stores, card shops, and hobby shops in Everett and Snohomish County. Event calendars with RSVPs, trade-in pages, and local SEO. Free cost calculator. From ${COPY.from}.`,
     h1: "Websites for game stores and card shops in Everett",
     intro:
       "Game stores run on regulars. People find you when they search for a Friday night tournament, a place to sell their cards, or somewhere to play on the weekend. If your events, hours, and trade-in info aren't easy to find online, they end up at another shop. We build game store sites around getting those players through your door.",
@@ -344,7 +345,7 @@ function head({ title, description, url, schema }) {
 ${JSON.stringify(schema, null, 2).replace(/^/gm, "      ")}
     </script>
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
-    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-latin-500-normal.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin-500-normal.woff2" crossorigin />
     <link rel="stylesheet" href="/css/styles.css" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0JSYKGG8L"></script>
@@ -492,7 +493,7 @@ function landingPage(p) {
         areaServed: p.city === "Snohomish County"
           ? { "@type": "AdministrativeArea", name: "Snohomish County, Washington" }
           : [{ "@type": "City", name: `${p.city}, WA` }, { "@type": "AdministrativeArea", name: "Snohomish County, Washington" }],
-        offers: { "@type": "Offer", priceCurrency: "USD", price: "50", description: "Monthly plans from $50/mo plus one-time setup" },
+        offers: { "@type": "Offer", priceCurrency: "USD", price: "50", description: `Monthly plans from ${COPY.from} plus one-time setup` },
         url,
       },
       {
@@ -529,7 +530,7 @@ ${nav}
           <a class="btn-primary" href="/#contact">Book a Free Discovery Call →</a>
           <a class="btn-ghost" href="/demos/${p.showcase}/">See a ${esc(p.nicheShort)} demo →</a>
         </div>
-        <p class="lp-hero__price">Plans from $50/mo · Most sites live in 2 to 3 weeks · Local to Snohomish County</p>${p.ownerPage ? `
+        <p class="lp-hero__price">Plans from ${COPY.from} · Most sites live in 2 to 3 weeks · Local to Snohomish County</p>${p.ownerPage ? `
         <p class="lp-hero__price"><a class="lp-owner-link" href="${p.ownerPage.href}">${esc(p.ownerPage.text)}</a></p>` : ""}
       </div>
     </header>
@@ -598,7 +599,7 @@ function hubPage() {
   };
   return `${head({
     title: "Websites by Industry | Evergreen Digital, Snohomish County WA",
-    description: "Website design and monthly care plans for local businesses in Snohomish County: detailers, churches, salons, contractors, restaurants, boutiques, plus portfolio sites for artists and photographers from $50/mo.",
+    description: `Website design and monthly care plans for local businesses in Snohomish County: detailers, churches, salons, contractors, restaurants, boutiques, plus portfolio sites for artists and photographers from ${COPY.from}.`,
     url,
     schema,
   })}
@@ -609,7 +610,7 @@ ${nav}
       <div class="section-wrap">
         <p class="hero__tag">Industries</p>
         <h1 class="lp-hero__h1">Websites built for how you actually work</h1>
-        <p class="lp-hero__intro">Every business, and every creative, loses visitors in different places. Pick yours to see what we focus on. Plans start at $50/mo.</p>
+        <p class="lp-hero__intro">Every business, and every creative, loses visitors in different places. Pick yours to see what we focus on. Plans start at ${COPY.from}.</p>
       </div>
     </header>
     <main>

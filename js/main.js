@@ -34,6 +34,7 @@ import { initSpecialties }            from './specialties.js';
 import './campaign.js';
 import { initStory }                   from './story.js';
 import { initPlanBuilder }             from './planbuilder.js';
+import { initLeadForms }               from './lead.js';
 
 // ─── Initialise all modules ───────────────────────────────────────────────────
 // Modules execute after DOM parsing is complete (ES module default behaviour).
@@ -48,3 +49,4 @@ initAuditWidgets();   // Free website check (homepage + landing pages)
 initSpecialties();    // Our Specialties scroll section
 initStory();         // Section progress dots, sticky call-to-action
 initPlanBuilder();   // Interactive plan and add-on price builder
+initLeadForms();     // Lead forms -> /api/lead (Grove + auto-reply)

@@ -161,13 +161,13 @@ export function reportEmailHtml(report, intro) {
   </div>`;
 }
 
-export async function sendEmail({ to, subject, html, replyTo }) {
+export async function sendEmail({ to, subject, html, replyTo, from: fromOverride }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.warn("[audit] RESEND_API_KEY not set; email skipped:", subject);
     return { ok: false, skipped: true };
   }
-  const from = process.env.AUDIT_FROM_EMAIL || "Evergreen Site Check <onboarding@resend.dev>";
+  const from = fromOverride || process.env.AUDIT_FROM_EMAIL || "Evergreen Site Check <onboarding@resend.dev>";
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",

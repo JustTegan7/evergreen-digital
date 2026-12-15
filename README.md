@@ -159,6 +159,7 @@ Live Server can't run `/api`. Use `npm run dev` (Node 20+) and open http://local
 | [Google Analytics 4](https://analytics.google.com) | Traffic + conversion tracking | Tracking ID: `G-X0JSYKGG8L` |
 | [Calendly](https://calendly.com) | Discovery call scheduling | Inline embed in modal step 2 |
 | [Resend](https://resend.com) | Emails website-check leads | `RESEND_API_KEY` env var |
+| Grove (thegrovecms.com) | Every lead form posts to `/api/lead`, which signs and sends it to Grove (Unclaimed leads), alerts the team inbox and emails the visitor a thank-you from hello@ | `GROVE_INBOUND_URL`, `GROVE_INBOUND_SECRET`, `LEAD_FROM_EMAIL` |
 | [PageSpeed Insights API](https://developers.google.com/speed/docs/insights/v5/get-started) | Mobile speed score in the website check | `PAGESPEED_API_KEY` env var |
 | [Places API (New)](https://developers.google.com/maps/documentation/places/web-service/text-search) | Google Business Profile check (optional) | `GOOGLE_PLACES_API_KEY` env var |
 

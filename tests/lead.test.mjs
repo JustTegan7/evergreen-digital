@@ -71,3 +71,15 @@ test("no page still posts to Formspree", () => {
     assert.doesNotMatch(fs.readFileSync(new URL("../" + f, import.meta.url), "utf8"), /formspree/i, f);
   }
 });
+
+test("Calendly booking and website check leads map to Grove with no extra auto-reply", () => {
+  const b = toGroveLead({ name: "Al", email: "al@x.co", business: "Al's", interest: "Growth", budget: "$150", form_placement: "booking_modal" });
+  assert.equal(b.type.kind, "booking");
+  assert.match(b.lead.message, /Discovery call booking[\s\S]*Interest: Growth[\s\S]*Budget: \$150/);
+  assert.equal(autoReply(b.lead, b.type), null);
+  const c = toGroveLead({ email: "c@x.co", website: "https://c.com", score: "62/100 (C)", biggest_problems: "Slow, no SSL", attribution: { form_placement: "website_check", gclid: "g1" } });
+  assert.equal(c.type.kind, "check");
+  assert.equal(c.lead.attribution.gclid, "g1");
+  assert.match(c.lead.message, /Score: 62\/100[\s\S]*Biggest problems: Slow, no SSL/);
+  assert.equal(autoReply(c.lead, c.type), null);
+});

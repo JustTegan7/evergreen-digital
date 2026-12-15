@@ -13,6 +13,8 @@ export const FORM_TYPES = {
   demo_modal: { kind: "demo", label: "Free demo request" },
   contact_section: { kind: "call", label: "Discovery call request" },
   community_application: { kind: "community", label: "Community Initiative application" },
+  booking_modal: { kind: "booking", label: "Discovery call booking (Calendly popup)" },
+  website_check: { kind: "check", label: "Free website check" },
 };
 
 // Fields that map onto Grove's own fields, or are form plumbing. Everything else goes in the message.
@@ -102,6 +104,8 @@ const wrap = (inner) => `<div style="font-family:Arial,Helvetica,sans-serif;max-
 
 /** The thank-you email the visitor gets right away. Signed by the team, not a person. */
 export function autoReply(lead, type) {
+  // Calendly confirms bookings and the website check shows the report, so no extra email.
+  if (type.kind === "booking" || type.kind === "check") return null;
   const first = (lead.name || "").split(" ")[0] || "there";
   if (type.kind === "community") {
     return {

@@ -25,7 +25,8 @@ function store() {
   }
 }
 
-function attribution() {
+/** Ad and landing-page details saved at the start of the visit. */
+export function leadAttribution() {
   try {
     return JSON.parse(sessionStorage.getItem(KEY) || "{}") || {};
   } catch {
@@ -65,7 +66,7 @@ export function initLeadForms() {
       // Same key on a retry of the same submission, so Grove never makes a duplicate.
       form.dataset.idem ||= crypto.randomUUID?.() || String(Date.now()) + Math.random().toString(36).slice(2);
       const f = fields(form);
-      const body = { ...f, attribution: { ...attribution(), form_placement: f.form_placement } };
+      const body = { ...f, attribution: { ...leadAttribution(), form_placement: f.form_placement } };
       const label = btn?.textContent;
       if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
       try {
@@ -76,7 +77,7 @@ export function initLeadForms() {
         });
         const out = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(out.error || "Something went wrong.");
-        location.href = "/thank-you.html";
+        location.href = "/thank-you.html?f=" + encodeURIComponent(f.form_placement || "");
       } catch (err) {
         showError(form, err.message || "Something went wrong. Please email hello@evergreendigitalco.com.");
         if (btn) { btn.disabled = false; btn.textContent = label; }
@@ -84,3 +85,21 @@ export function initLeadForms() {
     });
   });
 }
+
+/**
+ * Sends a lead to /api/lead without waiting or leaving the page (used by the
+ * Calendly booking popup). keepalive lets it finish even if the page changes.
+ */
+export function sendLeadInBackground(fields, placement) {
+  try {
+    fetch("/api/lead", {
+      method: "POST",
+      keepalive: true,
+      headers: { "content-type": "application/json", "idempotency-key": crypto.randomUUID?.() || String(Date.now()) + Math.random().toString(36).slice(2) },
+      body: JSON.stringify({ ...fields, form_placement: placement, attribution: { ...leadAttribution(), form_placement: placement } }),
+    }).catch(() => {});
+  } catch {
+    /* never block the visitor */
+  }
+}
+

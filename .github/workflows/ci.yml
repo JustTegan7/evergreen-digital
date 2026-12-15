@@ -6,18 +6,22 @@ on:
   pull_request:
 
 jobs:
-  validate:
+  test:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Check file structure
-        run: |
-          echo "Checking project files..."
-          ls -R
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-      - name: Basic HTML validation (optional)
+      # Prices, terms and retired offerings must match js/offer.js
+      - name: Offer consistency and unit tests
+        run: npm test
+
+      # The /websites/ pages are generated. Fail if someone edited the
+      # generator (or js/offer.js) without regenerating, or edited the output by hand.
+      - name: Generated landing pages are up to date
         run: |
-          echo "No build step required for static site"
+          npm run pages
+          git diff --exit-code -- websites/

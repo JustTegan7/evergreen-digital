@@ -281,40 +281,62 @@
       <div class="check" aria-hidden="true">✓</div>
 
       <h1>You're all set.<br /><span>We'll be in touch.</span></h1>
-
-      <p class="intro">
-        Thanks for reaching out. Your request came through and we'll follow up
-        within 24 hours to schedule your free discovery call.
+      <p class="intro" data-ty="lead">
+        Thanks for reaching out to Evergreen Digital. Your request came through,
+        and we just sent a confirmation to your inbox from hello@evergreendigitalco.com.
       </p>
-
-      <div class="next-steps">
+      <p class="intro" data-ty="community" hidden>
+        Thank you for applying to the Evergreen Community Initiative. We received
+        your application and sent a confirmation to your inbox.
+      </p>
+      <div class="next-steps" data-ty="lead">
         <div class="next-steps__label">What happens next</div>
-
         <div class="step">
           <div class="step__num">1</div>
           <div class="step__text">
-            <strong>We'll email you within 24 hours</strong> to confirm your
-            call time and send a calendar invite.
+            <strong>A member of our team emails you within one business day</strong>
+            to learn about your business and set up your free demo.
           </div>
         </div>
-
         <div class="step">
           <div class="step__num">2</div>
           <div class="step__text">
-            <strong>On the call</strong> we'll look at your current online
-            presence and tell you exactly what we'd do differently.
+            <strong>We build your demo at no cost.</strong> A real preview of what
+            your site could be, made by real people.
           </div>
         </div>
-
         <div class="step">
           <div class="step__num">3</div>
           <div class="step__text">
-            <strong>You'll get a quote on the spot</strong>, no waiting, no back
-            and forth. Just a clear plan and a price.
+            <strong>We walk you through it</strong> and recommend the plan that
+            fits, with clear monthly and setup pricing. No pressure, no obligation.
           </div>
         </div>
+        <div class="next-steps__label" style="margin-top:20px">Help us prepare</div>
+        <p class="step__text" style="margin:0">
+          Reply to our email with your business name and what you do, your
+          website or where customers find you online now (Google, Facebook,
+          Instagram, Yelp), what you want your site to do, and the best time to
+          reach you.
+        </p>
       </div>
-
+      <div class="next-steps" data-ty="community" hidden>
+        <div class="next-steps__label">What happens next</div>
+        <div class="step">
+          <div class="step__num">1</div>
+          <div class="step__text"><strong>We review every application</strong> carefully.</div>
+        </div>
+        <div class="step">
+          <div class="step__num">2</div>
+          <div class="step__text"><strong>A member of our team will be in touch by email.</strong> If anything changes, just reply to our confirmation.</div>
+        </div>
+      </div>
+      <script>
+        // /thank-you.html?f=community_application shows the community version.
+        if (new URLSearchParams(location.search).get("f") === "community_application") {
+          document.querySelectorAll("[data-ty]").forEach(function (el) { el.hidden = el.dataset.ty !== "community"; });
+        }
+      </script>
       <a href="/" class="btn-home">← Back to Evergreen Digital</a>
     </div>
   </body>

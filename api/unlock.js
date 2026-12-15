@@ -17,6 +17,9 @@ import {
   reportEmailHtml,
   esc,
 } from "./_lib/support.js";
+import { createHash } from "node:crypto";
+import { toGroveLead } from "./_lib/lead-core.js";
+import { sendToGrove } from "./_lib/grove.js";
 
 // Timeout is set in vercel.json ("functions").
 
@@ -77,6 +80,18 @@ export default async function handler(req, res) {
       })
     );
   }
+
+  // Also into Grove's Unclaimed leads. Same report + email always gives the same key, so a retry never duplicates.
+  const { lead } = toGroveLead({
+    name,
+    email,
+    website: report.url,
+    business: report.businessName || undefined,
+    score: `${report.score}/100 (${report.grade})`,
+    biggest_problems: top.slice(0, 4).join(", ") || "none, solid site",
+    attribution: { ...(body.attribution && typeof body.attribution === "object" ? body.attribution : {}), form_placement: "website_check" },
+  });
+  if (lead) jobs.push(sendToGrove(lead, "chk-" + createHash("sha256").update(`${body.token}|${email}`).digest("hex").slice(0, 40)));
 
   await Promise.all(jobs);
   return send(res, 200, { report });

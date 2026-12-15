@@ -20,6 +20,8 @@
 
 "use strict";
 
+import { sendLeadInBackground } from "./lead.js";
+
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 /** Calendly widget script URL — loaded lazily on step 2 */
@@ -243,6 +245,9 @@ const initBookingModal = () => {
 
     // Persist lead and get the data back for analytics
     const lead = storeLeadData(form);
+
+    // Into Grove's Unclaimed leads too, without slowing the move to Calendly
+    sendLeadInBackground({ name: lead.name, email: lead.email, business: lead.business, interest: lead.service, budget: lead.budget }, "booking_modal");
 
     // Fire GA4 lead event if Google Analytics is loaded
     if (typeof gtag === "function") {

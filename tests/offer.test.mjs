@@ -186,3 +186,9 @@ test("homepage FAQ buyout table matches the MSA formula", () => {
       assert.equal(num(m[1]), buyoutPrice(k, after), `${k} ${when}`);
     }
 });
+
+test("/starter/ stays unlisted: noindex and not in the sitemap", () => {
+  const starter = fs.readFileSync(path.join(ROOT, "starter/index.html"), "utf8");
+  assert.match(starter, /<meta name="robots" content="noindex/);
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8"), /\/starter\//);
+});

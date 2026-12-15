@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PLANS, ADDONS, POS, TERMS, RETIRED } from "../js/offer.js";
+import { PLANS, PLAN_ORDER, FEATURES, ADDONS, POS, TERMS, RETIRED, featureList } from "../js/offer.js";
+import { includesHTML } from "../js/planbuilder.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -117,4 +118,35 @@ test("retired offerings are gone", () => {
       if (i >= 0) bad.push(`${rel}:${lineOf(text, i)} ${word}`);
     }
   assert.deepEqual(bad, []);
+});
+
+/* ── Plan features: homepage cards and the plan builder ────────────────── */
+const decode = (t) => t.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/<[^>]+>/g, "").trim();
+
+test("every plan has features in offer.js", () => {
+  for (const k of PLAN_ORDER) assert.ok(FEATURES[k]?.items.length, `${k} has no features`);
+});
+
+test("homepage plan cards list exactly the features in offer.js", () => {
+  const home = pages.find((p) => p.rel === "index.html").text;
+  const cards = [...home.matchAll(/<h3 class="pkg-card__name">([^<]+)<\/h3>[\s\S]*?<ul class="pkg-card__features">([\s\S]*?)<\/ul>/g)];
+  assert.equal(cards.length, PLAN_ORDER.length, "expected one plan card per plan");
+  for (const [, name, ul] of cards) {
+    const key = PLAN_ORDER.find((k) => PLANS[k].name === name.trim());
+    assert.ok(key, `unknown plan card ${name}`);
+    const shown = [...ul.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => decode(m[1]));
+    assert.deepEqual(shown, featureList(key), `${name} card features differ from offer.js`);
+  }
+});
+
+test("plan builder shows the picked plan's features from offer.js", () => {
+  for (const k of PLAN_ORDER) {
+    const html = includesHTML(k);
+    const shown = [...html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => decode(m[1].replace(/<span class="sr-only">[\s\S]*?<\/span>/, "")));
+    assert.deepEqual(shown, featureList(k), `builder features for ${k} differ from offer.js`);
+  }
+  // Elite must show what it adds over Growth
+  const elite = includesHTML("elite");
+  assert.match(elite, /Everything in Growth/);
+  for (const f of FEATURES.elite.items) assert.ok(decode(elite).includes(f), `Elite builder missing "${f}"`);
 });

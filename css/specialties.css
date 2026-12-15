@@ -27,6 +27,11 @@
 .spec-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
 .spec-slide.is-active { opacity: 1; }
 .spec-slide img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+/* Full-page screenshots (e.g. reloved-full.webp, 1280x2824): fill the frame
+   width, never zoom or crop sideways, and pan top to bottom like the hero. */
+.spec-slide img.spec-scroll, .spec-item__fig img.spec-scroll { object-fit: cover; object-position: top center; animation: hero-scroll 36s ease-in-out 1.5s infinite alternate; }
+.spec-panel__frame:hover img.spec-scroll { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .spec-slide img.spec-scroll, .spec-item__fig img.spec-scroll { animation: none; } }
 .spec-panel__cap { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
 .specialties__other { max-width: 1360px; margin: 0 auto; padding: 24px var(--gutter) 0; font-size: 14.5px; color: var(--color-muted); }
 .specialties__other a { color: var(--color-evergreen); font-weight: 600; border-bottom: 1px solid var(--color-copper); }

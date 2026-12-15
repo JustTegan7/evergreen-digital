@@ -23,6 +23,56 @@ export const PLANS = {
 
 export const PLAN_ORDER = ["basic", "growth", "elite"];
 
+// What each plan includes, in the order shown on the homepage plan cards
+// (index.html .pkg-card__features) and the plan builder summary.
+// `inherits` is the plan whose features this one also includes.
+// npm test fails if the cards or the builder drift from this list.
+export const FEATURES = {
+  basic: {
+    inherits: null,
+    items: [
+      "Custom design, up to 10 pages",
+      "Mobile responsive build + contact form",
+      "Managed hosting, SSL & renewal",
+      "Daily backups & uptime monitoring",
+      "Content edits (30 min/mo)",
+      "Security & CMS updates",
+      "Monthly check-in from our team",
+      "Google Business Profile setup",
+      "On-page SEO foundations",
+      "Google Analytics setup",
+    ],
+  },
+  growth: {
+    inherits: "basic",
+    items: [
+      "Content edits (1 hr/mo)",
+      "Google Business Profile management",
+      "Local SEO management",
+      "Review monitoring & response",
+      "Automated review requests",
+      "Monthly performance report",
+      "Juniper or Grove included",
+      "Helcim POS available",
+      "Priority email support",
+    ],
+  },
+  elite: {
+    inherits: "growth",
+    items: [
+      "Content edits (2 hrs/mo)",
+      "Email marketing (1 campaign/mo)",
+      "Phone + priority support",
+    ],
+  },
+};
+
+// Card list for a plan: "Everything in X" first when it builds on another plan.
+export const featureList = (key) => {
+  const f = FEATURES[key];
+  return f.inherits ? [`Everything in ${PLANS[f.inherits].name}`, ...f.items] : [...f.items];
+};
+
 // included: plan keys where the add-on costs nothing extra
 export const ADDONS = [
   { id: "sms", name: "SMS + Email Marketing", fee: 149, setup: 300, note: "Email is included with Elite" },

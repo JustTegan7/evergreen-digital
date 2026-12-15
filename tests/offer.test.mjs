@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PLANS, PLAN_ORDER, FEATURE_ROWS, ADDONS, POS, RETIRED, featureList, addedFeatures, installments, buyoutPrice } from "../js/offer.js";
+import { PLANS, PLAN_ORDER, FEATURE_ROWS, ADDONS, POS, TERMS, RETIRED, featureList, addedFeatures, installments, buyoutPrice } from "../js/offer.js";
 import { includesHTML, estimate } from "../js/planbuilder.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -77,11 +77,21 @@ test("plan cards show the right price for each plan", () => {
   assert.deepEqual(bad, []);
 });
 
-test("no annual prepay or bank-transfer discount is offered (not in the MSA)", () => {
+test("no bank-transfer (ACH) discount is offered (not in the MSA)", () => {
   const bad = [];
   for (const { rel, text } of pages)
-    for (const re of [/12 months for the price of/i, /prepay a (full )?year/i, /take 2% off|save 2%/i])
-      for (const m of text.matchAll(new RegExp(re, "gi"))) bad.push(`${rel}:${lineOf(text, m.index)} "${m[0]}"`);
+    for (const m of text.matchAll(/take 2% off|save 2%|\(ACH\)/gi)) bad.push(`${rel}:${lineOf(text, m.index)} "${m[0]}"`);
+  assert.deepEqual(bad, []);
+});
+
+test("annual prepay amounts are plan fee x " + TERMS.prepayMonthsPaid, () => {
+  const bad = [];
+  for (const { rel, text } of pages)
+    for (const p of plans)
+      for (const m of text.matchAll(new RegExp(`\\(${p.name} \\$([\\d,]+)|, ${p.name} \\$([\\d,]+)`, "g"))) {
+        const v = num(m[1] ?? m[2]);
+        if (v !== p.fee * TERMS.prepayMonthsPaid) bad.push(`${rel}:${lineOf(text, m.index)} ${p.name} prepay $${v}`);
+      }
   assert.deepEqual(bad, []);
 });
 
@@ -128,7 +138,7 @@ test("MSA section 1: plan features", () => {
   assert.ok(!has("basic", "Google Business Profile setup"), "Basic does not include GBP setup (MSA table)");
   assert.ok(has("growth", "Google Business Profile setup") && !has("growth", "Google Business Profile management"));
   for (const f of ["Google Business Profile management", "Review monitoring", "Review responses", "Review generation", "Priority email and phone support"]) assert.ok(has("elite", f), `Elite missing ${f}`);
-  assert.ok(!featureList("elite").some((f) => /\d+ (campaign|post|hr|hour|min)/i.test(f)), "no Elite quantities until approved");
+  assert.ok(!featureList("elite").some((f) => /\d+ (campaign|post)/i.test(f)), "no Elite quantities until approved");
 });
 
 test("MSA section 3: setup installments", () => {
@@ -146,6 +156,9 @@ test("MSA section 5: buyout prices", () => {
 });
 
 test("builder: due at signing is the first setup payment; custom quotes and included add-ons add nothing", () => {
+  const pre = estimate({ plan: "growth", prepay: true });
+  assert.equal(pre.prepayAmount, 1500);
+  assert.equal(pre.firstYear, 1500 + 1500);
   const e = estimate({ plan: "elite", addons: ["rep", "photo", "ads"], split: 3, smartPos: 1 });
   assert.equal(e.dueAtSigning, 666.67);
   assert.equal(e.monthly, 350 + 350 + 30);

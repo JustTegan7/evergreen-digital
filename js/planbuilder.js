@@ -7,6 +7,7 @@
  *   Setup:   $1,000 / $1,500 / $2,000, paid in full or split over 3, 6 or 12
  *            months with no interest or financing fees
  *   Billing: the monthly subscription starts only when the website launches
+ *   Prepay:  optional, 12 months of plan fee for the price of 10 (owner approved)
  *   Add-ons: MSA section 4. Custom-quote items add no price. Never charge for
  *            something the plan already includes.
  */
@@ -33,7 +34,7 @@ const free = (a, plan) => Boolean(a.included && a.included.includes(plan));
 const addonPrice = (a) => (a.fee == null ? "Custom quote" : `${a.from ? "From " : ""}${money(a.fee)}/mo`);
 
 /** The numbers the summary shows. Pure, so the test can check it. */
-export function estimate({ plan: key, addons = [], basicPos = 0, smartPos = 0, split = 1 }) {
+export function estimate({ plan: key, addons = [], basicPos = 0, smartPos = 0, split = 1, prepay = false }) {
   const plan = PLANS[key];
   const lines = [];
   let addonMonthly = 0;
@@ -47,13 +48,16 @@ export function estimate({ plan: key, addons = [], basicPos = 0, smartPos = 0, s
   const posMonthly = basicPos * POS.basic + smartPos * POS.smart;
   if (posMonthly) lines.push(["POS terminals (rented)", `${money(posMonthly)}/mo`]);
   const pay = installments(plan.setup, split);
+  const prepayAmount = prepay ? plan.fee * TERMS.prepayMonthsPaid : 0;
+  const monthly = (prepay ? 0 : plan.fee) + addonMonthly + posMonthly;
   return {
-    monthly: plan.fee + addonMonthly + posMonthly,
+    monthly,
     lines,
     quotes,
     pay,
+    prepayAmount,
     dueAtSigning: pay.each,
-    firstYear: plan.setup + (plan.fee + addonMonthly + posMonthly) * 12,
+    firstYear: plan.setup + prepayAmount + monthly * 12,
   };
 }
 
@@ -62,7 +66,7 @@ export function initPlanBuilder() {
   const summary = document.querySelector("[data-builder-summary]");
   if (!controls || !summary) return;
 
-  const state = { plan: "growth", addons: new Set(), basicPos: 0, smartPos: 0, split: 1 };
+  const state = { plan: "growth", addons: new Set(), basicPos: 0, smartPos: 0, split: 1, prepay: false };
 
   controls.innerHTML = `
     <fieldset class="builder__group">
@@ -95,6 +99,7 @@ export function initPlanBuilder() {
       <legend>3. How you would like to pay the setup fee</legend>
       <div class="builder__split" data-split></div>
       <p class="builder__split-note">No interest or financing fees. Setup payments are separate from your monthly subscription.</p>
+      <label class="builder__check"><input type="checkbox" data-pay="prepay" /> <span>Prepay a year of your plan, get 12 months for the price of ${TERMS.prepayMonthsPaid} <small>(plan fee only, billed when your site launches)</small></span></label>
     </fieldset>`;
 
   const group = controls.querySelector("[data-plan-group]");
@@ -127,7 +132,7 @@ export function initPlanBuilder() {
 
   function render() {
     const plan = PLANS[state.plan];
-    const e = estimate({ plan: state.plan, addons: [...state.addons], basicPos: state.basicPos, smartPos: state.smartPos, split: state.split });
+    const e = estimate({ plan: state.plan, addons: [...state.addons], basicPos: state.basicPos, smartPos: state.smartPos, split: state.split, prepay: state.prepay });
     const incAddons = ADDONS.filter((a) => free(a, state.plan)).map((a) => a.name);
     const splitLine = e.pay.n === 1
       ? `${money(plan.setup)} setup, paid in full.`
@@ -135,9 +140,9 @@ export function initPlanBuilder() {
 
     summary.innerHTML = `
       <p class="builder__eyebrow">Your estimate</p>
-      <div class="builder__total"><span>${money(e.monthly)}</span><small>/month after launch</small></div>
+      <div class="builder__total"><span>${money(e.monthly)}</span><small>${state.prepay ? "/month for the first year (plan prepaid)" : "/month after launch"}</small></div>
       <ul class="builder__lines">
-        <li><span>${plan.name} plan</span><span>${money(plan.fee)}/mo</span></li>
+        <li><span>${plan.name} plan${state.prepay ? ` (12 months for ${TERMS.prepayMonthsPaid}, at launch)` : ""}</span><span>${state.prepay ? money(e.prepayAmount) : money(plan.fee) + "/mo"}</span></li>
         ${e.lines.map(([n, v]) => `<li><span>${esc(n)}</span><span>${v}</span></li>`).join("")}
         ${incAddons.length ? `<li class="is-free"><span>${esc(incAddons.join(", "))}</span><span>Included</span></li>` : ""}
       </ul>
@@ -183,6 +188,7 @@ export function initPlanBuilder() {
     const t = e.target;
     if (t.closest("[data-addon-list]")) t.checked ? state.addons.add(t.value) : state.addons.delete(t.value);
     else if (t.name === "split") state.split = Number(t.value);
+    else if (t.dataset.pay === "prepay") state.prepay = t.checked;
     render();
   });
   controls.addEventListener("input", (e) => {

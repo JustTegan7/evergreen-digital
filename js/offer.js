@@ -38,7 +38,7 @@ export const FEATURE_ROWS = [
   { id: "backups", label: "Daily backups", basic: true, growth: true, elite: true },
   { id: "uptime", label: "Uptime monitoring", basic: true, growth: true, elite: true },
   { id: "security", label: "Security monitoring", basic: true, growth: true, elite: true },
-  { id: "updates", label: "Routine content updates", basic: true, growth: true, elite: true },
+  { id: "updates", label: "Routine content updates", basic: "Routine content updates (30 min/mo)", growth: "Routine content updates (1 hr/mo)", elite: "Routine content updates (2 hrs/mo)" },
   { id: "maintenance", label: "Website maintenance", basic: true, growth: true, elite: true },
   { id: "domain", label: "Domain connection", basic: true, growth: true, elite: true },
   { id: "seo", label: "Foundational on-page SEO", basic: true, growth: true, elite: true },
@@ -104,6 +104,8 @@ export const TERMS = {
   monthToMonth: true, // every plan
   splitTerms: [3, 6, 12], // optional, setup fee only, no interest or financing fees
   subscriptionStarts: "launch", // website subscription billing begins only at launch
+  // Owner-approved Dec 15, 2026; not yet in MSA v4.0. Plan fee only, not setup or add-ons.
+  prepayMonthsPaid: 10,
   launchEstimate: "one to two weeks after signing, payment and receipt of your content and approvals",
 };
 
@@ -133,7 +135,6 @@ export const COMMUNITY = {
 export const RETIRED = [
   "Competitor monitoring",
   "AI Receptionist",
-  "price of 10",
   "(ACH)",
   "Extra Edit Time",
   "1 campaign/mo",
@@ -159,6 +160,7 @@ export const COPY = {
   termLine: "Month-to-month",
   termSentence: `Every plan is month-to-month. Want to spread out the setup fee? Choose an optional ${terms}-month term and split it into monthly payments with no interest or financing fees.`,
   splitSentence: `You can split the setup fee over an optional ${terms}-month term with no interest or financing fees.`,
+  prepaySentence: "Prepay a full year of your plan and get 12 months for the price of 10.",
   billingSentence: "Your monthly subscription starts only when your website launches.",
   launchSentence: `Most sites launch ${TERMS.launchEstimate}. We give you an estimate up front, not a guaranteed date.`,
 };

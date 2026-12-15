@@ -19,6 +19,8 @@
 
 "use strict";
 
+import { leadAttribution } from "./lead.js";
+
 const STATUS = {
   pass: { icon: "✓", label: "Good" },
   warn: { icon: "!", label: "Needs attention" },
@@ -303,6 +305,7 @@ function mount(root) {
           email,
           name: form.name.value.trim(),
           website: form.website.value,
+          attribution: leadAttribution(),
         });
         track("generate_lead", {
           event_category: "lead",

@@ -8,7 +8,8 @@
    ============================================================================= */
 
 import { rateLimited, clientIp, send, sameOriginOk, sendEmail } from "./_lib/support.js";
-import { autoReply, groveHeaders, idemKey, isBot, parseBody, teamAlert, toGroveLead } from "./_lib/lead-core.js";
+import { autoReply, idemKey, isBot, parseBody, teamAlert, toGroveLead } from "./_lib/lead-core.js";
+import { sendToGrove } from "./_lib/grove.js";
 
 const THANKS = "/thank-you.html";
 
@@ -25,36 +26,15 @@ async function rawBody(req) {
   return Buffer.concat(chunks).toString("utf8");
 }
 
-async function toGrove(lead, key) {
-  const url = process.env.GROVE_INBOUND_URL;
-  const secret = process.env.GROVE_INBOUND_SECRET;
-  if (!url || !secret) {
-    console.error("[lead] GROVE_INBOUND_URL or GROVE_INBOUND_SECRET not set");
-    return { ok: false };
-  }
-  const body = JSON.stringify(lead);
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const res = await fetch(url, { method: "POST", headers: groveHeaders(secret, body, key), body, signal: AbortSignal.timeout(8000) });
-      const out = await res.json().catch(() => ({}));
-      if (res.ok) return { ok: true, ...out };
-      console.error("[lead] Grove said", res.status, out.error);
-      if (res.status < 500 && res.status !== 409) return { ok: false };
-    } catch (err) {
-      console.error("[lead] Grove request failed", err);
-    }
-  }
-  return { ok: false };
-}
-
 export default async function handler(req, res) {
   if (req.method !== "POST") return send(res, 405, { error: "Use POST." });
   const ct = String(req.headers["content-type"] || "");
   const plain = !/json/i.test(ct);
+  let placement = "";
   const done = (status, body) => {
     if (plain) {
       res.statusCode = 303;
-      res.setHeader("location", status < 300 ? THANKS : "/#contact");
+      res.setHeader("location", status < 300 ? `${THANKS}?f=${encodeURIComponent(placement)}` : "/#contact");
       return res.end();
     }
     return send(res, status, body);
@@ -66,13 +46,14 @@ export default async function handler(req, res) {
   }
 
   const fields = parseBody(ct, await rawBody(req));
+  placement = String(fields.form_placement || "").slice(0, 40);
   if (isBot(fields)) return done(200, { ok: true }); // act normal, store nothing
 
   const { lead, type, error } = toGroveLead(fields);
   if (error) return done(422, { error });
 
   const key = idemKey(req.headers["idempotency-key"], fields._idem);
-  const grove = await toGrove(lead, key);
+  const grove = await sendToGrove(lead, key);
   const fresh = grove.ok ? !grove.replayed : true;
 
   const team = process.env.LEAD_NOTIFY_EMAIL || "hello@evergreendigitalco.com";
@@ -81,7 +62,7 @@ export default async function handler(req, res) {
   const reply = autoReply(lead, type);
   const [teamSent] = await Promise.all([
     fresh ? sendEmail({ to: team, replyTo: lead.email, from, ...alert }) : { ok: true },
-    fresh ? sendEmail({ to: lead.email, replyTo: team, from, ...reply }) : null,
+    fresh && reply ? sendEmail({ to: lead.email, replyTo: team, from, ...reply }) : null,
   ]);
 
   // The lead is safe if Grove has it or the team got the email.

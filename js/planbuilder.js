@@ -11,7 +11,25 @@
  *   is included with Growth and Elite. POS is Growth and Elite only.
  */
 
-import { PLANS, ADDONS, POS, money } from "./offer.js";
+import { PLANS, PLAN_ORDER, FEATURES, ADDONS, POS, money, featureList } from "./offer.js";
+
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// What the picked plan includes, rendered from FEATURES in js/offer.js.
+// Exported so tests/offer.test.mjs can check it against offer.js.
+export function includesHTML(key) {
+  const f = FEATURES[key];
+  const plan = PLANS[key];
+  const base = f.inherits
+    ? `<li class="builder__inc-base">Everything in ${esc(PLANS[f.inherits].name)}</li>`
+    : "";
+  const label = f.inherits ? `Added with ${esc(plan.name)}` : `Included with ${esc(plan.name)}`;
+  return `<div class="builder__includes" data-plan-includes="${key}">
+        <p class="builder__inc-head">What ${esc(plan.name)} includes</p>
+        <ul>${base}${f.items.map((i) => `<li><span class="sr-only">${label}: </span>${esc(i)}</li>`).join("")}</ul>
+      </div>`;
+}
+export { featureList };
 
 export function initPlanBuilder() {
   const controls = document.querySelector("[data-builder-controls]");
@@ -22,13 +40,18 @@ export function initPlanBuilder() {
 
   controls.innerHTML = `
     <fieldset class="builder__group">
-      <legend>1. Pick a plan</legend>
-      <div class="builder__plans">
-        ${Object.entries(PLANS).map(([k, p]) => `
-          <label class="builder__plan">
-            <input type="radio" name="plan" value="${k}" ${k === state.plan ? "checked" : ""} />
-            <span><b>${p.name}</b><small>${money(p.fee)}/mo</small></span>
-          </label>`).join("")}
+      <legend id="builder-plan-label">1. Pick a plan</legend>
+      <div class="builder__plans" role="radiogroup" aria-labelledby="builder-plan-label" data-plan-group>
+        ${PLAN_ORDER.map((k) => {
+          const p = PLANS[k];
+          const on = k === state.plan;
+          return `
+          <button type="button" class="builder__plan" role="radio" data-plan="${k}"
+                  aria-checked="${on}" tabindex="${on ? 0 : -1}">
+            <span class="builder__plan-check" aria-hidden="true"></span>
+            <b>${p.name}</b><small>${money(p.fee)}/mo</small>
+          </button>`;
+        }).join("")}
       </div>
     </fieldset>
     <fieldset class="builder__group">
@@ -48,6 +71,8 @@ export function initPlanBuilder() {
       <label class="builder__check"><input type="checkbox" data-pay="ach" /> <span>Pay setup and prepay by bank transfer, save 2%</span></label>
     </fieldset>`;
 
+  const group = controls.querySelector("[data-plan-group]");
+  const planBtns = [...group.querySelectorAll("[data-plan]")];
   const list = controls.querySelector("[data-addon-list]");
   const posBox = controls.querySelector("[data-pos]");
   const posNote = controls.querySelector("[data-pos-note]");
@@ -102,6 +127,7 @@ export function initPlanBuilder() {
         ${lines.map(([n, v]) => `<li><span>${n}</span><span>${v}</span></li>`).join("")}
         ${["growth", "elite"].includes(state.plan) ? "<li class=\"is-free\"><span>Juniper or Grove, Reputation Monitoring</span><span>Included</span></li>" : ""}
       </ul>
+      ${includesHTML(state.plan)}
       <div class="builder__due">
         <div><span>Due at signing</span><b>${money(dueToday)}</b></div>
         <p>${money(setupPlan)} setup${addonSetup ? ` + ${money(addonSetup)} add-on setup` : ""}${state.annual ? ` + ${money(prepay)} prepaid plan fee` : ""}. Split the plan setup fee over 3, 6, or 12 months if you prefer.</p>
@@ -113,12 +139,38 @@ export function initPlanBuilder() {
 
   controls.addEventListener("change", (e) => {
     const t = e.target;
-    if (t.name === "plan") { state.plan = t.value; renderAddons(); }
-    else if (t.closest("[data-addon-list]")) { t.checked ? state.addons.add(t.value) : state.addons.delete(t.value); }
+    if (t.closest("[data-addon-list]")) { t.checked ? state.addons.add(t.value) : state.addons.delete(t.value); }
     else if (t.dataset.pay === "annual") state.annual = t.checked;
     else if (t.dataset.pay === "ach") state.ach = t.checked;
     render();
   });
+  function selectPlan(key, focus) {
+    if (!PLANS[key]) return;
+    state.plan = key;
+    planBtns.forEach((b) => {
+      const on = b.dataset.plan === key;
+      b.setAttribute("aria-checked", String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
+    renderAddons();
+    render();
+  }
+
+  // Radio group pattern: click, Space or Enter picks; arrows, Home, End move and pick.
+  group.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-plan]");
+    if (b) selectPlan(b.dataset.plan, false);
+  });
+  group.addEventListener("keydown", (e) => {
+    const i = PLAN_ORDER.indexOf(state.plan);
+    const n = PLAN_ORDER.length;
+    const next = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    selectPlan(PLAN_ORDER[(next + n) % n], true);
+  });
+
   controls.addEventListener("input", (e) => {
     const k = e.target.dataset.posInput;
     if (!k) return;

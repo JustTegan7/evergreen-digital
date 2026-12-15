@@ -19,9 +19,9 @@ export const CAMPAIGN = {
   closesAt: "2026-12-27T23:59:59-08:00",
   slots: 3,
   path: "/community/",
-  // Same Formspree endpoint as the contact form. Submissions carry form_type
-  // so they can be told apart. Swap for a dedicated form id if you create one.
-  formEndpoint: "https://formspree.io/f/mzdjabqr",
+  // Every lead form posts to /api/lead, which sends it to Grove (Unclaimed
+  // leads) and emails a thank-you. form_placement tells the forms apart.
+  formEndpoint: "/api/lead",
   nextUrl: "https://www.evergreendigitalco.com/thank-you.html",
   // What each selected organization receives. Edit freely.
   terms: [

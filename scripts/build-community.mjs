@@ -108,9 +108,8 @@ ${terms}
             <a class="btn-primary" href="/#contact">Contact us</a>
           </div>
 
-          <form class="cm-form" data-campaign-show="open" data-campaign-form action="${C.formEndpoint}" method="POST" hidden>
-            <input type="hidden" name="_subject" value="Community Initiative application" />
-            <input type="hidden" name="_next" value="${C.nextUrl}" />
+          <form class="cm-form" data-campaign-show="open" data-campaign-form data-lead-form action="${C.formEndpoint}" method="POST" hidden>
+            <input type="hidden" name="form_placement" value="community_application" />
             <input type="hidden" name="form_type" value="community-application" />
             <input type="hidden" name="campaign" value="${C.id}" />
             <input class="cm-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />

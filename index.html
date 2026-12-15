@@ -947,11 +947,9 @@
         </div>
 
         <div class="contact__form reveal-right">
-          <form
-            action="https://formspree.io/f/mzdjabqr"
-            method="POST"
-            novalidate
-          >
+          <form action="/api/lead" method="POST" data-lead-form>
+            <input type="hidden" name="form_placement" value="contact_section" />
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
             <div class="form__title">Book Your Free Call</div>
             <div class="form__subtitle">
               Fill out the form and we'll reach out within 24 hours to schedule
@@ -1043,17 +1041,6 @@
               ></textarea>
             </div>
 
-            <!-- Formspree config -->
-            <input
-              type="hidden"
-              name="_subject"
-              value="New Evergreen Digital Inquiry!"
-            />
-            <input
-              type="hidden"
-              name="_next"
-              value="https://www.evergreendigitalco.com/thank-you.html"
-            />
 
             <button class="form__submit" type="submit">
               Request My Free Discovery Call →
@@ -1124,7 +1111,8 @@
               Real design by real people, never AI slop. No cost, no pressure.
             </p>
           </div>
-          <form class="modal__form" action="https://formspree.io/f/mzdjabqr" method="POST">
+          <form class="modal__form" action="/api/lead" method="POST" data-lead-form>
+            <input type="hidden" name="form_placement" value="demo_modal" />
             <div class="modal__form-row">
               <div class="modal__form-group">
                 <label class="modal__label-field" for="demo-name">Your Name <span aria-hidden="true">*</span></label>
@@ -1145,8 +1133,6 @@
               <input class="modal__input" type="text" id="demo-business" name="business" placeholder="Smith's Auto Repair" autocomplete="organization" />
             </div>
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
-            <input type="hidden" name="_subject" value="Free Demo Request" />
-            <input type="hidden" name="_next" value="https://www.evergreendigitalco.com/thank-you.html" />
             <button class="modal__submit" type="submit">Send Me My Free Demo →</button>
             <p class="modal__disclaimer">We review it and email you within 1 business day. No spam, no obligation.</p>
           </form>

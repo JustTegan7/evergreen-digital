@@ -37,7 +37,7 @@ const FAQ_PRICE = {
 };
 const FAQ_TIME = {
   q: "How long does it take?",
-  a: "Most sites are live within 2 to 3 weeks of signing. We do the writing, setup, and launch. You review it and tell us what to change.",
+  a: "Most sites launch one to two weeks after signing, payment, and receiving your content and approvals. We give you an estimate up front, not a guaranteed date. We do the writing, setup, and launch. You review it and approve it before it goes live.",
 };
 const FAQ_LOCAL = (city) => ({
   q: `Do you meet in person in ${city}?`,
@@ -60,7 +60,7 @@ const PAGES = [
       `Portfolio websites for artists, photographers, designers, and job seekers in Snohomish County. Your own domain, a fast gallery, and hosting included from ${COPY.from}.`,
     h1: "Portfolio websites for artists, photographers, and creatives",
     intro:
-      `You don't need a business to need a website. A clean portfolio at your own name shows your work better than any social profile, and with our Basic plan it's ${COPY.fromFee} a month with hosting, security, backups, and monthly edits included.`,
+      `You don't need a business to need a website. A clean portfolio at your own name shows your work better than any social profile, and with our Basic plan it's ${COPY.fromFee} a month with hosting, security, backups, and routine content updates included.`,
     problems: [
       ["Your work is scattered", "Instagram, Behance, a Google Drive link, a PDF resume. One site at your own name pulls it together so people see your best work first, every time."],
       ["Site builders eat your weekends", "Template builders look easy until you're fighting a layout at midnight. We build it for you from layouts that already work, so you can get back to the actual work."],
@@ -75,7 +75,7 @@ const PAGES = [
       "Room to grow into more pages or a print shop later",
     ],
     faqs: [
-      { q: "What does a portfolio site cost?", a: `Our Basic plan is ${COPY.fromFee} a month with a one-time ${money(PLANS.basic.setup)} setup, month-to-month. ${COPY.splitSentence} That covers the build, hosting, security, backups, 30 minutes of edits a month, and a monthly check-in.` },
+      { q: "What does a portfolio site cost?", a: `Our Basic plan is ${COPY.fromFee} a month with a one-time ${money(PLANS.basic.setup)} setup, month-to-month. ${COPY.splitSentence} That covers your custom site, hosting, security, backups, maintenance, and routine content updates. Your monthly subscription starts only when your site launches.` },
       { q: "Can I sell prints or book shoots later?", a: "Yes. You can move up to a bigger plan any time, or add our eCommerce Storefront to sell prints online. Nothing has to be rebuilt." },
       { q: "Do I need to be a business?", a: "No. Plenty of our sites are for individuals: artists, photographers, designers, students, and anyone who wants a professional home for their work or resume." },
       FAQ_TIME,
@@ -104,7 +104,7 @@ const PAGES = [
       "Package and pricing pages written for you",
       "Quote request form with vehicle details",
       "Tap-to-call and text buttons on every page",
-      "Google Business Profile setup, with your service area for mobile detailing",
+      "Google Business Profile setup on Growth and Elite, with your service area for mobile detailing",
       "Local SEO for Everett and nearby cities",
     ],
     faqs: [
@@ -137,12 +137,12 @@ const PAGES = [
       "A Plan Your Visit page for first-time guests",
       "Ministries, events, and sermon pages",
       "Connection to your online giving platform",
-      "Monthly edits so it stays current without a volunteer",
-      "Google Business Profile so you show up in \"church near me\"",
+      "Routine content updates so it stays current without a volunteer",
+      "Google Business Profile setup on Growth and Elite, so you show up in \"church near me\"",
     ],
     faqs: [
       { q: "Can you work with our existing giving platform?", a: "Yes. We link or embed the platform you already use (Tithe.ly, Pushpay, Planning Center, and similar) so nothing changes for your members." },
-      { q: "Who updates events and sermons?", a: "We do. Send updates by email and we make the edits, using the monthly edit time included in your plan. Staff can also make simple updates if you'd like." },
+      { q: "Who updates events and sermons?", a: "We do. Send updates by email and we make the edits, as part of the routine content updates included in every plan. Staff can also make simple updates if you'd like." },
       FAQ_PRICE,
       FAQ_TIME,
     ],
@@ -168,7 +168,7 @@ const PAGES = [
     includes: [
       "Service menu with prices",
       "Stylist pages and a photo gallery",
-      "Online booking with Juniper (included with Growth and Elite) or a link to your booking app",
+      "Standard booking integration on Growth and Elite, or a link to your booking app",
       "Review highlights from Google",
       "Gift card and specials pages",
       "Local SEO for Mill Creek and nearby cities",
@@ -205,10 +205,10 @@ const PAGES = [
       "Service area pages for the cities you cover",
       "Quote request form with photo upload",
       "Your Google reviews displayed on the site",
-      "Google Business Profile management on Growth",
+      "Google Business Profile management on Elite",
     ],
     faqs: [
-      { q: "Can leads go straight to my phone?", a: "Yes. Quote requests can come to you by email and text. Grove, our built-in CRM included with Growth and Elite, tracks every lead so nothing goes cold." },
+      { q: "Can leads go straight to my phone?", a: "Yes. Quote requests can come to you by email and text. Our Lead CRM and routing add-on tracks every lead and sends it to the right person, so nothing goes cold." },
       { q: "Do I need to write the content?", a: "No. We write your service and area pages after a short call about the work you do and the jobs you want more of." },
       FAQ_PRICE,
       FAQ_LOCAL("Everett"),
@@ -229,7 +229,7 @@ const PAGES = [
       "Hungry people decide where to eat in under a minute, almost always on a phone. If your menu is a blurry PDF or your hours are out of date, they're already heading somewhere else.",
     problems: [
       ["The menu is a PDF", "PDF menus are tiny on a phone and invisible to Google. A real menu page loads instantly, reads easily, and helps you show up when people search for a dish."],
-      ["Hours and specials go stale", "Holiday hours, new specials, and seasonal menus change constantly. With monthly edits included, we keep them current so you're not fielding \"are you open?\" calls."],
+      ["Hours and specials go stale", "Holiday hours, new specials, and seasonal menus change constantly. With routine content updates included, we keep them current so you're not fielding \"are you open?\" calls."],
       ["Ordering lives somewhere else", "Online ordering, delivery apps, and reservations should be one tap from your homepage, not hidden behind three menus."],
     ],
     includes: [
@@ -238,10 +238,10 @@ const PAGES = [
       "Links to your ordering, delivery, and reservation tools",
       "Catering and private events page",
       "Photo gallery of your food and space",
-      "Google Business Profile with menu and hours kept in sync",
+      "Google Business Profile management on Elite, with menu and hours kept in sync",
     ],
     faqs: [
-      { q: "Can you update the menu when prices change?", a: "Yes. Send us the changes and we update it, using the edit time included in your plan." },
+      { q: "Can you update the menu when prices change?", a: "Yes. Send us the changes and we update it, as part of the routine content updates included in every plan." },
       { q: "Do you build online ordering?", a: "We connect the ordering platform you already use. If you want your own online ordering without a third-party cut, our eCommerce Storefront add-on can handle it." },
       FAQ_PRICE,
       FAQ_LOCAL("Lynnwood"),
@@ -256,21 +256,21 @@ const PAGES = [
     plan: "Elite",
     title: "Boutique & Gift Shop Websites in Edmonds, WA | Evergreen Digital",
     description:
-      `Websites and online stores for boutiques and gift shops in Edmonds and Snohomish County. Managed storefronts at 1% per sale, not 5 to 8%. From ${COPY.from}.`,
+      `Websites and online stores for boutiques and gift shops in Edmonds and Snohomish County. Managed storefronts for $149/mo plus 2.5% of processed sales. From ${COPY.from}.`,
     h1: "Websites and online stores for Edmonds boutiques",
     intro:
       "A boutique wins on feel, not price. Your site should feel like walking into your shop, and it should keep selling after you lock the door. Most shop owners just don't have time to run an online store on top of a real one.",
     problems: [
       ["The store is open 40 hours a week", "Shoppers browse at night and on weekends. An online store lets them buy, or at least plan a visit, when you're closed."],
-      ["Platform fees eat the margin", "Many agencies and platforms take 5 to 8% of every sale. Our managed storefront takes 1%, and we run it for you."],
+      ["Running a store eats your time", "Products, stock, shipping settings and updates add up. Our managed storefront is $149/mo plus 2.5% of processed sales, and we run it for you."],
       ["Nobody knows what's new", "New arrivals are why regulars come back. A New Arrivals page and a monthly email bring them in the door."],
     ],
     includes: [
       "A site designed to match the feel of your shop",
-      "Managed online store (add-on, $149/mo + 1%)",
+      "Managed online store (add-on, $149/mo + 2.5% of processed sales)",
       "New arrivals and gift guide pages",
       "Visit us page with hours, parking, and directions",
-      "Email marketing on Elite (1 campaign/mo)",
+      "Email marketing on Elite, scoped in your order form",
       "Gift card page",
     ],
     faqs: [
@@ -306,7 +306,7 @@ const PAGES = [
       "Buy, sell, and trade-in page that explains how it works",
       "Featured products and new arrivals",
       "Hours, directions, and parking info that's easy to find on a phone",
-      "Helcim card readers and POS on Growth and Elite",
+      "Rented POS terminals for in-person payments, as an add-on",
       "Local SEO for Everett and nearby cities",
     ],
     faqs: [
@@ -530,7 +530,7 @@ ${nav}
           <a class="btn-primary" href="/#contact">Book a Free Discovery Call →</a>
           <a class="btn-ghost" href="/demos/${p.showcase}/">See a ${esc(p.nicheShort)} demo →</a>
         </div>
-        <p class="lp-hero__price">Plans from ${COPY.from} · Most sites live in 2 to 3 weeks · Local to Snohomish County</p>${p.ownerPage ? `
+        <p class="lp-hero__price">Plans from ${COPY.from} · Most sites launch 1 to 2 weeks after signing · Local to Snohomish County</p>${p.ownerPage ? `
         <p class="lp-hero__price"><a class="lp-owner-link" href="${p.ownerPage.href}">${esc(p.ownerPage.text)}</a></p>` : ""}
       </div>
     </header>

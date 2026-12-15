@@ -7,7 +7,7 @@
  *   [data-campaign-show="open upcoming closed"]  visible only in those states
  *   [data-campaign="window" | "opens" | "closes" | "slots"]  filled with text
  */
-import { CAMPAIGN } from "./campaign-config.js";
+import { CAMPAIGN, campaignWindowText } from "./campaign-config.js";
 
 export function getCampaignState(now = new Date()) {
   const t = now.getTime();
@@ -24,9 +24,7 @@ export function campaignText() {
   return {
     opens: fmt(CAMPAIGN.opensAt, md),
     closes: fmt(CAMPAIGN.closesAt, md),
-    window:
-      fmt(CAMPAIGN.opensAt, md) + " to " + fmt(CAMPAIGN.closesAt, { day: "numeric" }) + ", " +
-      fmt(CAMPAIGN.closesAt, { year: "numeric" }),
+    window: campaignWindowText(),
     slots: String(CAMPAIGN.slots),
   };
 }
@@ -40,7 +38,7 @@ function addBar() {
   bar.setAttribute("aria-label", "Announcement");
   bar.innerHTML =
     '<p class="campaign-bar__text"><span class="campaign-bar__tag">' + CAMPAIGN.name + "</span> " +
-    "Free websites for " + text.slots + " nonprofits. Apply by " + text.closes + ' (Pacific). ' +
+    "Free Basic websites for nonprofits and community organizations. Apply by " + text.closes + ' (Pacific). ' +
     '<a href="' + CAMPAIGN.path + '">Apply now</a></p>';
   document.body.prepend(bar);
   document.body.classList.add("has-campaign-bar");

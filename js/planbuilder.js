@@ -1,42 +1,68 @@
 /**
- * planbuilder.js, interactive plan and add-on price estimate
+ * planbuilder.js, interactive plan, add-on and setup payment estimate
  * Evergreen Digital · evergreendigitalco.com
  *
- * Prices, add-ons and terms come from js/offer.js (single source of truth).
- *   Plans:   Basic $50 / Growth $150 / Elite $350 (Ultra-Lite retired Dec 2026)
- *   Setup:   $1,000 / $1,500 / $2,000
- *   Prepay:  12 months for the price of 10 (plan fee only)
- *   ACH:     2% off the plan setup fee and the annual prepay, not monthly bills
- *   Juniper and Grove are included with Growth and Elite. Reputation Monitoring
- *   is included with Growth and Elite. POS is Growth and Elite only.
+ * Everything comes from js/offer.js, which mirrors MSA v4.0:
+ *   Plans:   Basic $50 / Growth $150 / Elite $350 a month, month-to-month
+ *   Setup:   $1,000 / $1,500 / $2,000, paid in full or split over 3, 6 or 12
+ *            months with no interest or financing fees
+ *   Billing: the monthly subscription starts only when the website launches
+ *   Add-ons: MSA section 4. Custom-quote items add no price. Never charge for
+ *            something the plan already includes.
  */
 
-import { PLANS, PLAN_ORDER, FEATURES, ADDONS, POS, money, featureList } from "./offer.js";
+import { PLANS, PLAN_ORDER, ADDONS, POS, TERMS, money, featureList, addedFeatures, installments, PAGES_NOTE, CUSTOM_SCOPE_NOTE } from "./offer.js";
 
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-// What the picked plan includes, rendered from FEATURES in js/offer.js.
+// What the picked plan includes, rendered from FEATURE_ROWS in js/offer.js.
 // Exported so tests/offer.test.mjs can check it against offer.js.
 export function includesHTML(key) {
-  const f = FEATURES[key];
   const plan = PLANS[key];
-  const base = f.inherits
-    ? `<li class="builder__inc-base">Everything in ${esc(PLANS[f.inherits].name)}</li>`
-    : "";
-  const label = f.inherits ? `Added with ${esc(plan.name)}` : `Included with ${esc(plan.name)}`;
+  const list = featureList(key);
+  const base = list[0].startsWith("Everything in ") ? list.shift() : null;
+  const label = base ? `New with ${esc(plan.name)}` : `Included with ${esc(plan.name)}`;
   return `<div class="builder__includes" data-plan-includes="${key}">
         <p class="builder__inc-head">What ${esc(plan.name)} includes</p>
-        <ul>${base}${f.items.map((i) => `<li><span class="sr-only">${label}: </span>${esc(i)}</li>`).join("")}</ul>
+        <ul>${base ? `<li class="builder__inc-base">${esc(base)}</li>` : ""}${list.map((i) => `<li><span class="sr-only">${label}: </span>${esc(i)}</li>`).join("")}</ul>
       </div>`;
 }
-export { featureList };
+export { featureList, addedFeatures };
+
+const free = (a, plan) => Boolean(a.included && a.included.includes(plan));
+const addonPrice = (a) => (a.fee == null ? "Custom quote" : `${a.from ? "From " : ""}${money(a.fee)}/mo`);
+
+/** The numbers the summary shows. Pure, so the test can check it. */
+export function estimate({ plan: key, addons = [], basicPos = 0, smartPos = 0, split = 1 }) {
+  const plan = PLANS[key];
+  const lines = [];
+  let addonMonthly = 0;
+  let quotes = 0;
+  for (const a of ADDONS) {
+    if (!addons.includes(a.id) || free(a, key)) continue;
+    if (a.fee == null) { quotes++; lines.push([a.name, "Custom quote"]); continue; }
+    addonMonthly += a.fee;
+    lines.push([a.name, addonPrice(a)]);
+  }
+  const posMonthly = basicPos * POS.basic + smartPos * POS.smart;
+  if (posMonthly) lines.push(["POS terminals (rented)", `${money(posMonthly)}/mo`]);
+  const pay = installments(plan.setup, split);
+  return {
+    monthly: plan.fee + addonMonthly + posMonthly,
+    lines,
+    quotes,
+    pay,
+    dueAtSigning: pay.each,
+    firstYear: plan.setup + (plan.fee + addonMonthly + posMonthly) * 12,
+  };
+}
 
 export function initPlanBuilder() {
   const controls = document.querySelector("[data-builder-controls]");
   const summary = document.querySelector("[data-builder-summary]");
   if (!controls || !summary) return;
 
-  const state = { plan: "growth", addons: new Set(), readers: 0, terminals: 0, annual: false, ach: false };
+  const state = { plan: "growth", addons: new Set(), basicPos: 0, smartPos: 0, split: 1 };
 
   controls.innerHTML = `
     <fieldset class="builder__group">
@@ -58,92 +84,73 @@ export function initPlanBuilder() {
       <legend>2. Add what you need</legend>
       <div class="builder__addons" data-addon-list></div>
       <div class="builder__pos" data-pos>
-        <p><b>Card terminals</b> <small data-pos-note></small></p>
-        <label>Card readers <small>$${POS.reader}/mo each</small>
-          <input type="number" min="0" max="10" value="0" data-pos-input="readers" /></label>
-        <label>Smart terminals <small>$${POS.terminal}/mo each</small>
-          <input type="number" min="0" max="10" value="0" data-pos-input="terminals" /></label>
+        <p><b>POS terminals</b> <small>Rented, not purchased. Card processing fees are separate.</small></p>
+        <label>Basic POS terminal <small>${money(POS.basic)}/mo each</small>
+          <input type="number" min="0" max="10" value="0" data-pos-input="basicPos" /></label>
+        <label>Smart POS terminal <small>${money(POS.smart)}/mo each</small>
+          <input type="number" min="0" max="10" value="0" data-pos-input="smartPos" /></label>
       </div>
     </fieldset>
     <fieldset class="builder__group">
-      <legend>3. How you would like to pay</legend>
-      <label class="builder__check"><input type="checkbox" data-pay="annual" /> <span>Prepay a year, get 12 months for the price of 10 <small>(plan fee only)</small></span></label>
-      <label class="builder__check"><input type="checkbox" data-pay="ach" /> <span>Pay setup and prepay by bank transfer, save 2%</span></label>
+      <legend>3. How you would like to pay the setup fee</legend>
+      <div class="builder__split" data-split></div>
+      <p class="builder__split-note">No interest or financing fees. Setup payments are separate from your monthly subscription.</p>
     </fieldset>`;
 
   const group = controls.querySelector("[data-plan-group]");
   const planBtns = [...group.querySelectorAll("[data-plan]")];
   const list = controls.querySelector("[data-addon-list]");
-  const posBox = controls.querySelector("[data-pos]");
-  const posNote = controls.querySelector("[data-pos-note]");
+  const splitBox = controls.querySelector("[data-split]");
 
   function renderAddons() {
     list.innerHTML = ADDONS.map((a) => {
-      const free = a.included && a.included.includes(state.plan);
-      const checked = free || state.addons.has(a.id);
-      const price = free ? "Included" : `${money(a.fee)}/mo`;
-      const extra = a.note ? `<small>${a.note}</small>` : "";
-      return `<label class="builder__addon ${free ? "is-free" : ""}">
-        <input type="checkbox" value="${a.id}" ${checked ? "checked" : ""} ${free ? "disabled" : ""} />
-        <span class="builder__addon-name">${a.name}${extra}</span>
-        <span class="builder__addon-price">${price}</span>
+      const inc = free(a, state.plan);
+      const checked = inc || state.addons.has(a.id);
+      const extra = inc ? `<small>Included with ${PLANS[state.plan].name}</small>` : a.note ? `<small>${esc(a.note)}</small>` : "";
+      return `<label class="builder__addon ${inc ? "is-free" : ""}">
+        <input type="checkbox" value="${a.id}" ${checked ? "checked" : ""} ${inc ? "disabled" : ""} />
+        <span class="builder__addon-name">${esc(a.name)}${extra}</span>
+        <span class="builder__addon-price">${inc ? "Included" : addonPrice(a)}</span>
       </label>`;
     }).join("");
-    const posOk = state.plan === "growth" || state.plan === "elite";
-    posBox.classList.toggle("is-off", !posOk);
-    posBox.querySelectorAll("input").forEach((i) => (i.disabled = !posOk));
-    posNote.textContent = posOk ? "Growth and Elite only. Processing fees are billed by Helcim." : "Available on Growth and Elite.";
-    if (!posOk) { state.readers = 0; state.terminals = 0; posBox.querySelectorAll("input").forEach((i) => (i.value = "0")); }
+  }
+
+  function renderSplit() {
+    const setup = PLANS[state.plan].setup;
+    splitBox.innerHTML = [1, ...TERMS.splitTerms].map((n) => {
+      const p = installments(setup, n);
+      const label = n === 1 ? "Pay in full" : `${n} monthly payments`;
+      const amt = n === 1 ? money(setup) : `${money(p.each)}/mo`;
+      return `<label class="builder__check"><input type="radio" name="split" value="${n}" ${state.split === n ? "checked" : ""} /> <span>${label} <small>${amt}</small></span></label>`;
+    }).join("");
   }
 
   function render() {
     const plan = PLANS[state.plan];
-    let addonMonthly = 0;
-    let addonSetup = 0;
-    const lines = [];
-    ADDONS.forEach((a) => {
-      const free = a.included && a.included.includes(state.plan);
-      if (free || !state.addons.has(a.id)) return;
-      addonMonthly += a.fee;
-      addonSetup += a.setup || 0;
-      lines.push([a.name, `${money(a.fee)}/mo`]);
-    });
-    const posMonthly = state.readers * POS.reader + state.terminals * POS.terminal;
-    if (posMonthly) lines.push(["Card terminals", `${money(posMonthly)}/mo`]);
-
-    const discount = state.ach ? 0.02 : 0;
-    const setupPlan = plan.setup * (1 - discount);
-    const prepay = state.annual ? plan.fee * 10 * (1 - discount) : 0;
-    const monthly = (state.annual ? 0 : plan.fee) + addonMonthly + posMonthly;
-    const dueToday = setupPlan + addonSetup + prepay;
-    const yearOne = dueToday + monthly * 12;
-    const saved = (plan.setup * discount) + (state.annual ? plan.fee * 10 * discount + plan.fee * 2 : 0);
+    const e = estimate({ plan: state.plan, addons: [...state.addons], basicPos: state.basicPos, smartPos: state.smartPos, split: state.split });
+    const incAddons = ADDONS.filter((a) => free(a, state.plan)).map((a) => a.name);
+    const splitLine = e.pay.n === 1
+      ? `${money(plan.setup)} setup, paid in full.`
+      : `First of ${e.pay.n} setup payments of ${money(e.pay.each)}${e.pay.last !== e.pay.each ? ` (last one ${money(e.pay.last)})` : ""}, then one a month.`;
 
     summary.innerHTML = `
       <p class="builder__eyebrow">Your estimate</p>
-      <div class="builder__total"><span>${money(monthly)}</span><small>/month${state.annual ? " after prepay" : ""}</small></div>
+      <div class="builder__total"><span>${money(e.monthly)}</span><small>/month after launch</small></div>
       <ul class="builder__lines">
-        <li><span>${plan.name} plan ${state.annual ? "(prepaid, 10 months for 12)" : ""}</span><span>${state.annual ? money(prepay) : money(plan.fee) + "/mo"}</span></li>
-        ${lines.map(([n, v]) => `<li><span>${n}</span><span>${v}</span></li>`).join("")}
-        ${["growth", "elite"].includes(state.plan) ? "<li class=\"is-free\"><span>Juniper or Grove, Reputation Monitoring</span><span>Included</span></li>" : ""}
+        <li><span>${plan.name} plan</span><span>${money(plan.fee)}/mo</span></li>
+        ${e.lines.map(([n, v]) => `<li><span>${esc(n)}</span><span>${v}</span></li>`).join("")}
+        ${incAddons.length ? `<li class="is-free"><span>${esc(incAddons.join(", "))}</span><span>Included</span></li>` : ""}
       </ul>
       ${includesHTML(state.plan)}
       <div class="builder__due">
-        <div><span>Due at signing</span><b>${money(dueToday)}</b></div>
-        <p>${money(setupPlan)} setup${addonSetup ? ` + ${money(addonSetup)} add-on setup` : ""}${state.annual ? ` + ${money(prepay)} prepaid plan fee` : ""}. Split the plan setup fee over 3, 6, or 12 months if you prefer.</p>
+        <div><span>Due at signing</span><b>${money(e.dueAtSigning)}</b></div>
+        <p>${splitLine} Your monthly subscription starts only when your website launches.</p>
       </div>
-      <p class="builder__year">First year, all in: about <b>${money(yearOne)}</b>${saved ? ` <span class="builder__save">You save about ${money(saved)}</span>` : ""}</p>
-      <button class="builder__cta" data-modal-trigger aria-haspopup="dialog">Talk through this plan →</button>
-      <p class="builder__fine">Estimate only. Portal pricing, ad spend, store sales fees, and card processing fees are billed separately where noted. Your agreement confirms the final numbers.</p>`;
+      <p class="builder__year">First year, all in: about <b>${money(e.firstYear)}</b>${e.quotes ? ", plus custom-quote items" : ""}</p>
+      <button class="builder__cta" data-demo-trigger aria-haspopup="dialog">Get your free demo →</button>
+      <p class="builder__fine">Estimate only. Every plan is month-to-month. ${plan.maxPages ? "" : esc(PAGES_NOTE.replace(/^\*/, "")) + " "}${state.plan === "elite" ? esc(CUSTOM_SCOPE_NOTE) + " " : ""}Ad spend, card processing fees and approved third-party costs are billed separately. If you cancel early, the rest of any setup balance is due. There is no cancellation penalty. Your agreement confirms the final numbers.</p>`;
   }
 
-  controls.addEventListener("change", (e) => {
-    const t = e.target;
-    if (t.closest("[data-addon-list]")) { t.checked ? state.addons.add(t.value) : state.addons.delete(t.value); }
-    else if (t.dataset.pay === "annual") state.annual = t.checked;
-    else if (t.dataset.pay === "ach") state.ach = t.checked;
-    render();
-  });
   function selectPlan(key, focus) {
     if (!PLANS[key]) return;
     state.plan = key;
@@ -154,6 +161,7 @@ export function initPlanBuilder() {
       if (on && focus) b.focus();
     });
     renderAddons();
+    renderSplit();
     render();
   }
 
@@ -171,6 +179,12 @@ export function initPlanBuilder() {
     selectPlan(PLAN_ORDER[(next + n) % n], true);
   });
 
+  controls.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.closest("[data-addon-list]")) t.checked ? state.addons.add(t.value) : state.addons.delete(t.value);
+    else if (t.name === "split") state.split = Number(t.value);
+    render();
+  });
   controls.addEventListener("input", (e) => {
     const k = e.target.dataset.posInput;
     if (!k) return;
@@ -179,5 +193,6 @@ export function initPlanBuilder() {
   });
 
   renderAddons();
+  renderSplit();
   render();
 }

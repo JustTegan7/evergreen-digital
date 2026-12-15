@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Evergreen Digital" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
-    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-latin-500-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin-500-normal.woff2" crossorigin />
     <link rel="stylesheet" href="/css/styles.css" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0JSYKGG8L"></script>
@@ -89,9 +89,8 @@
             <a class="btn-primary" href="/#contact">Contact us</a>
           </div>
 
-          <form class="cm-form" data-campaign-show="open" data-campaign-form action="https://formspree.io/f/mzdjabqr" method="POST" hidden>
-            <input type="hidden" name="_subject" value="Community Initiative application" />
-            <input type="hidden" name="_next" value="https://www.evergreendigitalco.com/thank-you.html" />
+          <form class="cm-form" data-campaign-show="open" data-campaign-form data-lead-form action="/api/lead" method="POST" hidden>
+            <input type="hidden" name="form_placement" value="community_application" />
             <input type="hidden" name="form_type" value="community-application" />
             <input type="hidden" name="campaign" value="community-2026" />
             <input class="cm-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />

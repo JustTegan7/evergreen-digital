@@ -208,7 +208,7 @@ const PAGES = [
       "Google Business Profile management on Elite",
     ],
     faqs: [
-      { q: "Can leads go straight to my phone?", a: "Yes. Quote requests can come to you by email and text. Our Lead CRM and routing add-on tracks every lead and sends it to the right person, so nothing goes cold." },
+      { q: "Can leads go straight to my phone?", a: "Yes. Quote requests can come to you by email and text. Want every lead in one tracker with follow-up reminders? Ask about Grove, our CRM, sold as a separate subscription." },
       { q: "Do I need to write the content?", a: "No. We write your service and area pages after a short call about the work you do and the jobs you want more of." },
       FAQ_PRICE,
       FAQ_LOCAL("Everett"),

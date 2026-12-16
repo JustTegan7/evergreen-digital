@@ -20,6 +20,7 @@
 "use strict";
 
 import { leadAttribution } from "./lead.js";
+import { COPY } from "./offer.js";
 
 const STATUS = {
   pass: { icon: "✓", label: "Good" },
@@ -196,7 +197,7 @@ function fullView(r) {
             ? `<button class="btn-primary" data-modal-trigger aria-haspopup="dialog">Book a Free Call →</button>`
             : `<a class="btn-primary" href="/#contact">Book a Free Call →</a>`
         }
-        <a class="audit-cta__alt" href="/#services">See plans from $30/mo</a>
+        <a class="audit-cta__alt" href="/#services">See plans from ${COPY.from}</a>
       </div>
       <button class="audit-again" type="button">Check a different site</button>
     </div>`;

@@ -13,7 +13,11 @@
  *
  * Change something HERE, run `npm run pages` and `npm test`. Hand-built pages
  * (index.html, trades/, game-shops/) are checked by the test, which tells you
- * exactly which line to update.
+ * exactly which line to update. *
+ * Approved January 2027 implementation plan (owner decisions, Dec 2026) that
+ * go beyond MSA v4.0 until the agreement is revised:
+ *   - Lead CRM and routing add-on ($299/mo) retired. MSA section 4 still lists it.
+ *   - POS terminals available on every plan; setup covered by the website setup fee.
  */
 
 export const PLANS = {
@@ -89,7 +93,6 @@ export const featureList = (key) => {
 export const ADDONS = [
   { id: "sms", name: "SMS and email marketing", fee: 149, note: "Elite includes email marketing as defined in your order form" },
   { id: "rep", name: "Reputation management", fee: 149, included: ["elite"] },
-  { id: "crm", name: "Lead CRM and routing", fee: 299 },
   { id: "ads", name: "Google Ads management", fee: 350, note: "Excludes ad spend, which is billed by Google" },
   { id: "shop", name: "eCommerce storefront", fee: 149, pctOfSales: 2.5, note: "Plus 2.5% of processed sales" },
   { id: "portal", name: "Custom business portal", fee: 199, from: true, note: "Starting price, final price set by scope" },
@@ -97,8 +100,12 @@ export const ADDONS = [
   { id: "dev", name: "Advanced custom development", fee: null },
 ];
 
-// Rented, not purchased. Returned after cancellation. Per device per month.
+// Owner-approved Jan 2027 plan. Available on every plan. Rented, not purchased:
+// Evergreen keeps ownership and the client returns the device on cancellation.
+// Initial installation and configuration are covered by the website setup fee
+// within agreed scope. Per device per month. Key `basic` = Regular terminal.
 export const POS = { basic: 20, smart: 30 };
+export const POS_NAMES = { basic: "Regular POS terminal", smart: "Smart POS terminal" };
 
 export const TERMS = {
   monthToMonth: true, // every plan
@@ -142,6 +149,12 @@ export const RETIRED = [
   "included with Growth and Elite",
   "Included with Growth and Elite",
   "Reputation Monitoring",
+  "Lead CRM", // retired Jan 2027 plan; Grove is sold separately
+  "2 to 3 weeks",
+  "2–3 weeks",
+  "plans from $30",
+  "social management",
+  "Basic POS terminal", // now "Regular POS terminal" (avoids clashing with the Basic plan)
 ];
 
 /* ── Ready-made copy ──────────────────────────────────────────────────────── */

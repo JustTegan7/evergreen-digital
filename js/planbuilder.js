@@ -88,8 +88,8 @@ export function initPlanBuilder() {
       <legend>2. Add what you need</legend>
       <div class="builder__addons" data-addon-list></div>
       <div class="builder__pos" data-pos>
-        <p><b>POS terminals</b> <small>Rented, not purchased. Card processing fees are separate.</small></p>
-        <label>Basic POS terminal <small>${money(POS.basic)}/mo each</small>
+        <p><b>POS terminals</b> <small>Available on every plan. Rented, not purchased, returned if you cancel. Setup is covered by your setup fee. Card processing fees are separate.</small></p>
+        <label>Regular POS terminal <small>${money(POS.basic)}/mo each</small>
           <input type="number" min="0" max="10" value="0" data-pos-input="basicPos" /></label>
         <label>Smart POS terminal <small>${money(POS.smart)}/mo each</small>
           <input type="number" min="0" max="10" value="0" data-pos-input="smartPos" /></label>

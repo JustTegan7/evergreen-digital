@@ -205,3 +205,61 @@ test("/starter/ stays unlisted: noindex and not in the sitemap", () => {
   assert.match(starter, /<meta name="robots" content="noindex/);
   assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8"), /\/starter\//);
 });
+
+/* ── Jan 2027 plan: Phase 1 corrections ────────────────────────────────── */
+
+test("retired Lead CRM add-on is gone from offer.js, the builder and the generator", () => {
+  assert.ok(!ADDONS.some((a) => /crm/i.test(a.id) || /crm/i.test(a.name)), "CRM add-on still in ADDONS");
+  assert.ok(!ADDONS.some((a) => a.fee === 299), "$299 add-on still in ADDONS");
+  const gen = fs.readFileSync(path.join(ROOT, "scripts/build-landing-pages.mjs"), "utf8");
+  assert.doesNotMatch(gen, /Lead CRM|\$299/);
+});
+
+test("monthly prices inside site JS match offer.js", () => {
+  const bad = [];
+  for (const f of fs.readdirSync(path.join(ROOT, "js")).filter((f) => f.endsWith(".js") && f !== "offer.js")) {
+    const text = fs.readFileSync(path.join(ROOT, "js", f), "utf8");
+    for (const m of text.matchAll(/\$([\d,]+)\s*\/\s*mo\b/g)) if (!monthly.has(num(m[1]))) bad.push(`js/${f}:${lineOf(text, m.index)} $${m[1]}/mo`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test("POS: offered on any plan, priced from offer.js, never limited to Growth and Elite", () => {
+  assert.deepEqual(POS, { basic: 20, smart: 30 });
+  const bad = [];
+  for (const { rel, text } of pages)
+    for (const m of text.matchAll(/POS[^.<]{0,80}(Growth (and|&amp;|&) Elite only|only on Growth)/gi)) bad.push(`${rel}:${lineOf(text, m.index)} "${m[0]}"`);
+  assert.deepEqual(bad, []);
+  const home = pages.find((p) => p.rel === "index.html").text;
+  assert.match(home, /\$20<span>\/mo per regular POS terminal/);
+  assert.match(home, /Smart POS terminals are \$30\/mo each/);
+});
+
+test("delivery estimate matches TERMS.launchEstimate (one to two weeks)", () => {
+  assert.match(TERMS.launchEstimate, /^one to two weeks after signing, payment/);
+  const bad = [];
+  for (const { rel, text } of pages)
+    for (const m of text.matchAll(/\b(\d|one|two|three)\s*(?:to|–|-)\s*(\d|two|three|four)\s+weeks/gi))
+      if (!(/^(1|one)$/i.test(m[1]) && /^(2|two)$/i.test(m[2]))) bad.push(`${rel}:${lineOf(text, m.index)} "${m[0]}"`);
+  assert.deepEqual(bad, []);
+});
+
+test("software (Grove, Juniper) is never described as included in a plan", () => {
+  const bad = [];
+  for (const { rel, text } of pages)
+    for (const m of text.matchAll(/(Grove|Juniper)[^.<]{0,60}\b(included|includes|free with)\b/gi))
+      if (!/not included/i.test(m[0])) bad.push(`${rel}:${lineOf(text, m.index)} "${m[0]}"`);
+  assert.deepEqual(bad, []);
+});
+
+test("sitemap lists only real, indexable pages", () => {
+  const xml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+  const bad = [];
+  for (const [, loc] of xml.matchAll(/<loc>https:\/\/www\.evergreendigitalco\.com(\/[^<]*)<\/loc>/g)) {
+    const rel = loc.endsWith("/") ? loc.slice(1) + "index.html" : loc.slice(1);
+    const file = path.join(ROOT, rel || "index.html");
+    if (!fs.existsSync(file)) { bad.push(`${loc} missing`); continue; }
+    if (/<meta name="robots" content="noindex/.test(fs.readFileSync(file, "utf8"))) bad.push(`${loc} is noindex`);
+  }
+  assert.deepEqual(bad, []);
+});

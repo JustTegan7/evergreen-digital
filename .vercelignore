@@ -3,4 +3,5 @@ docs/
 scripts/
 .github/
 README.md
+tests/browser/
 .env.example

@@ -12,6 +12,7 @@
     "demos": "node scripts/build-demos.mjs",
     "css": "node scripts/build-css.mjs",
     "community": "node scripts/build-community.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser/onboarding.mjs"
   }
 }

@@ -20,7 +20,7 @@ export class Refused extends Error {
 }
 
 /* ── Requests ── */
-const deployed = () => !!process.env.VERCEL;
+const deployed = () => envName() !== "local";
 
 /** Links always point at the live site in production, and at the same preview or local address otherwise. */
 export const origin = (req) => (envName() === "production" ? "https://www.evergreendigitalco.com" : `${deployed() ? "https" : "http"}://${req.headers.host}`);

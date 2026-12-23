@@ -7,6 +7,8 @@
 
    Tests and the local preview swap in an in-memory version with useBackend(). */
 
+import { AsyncLocalStorage } from "node:async_hooks";
+
 const SCHEMA = [
   `create table if not exists onboarding_clients (
     id uuid primary key, env text not null, business text not null, contact_name text not null, contact_email text not null,
@@ -71,5 +73,13 @@ export async function store() {
   return backend;
 }
 
-/** Previews, production and local runs never see each other's records, even on one database. */
-export const envName = () => process.env.VERCEL_ENV || "local";
+/* Which copy of the site is answering, worked out from its address, so it does not depend on
+   Vercel's optional system variables. Production, previews and local runs never see each
+   other's records, even on one database. */
+const current = new AsyncLocalStorage();
+export function onSite(req, run) {
+  const host = String(req.headers.host ?? "").toLowerCase();
+  const env = /^(www\.)?evergreendigitalco\.com$/.test(host) ? "production" : /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host) ? "local" : "preview";
+  return current.run(env, run);
+}
+export const envName = () => current.getStore() ?? "preview";

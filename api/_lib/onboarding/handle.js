@@ -1,9 +1,9 @@
 /* handle.js, one wrapper for both endpoints: errors become short codes, and nothing private is logged. */
 import { send } from "../support.js";
-import { NotSetUp } from "./backend.js";
+import { NotSetUp, onSite } from "./backend.js";
 import { Refused } from "./core.js";
 
-export const handle = (run) => async (req, res) => {
+export const handle = (run) => (req, res) => onSite(req, async () => {
   res.setHeader("x-robots-tag", "noindex");
   res.setHeader("referrer-policy", "no-referrer");
   try {
@@ -17,4 +17,4 @@ export const handle = (run) => async (req, res) => {
     console.error("[onboarding] failed", err?.name, err?.code ?? "");
     send(res, 500, { error: "server" });
   }
-};
+});

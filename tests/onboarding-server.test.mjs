@@ -23,25 +23,27 @@ after(() => server.close());
 
 /** A pretend browser with its own cookies. */
 let ip = 1;
-function browser() {
-  const jar = {}, from = `10.0.0.${ip++}`;
+const local = () => base.slice(7);
+function browser(host = local()) {
+  const jar = {}, cookies = [], from = `10.0.0.${ip++}`;
   const go = (path) => async (action, body, { headers = {}, raw, query = "" } = {}) => {
-    const res = await fetch(`${base}${path}?action=${action}${query}`, {
-      method: body === undefined ? "GET" : "POST",
-      headers: { origin: base, "x-evergreen": "1", "x-real-ip": from, cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join("; "), ...headers },
-      body: body === undefined ? undefined : raw ? body : JSON.stringify(body),
+    const { res, bytes } = await new Promise((done, fail) => {
+      const r = http.request(`${base}${path}?action=${action}${query}`, {
+        method: body === undefined ? "GET" : "POST",
+        headers: { host, origin: `http${host === local() ? "" : "s"}://${host}`, "x-evergreen": "1", "x-real-ip": from, cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join("; "), ...headers },
+      }, async (res) => { const parts = []; for await (const p of res) parts.push(p); done({ res, bytes: Buffer.concat(parts) }); });
+      r.on("error", fail); r.end(body === undefined ? undefined : raw ? body : JSON.stringify(body));
     });
-    for (const c of res.headers.getSetCookie()) { const [k, v] = c.split(";")[0].split("="); jar[k] = v; }
-    const bytes = Buffer.from(await res.arrayBuffer());
+    for (const c of res.headers["set-cookie"] ?? []) { cookies.push(c); const [k, v] = c.split(";")[0].split("="); jar[k] = v; }
     let out = {}; try { out = JSON.parse(bytes); } catch { /* a file */ }
-    return { status: res.status, headers: res.headers, bytes, ...out };
+    return { status: res.statusCode, headers: new Headers(Object.entries(res.headers).map(([k, v]) => [k, String(v)])), bytes, ...out };
   };
   const c = go("/api/onboarding");
-  return { jar, client: c, staff: go("/api/onboarding-staff"), upload: (category, name, bytes) => c("upload", bytes, { raw: true, headers: { "content-type": "application/octet-stream", "x-file-category": category, "x-file-name": encodeURIComponent(name) } }) };
+  return { jar, cookies, client: c, staff: go("/api/onboarding-staff"), upload: (category, name, bytes) => c("upload", bytes, { raw: true, headers: { "content-type": "application/octet-stream", "x-file-category": category, "x-file-name": encodeURIComponent(name) } }) };
 }
 const tokenIn = (link, key) => link.split(`#${key}=`)[1];
-async function signIn(email = "tegan@evergreendigitalco.com") {
-  const b = browser();
+async function signIn(email = "tegan@evergreendigitalco.com", host) {
+  const b = browser(host);
   await b.staff("login", { email });
   const mail = outbox.findLast((m) => m.to[0] === email);
   assert.equal((await b.staff("verify", { token: tokenIn(mail.html.match(/href="([^"]+)"/)[1], "login") })).status, 200);
@@ -242,16 +244,20 @@ test("review, reopen, resubmit with the same reference, and delete for good", as
   assert.equal((await again.client("open", {})).active, false);
 });
 
-test("previews and production never share records, and production links use the live address", async () => {
-  const { id, token } = await invited();
-  process.env.VERCEL_ENV = "production";
-  try {
-    assert.equal((await browser().client("open", { token })).active, false);
-    const team = await signIn();
-    assert.equal((await team.staff("list")).clients.length, 0);
-    assert.equal((await team.staff("client", undefined, { query: `&id=${id}` })).status, 404);
-    assert.match((await team.staff("create", NEW)).link, /^https:\/\/www\.evergreendigitalco\.com\/onboarding\/#invite=[\w-]{43}$/);
-  } finally { delete process.env.VERCEL_ENV; }
+test("previews and production never share records, with or without Vercel's system variables", async () => {
+  const LIVE = "www.evergreendigitalco.com", PREVIEW = "evergreen-digital-git-x-evergreendigital.vercel.app";
+  const live = await signIn("tegan@evergreendigitalco.com", LIVE), preview = await signIn("tegan@evergreendigitalco.com", PREVIEW);
+  const made = await live.staff("create", NEW), draft = await preview.staff("create", NEW);
+  assert.match(made.link, /^https:\/\/www\.evergreendigitalco\.com\/onboarding\/#invite=[\w-]{43}$/);
+  assert.ok(draft.link.startsWith(`https://${PREVIEW}/onboarding/#invite=`));
+  assert.deepEqual((await live.staff("list")).clients.map((c) => c.id), [made.id]);
+  assert.equal((await live.staff("client", undefined, { query: `&id=${draft.id}` })).status, 404);
+  assert.equal((await browser(PREVIEW).client("open", { token: tokenIn(made.link, "invite") })).active, false);
+  const c = browser(LIVE);
+  assert.equal((await c.client("open", { token: tokenIn(made.link, "invite") })).active, true);
+  for (const cookie of [...c.cookies, ...live.cookies]) assert.match(cookie, /^__Host-eg_\w+=[\w-]{43}; Path=\/; HttpOnly; SameSite=Strict; Max-Age=\d+; Secure$/);
+  assert.match(outbox.findLast((m) => m.html.includes(LIVE)).subject, /^Your Evergreen/);
+  assert.match(outbox.findLast((m) => m.html.includes(PREVIEW)).subject, /^\[TEST\]/);
 });
 
 test("raw links and sign-in links are never stored", async () => {

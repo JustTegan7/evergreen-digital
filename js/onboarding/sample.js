@@ -9,7 +9,7 @@ const ctx = {
 };
 export const SAMPLE = { ctx };
 
-const BLANK = { ...ctx, business: "Juniper Lane Studio", hasDemo: false, scope: [], plan: { status: "proposed", tier: "Basic", addOns: [] }, prefill: { businessName: "Juniper Lane Studio", contactName: "Riley Chen", contactEmail: "riley@example.com" } };
+const BLANK = { ...ctx, business: "Larkspur Studio", hasDemo: false, scope: [], plan: { status: "proposed", tier: "Basic", addOns: [] }, prefill: { businessName: "Larkspur Studio", contactName: "Riley Chen", contactEmail: "riley@example.com" } };
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const online = () => { if (!navigator.onLine) throw new Error("offline"); };

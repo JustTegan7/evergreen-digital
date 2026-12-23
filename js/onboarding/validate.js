@@ -222,7 +222,7 @@ export function reviewFlags(answers, fileList = [], ctx = {}) {
     const v = answers[field.id];
     if (isUnknown(v)) add("unknown", field.id, field.label);
     else if (field.type === "check" && v && field.flag) add("help", field.id, field.label);
-    else if (field.options) for (const x of field.options) if (x.flag && toArray(v).includes(x.value)) add("help", field.id, `${field.label} ${x.label}`);
+    else if (field.options) for (const x of field.options) if (x.flag && toArray(v).includes(x.value)) add("help", field.id, `${field.short ?? field.label} ${x.label}`);
     if (field.type === "list" && Array.isArray(v)) v.forEach((row, i) => {
       if (Object.values(row?.hours ?? {}).some((d) => d.state === "unknown")) add("unknown", `${field.id}.${i}.hours`, `${row.name || "Location " + (i + 1)}: hours not confirmed`);
       if (field.id === "locations" && !Object.keys(row?.hours ?? {}).length) add("missing", `${field.id}.${i}.hours`, `${row.name || "Location " + (i + 1)}: no hours given`);

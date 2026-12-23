@@ -195,3 +195,29 @@ input[type=checkbox], input[type=radio] { flex: none; width: 20px; height: 20px;
   .btn:active { transform: none; }
   .btn, .group > summary::after, .rail__menu summary::after { transition-property: background-color; }
 }
+.plain__body .after { margin-top: var(--space-6); }
+
+/* ── Team page (/onboarding/staff/) ── */
+.team { max-width: 960px; }
+.team__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.team__bar > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.team__me { color: var(--color-moss); font-size: 14px; overflow-wrap: anywhere; }
+.team__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.team__top { gap: var(--space-6); }
+.team__form { display: grid; gap: var(--space-6); max-width: 620px; margin-top: var(--space-6); }
+.team__form .btn { justify-self: start; }
+.team > section { border-top: 1px solid var(--color-border); padding: var(--space-8) 0; }
+.team > section h2 { font-size: 26px; }
+.team__answers > h2, .team__manage > h2, .team__follow { margin-bottom: var(--space-5); }
+.team .facts li { overflow-wrap: anywhere; }
+.team__follow li { padding: var(--space-2) 0 var(--space-2) var(--space-4); border-left: 2px solid var(--color-copper); }
+.team__file { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-1) 0; }
+.team__file img { flex: none; width: 56px; height: 56px; object-fit: contain; background: #fff; border: 1px solid var(--color-border); }
+.clients { margin-top: var(--space-6); border-top: 1px solid var(--color-border); }
+.client { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-4); width: 100%; padding: var(--space-4) 0; text-align: left; font-size: 16px; color: var(--color-text); border-bottom: 1px solid var(--color-border); }
+.client__name { font-family: var(--font-display); font-size: 21px; overflow-wrap: anywhere; }
+.client__state { font-weight: 600; font-size: 15px; }
+.client__state[data-new] { color: var(--color-copper-dark); }
+.client .hint { grid-column: 1 / -1; }
+@media (hover: hover) and (pointer: fine) { .client:hover .client__name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } }
+@media print { .team__bar, .team__top, .team__manage { display: none !important; } .answers { break-inside: auto; } }

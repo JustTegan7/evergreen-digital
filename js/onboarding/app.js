@@ -1,15 +1,18 @@
-/* app.js, runs the private onboarding page.
+/* app.js, runs the private onboarding page at /onboarding/.
 
-   Safety gate: until the Grove connection ships, the live site always shows the
-   "link isn't active" screen. The sample preview only opens on localhost and on
-   Vercel preview addresses (…/onboarding/#sample or #sample-blank).
+   A client arrives with a private link (…/onboarding/#invite=…). The invite is removed from
+   the address at once and swapped for a session cookie, so a refresh keeps working.
+   The sample preview only opens on localhost and Vercel preview addresses
+   (…/onboarding/#sample or #sample-blank) and never reaches the server.
 
-   A store does the talking to the server: open, save, upload, updateFile,
-   removeFile, submit. Swap in the real one in openStore() once it exists. */
+   A store does the talking: open, save, upload, updateFile, removeFile, submit.
+   See server-store.js (real) and sample.js (pretend). */
 
 import { SCHEMA_VERSION, STEPS, MAX } from "./schema.js";
 import { activeFields, cleanAnswers, hasUnsavable, stepById, validate } from "./validate.js";
-import { bytes, fieldView, h, readable } from "./fields.js";
+import { fieldView, h } from "./fields.js";
+import { serverStore } from "./server-store.js";
+import { answerSections } from "./summary.js";
 
 const root = document.getElementById("onboarding");
 const FALLBACK = { name: "Evergreen", email: "hello@evergreendigitalco.com" };
@@ -26,24 +29,34 @@ async function openStore() {
   if (hash) history.replaceState(null, "", location.pathname);
   const preview = ["localhost", "127.0.0.1"].includes(location.hostname) || location.hostname.endsWith(".vercel.app");
   if (preview && /^#sample(-blank)?$/.test(hash)) return (await import("./sample.js")).sampleStore(hash === "#sample-blank" ? "blank" : "shop");
-  return null;
+  return serverStore(hash.match(/^#invite=([\w-]+)$/)?.[1]);
 }
 
-(async () => {
+let settled = false; // becomes true once the first screen is up, so opening the form saves nothing
+
+async function start() {
   try {
-    store = await openStore();
-    if (!store) return unavailable();
     const opened = await store.open();
+    if (opened.submitted) return alreadySent(opened.submitted.reference);
     ctx = opened.ctx;
-    answers = { ...ctx.prefill, ...opened.draft?.answers };
-    revision = opened.draft?.revision ?? 0;
-    for (const f of opened.draft?.files ?? []) uploads.push({ ...f, status: "done", progress: 100 });
-    if (opened.draft?.step) { reached = opened.draft.reached ?? 0; go(opened.draft.step, opened.draft.field); } else welcome();
+    const { draft } = opened;
+    answers = { ...(draft ? draft.answers : ctx.prefill) };
+    revision = draft?.revision ?? 0;
+    for (const f of draft?.files ?? []) uploads.push({ ...f, status: "done", progress: 100 });
+    if (draft?.step) { reached = draft.reached; go(draft.step, draft.field); } else welcome();
+    settled = true;
   } catch (err) {
+    if (err.code === "link") return unavailable();
     console.error("[onboarding] could not open");
-    unavailable();
+    screen("We couldn't open your page",
+      h("p", {}, "This is usually a connection problem, and nothing you saved is lost."),
+      button("Try again", (e) => { e.currentTarget.disabled = true; start(); }),
+      h("p", { class: "after" }, "Still stuck? Email ", mail(), "."));
   }
-})();
+}
+openStore().then((s) => { store = s; start(); });
+// A second link pasted into the same tab only changes the part after #, which does not reload the page.
+addEventListener("hashchange", () => { if (/^#(invite=|sample)/.test(location.hash)) location.reload(); });
 
 const contact = () => ctx?.projectContact ?? FALLBACK;
 const mail = (words = contact().email) => h("a", { href: `mailto:${contact().email}` }, words);
@@ -67,6 +80,28 @@ function unavailable() {
     h("p", {}, "Email us at ", mail(), "."));
 }
 
+function alreadySent(reference) {
+  submitted = true;
+  screen("We already have your answers",
+    h("p", {}, "Your onboarding form has been sent, so there's nothing more to do here. We'll be in touch if anything is missing."),
+    h("p", { class: "receipt" }, "Reference ", h("strong", {}, reference)),
+    h("p", {}, "Need to change something? Email ", mail(), "."));
+}
+
+/** The server has said no more saving from this page. Explains why and what to do. */
+function halt(code) {
+  dirty = false; clearTimeout(timer);
+  if (code === "submitted") return location.reload();
+  submitted = true; // nothing left to warn about when leaving
+  if (code === "conflict") return screen("This form was updated somewhere else",
+    h("p", {}, "A newer version was saved from another window or device. Load it to carry on from there. The last change you made on this page may not be included."),
+    button("Load the latest version", () => location.reload())).focus();
+  screen("Please open your link again",
+    h("p", {}, "This page was open for a while without changes, or your link was replaced. Everything marked as saved is still there."),
+    h("p", {}, "Open the link from your Evergreen contact to carry on. If it no longer works, email ", mail(), ".")).focus();
+}
+const HALTS = ["conflict", "expired", "submitted"];
+
 /* ── Welcome ── */
 function welcome() {
   const first = (ctx.prefill?.contactName ?? "").split(" ")[0];
@@ -86,7 +121,7 @@ function welcome() {
 }
 
 /* ── Saving ── */
-let dirty = false, saving = null, timer = 0, retryIn = 2000, held = false;
+let dirty = false, saving = null, timer = 0, retryIn = 2000, held = false, saveId = null, lastBody = "";
 const status = h("span", { class: "status", role: "status" });
 function say(text, bad) { status.textContent = text; status.classList.toggle("is-bad", !!bad); }
 
@@ -100,16 +135,22 @@ async function flush() {
   if (saving) { await saving; return dirty ? flush() : true; }
   if (!dirty) return true;
   dirty = false;
-  saving = store.save({ schemaVersion: SCHEMA_VERSION, revision, answers: cleanAnswers(answers, ctx), step: current, reached, field: lastField })
+  const body = { schemaVersion: SCHEMA_VERSION, revision, answers: cleanAnswers(answers, ctx), step: current, reached, field: lastField };
+  // Repeating the very same save keeps its id, so the server can tell a retry from a second window.
+  const same = JSON.stringify(body);
+  if (same !== lastBody) { saveId = crypto.randomUUID(); lastBody = same; }
+  let stop = null;
+  saving = store.save({ ...body, saveId })
     .then((out) => {
       revision = out.revision; retryIn = 2000;
       // Badly formatted answers are left out of the save, so don't claim they were kept.
       held = hasUnsavable(answers, ctx);
       return true;
     })
-    .catch(() => { dirty = true; return false; });
+    .catch((err) => { dirty = true; if (HALTS.includes(err.code)) stop = err.code; return false; });
   const ok = await saving;
   saving = null;
+  if (stop) { halt(stop); return false; }
   if (!ok) {
     say("Not saved yet. Check your connection. We'll keep trying.", true);
     timer = setTimeout(flush, retryIn); retryIn = Math.min(retryIn * 2, 30000);
@@ -163,7 +204,11 @@ async function send(f) {
     const { id } = await store.upload(f.file, f.category, (p) => { f.progress = p; tell(); });
     if (f.gone) return store.removeFile(id).catch(() => {});
     Object.assign(f, { id, status: "done" });
-  } catch { Object.assign(f, { status: "failed", message: "This didn't upload. Check your connection." }); }
+  } catch (err) {
+    if (HALTS.includes(err.code)) return halt(err.code);
+    // "file" means the server looked at it and said no, so trying again won't help.
+    Object.assign(f, err.code === "file" ? { status: "rejected", message: err.message } : { status: "failed", message: "This didn't upload. Check your connection." });
+  }
   tell();
 }
 const added = (category) => uploads.filter((f) => f.status === "done" && (!category || f.category === category));
@@ -174,8 +219,9 @@ const indexOf = (id) => STEPS.findIndex((s) => s.id === id);
 function go(id, field, push = true) {
   current = id; reached = Math.max(reached, indexOf(id)); watchers = [];
   if (push) history.pushState({ step: id }, "", location.pathname);
+  if (!field) lastField = null;
   drawStep(field);
-  if (store && dirty) flush();
+  if (settled) { changed(); flush(); } // remembers the step, so the link reopens here
 }
 addEventListener("popstate", (e) => { if (submitted || !store) return; if (e.state?.step) go(e.state.step, null, false); else welcome(); });
 
@@ -291,23 +337,10 @@ function fileSummary() {
   return box;
 }
 
-function answerSummary() {
-  const clean = cleanAnswers(answers, ctx);
-  const errors = validate(answers, ctx);
-  return h("div", {}, STEPS.filter((s) => s.id !== "review").map((s) => {
-    const rows = activeFields(answers, ctx, s.id).flatMap(({ field }) => {
-      if (field.type === "files") {
-        const mine = added(field.category);
-        return mine.length ? [h("dt", {}, field.label.replace(/^Upload (your |a )?/, "").replace(/^./, (c) => c.toUpperCase())), h("dd", {}, h("ul", {}, mine.map((f) => h("li", {}, `${f.name} (${bytes(f.size)}${f.kind ? ", " + f.kind.toLowerCase() : ""})`))))] : [];
-      }
-      const problem = errors.find((e) => e.path === field.id || e.path.startsWith(field.id + "."));
-      const v = clean[field.id];
-      if (v === undefined && !problem) return [];
-      return [h("dt", {}, field.label), h("dd", {}, v !== undefined && readable(field, v, ctx), problem && h("p", { class: "error" }, problem.path === field.id ? problem.message : `${problem.label}: ${problem.message}`))];
-    });
-    return h("section", { class: "answers" }, h("div", { class: "answers__head" }, h("h3", {}, s.title), h("button", { type: "button", class: "link", "aria-label": `Edit ${s.title.toLowerCase()}`, onclick: () => go(s.id) }, "Edit")), h("dl", {}, rows));
-  }));
-}
+const answerSummary = () => answerSections(answers, ctx, {
+  files: added(), errors: validate(answers, ctx),
+  action: (s) => h("button", { type: "button", class: "link", "aria-label": `Edit ${s.title.toLowerCase()}`, onclick: () => go(s.id) }, "Edit"),
+});
 
 /* ── Sending ── */
 let sending = false;
@@ -324,11 +357,13 @@ async function submit(summary, btn) {
   sending = true; btn.disabled = true; btn.textContent = "Sending";
   try {
     if (!(await flush())) throw new Error("not saved");
-    const { reference } = await store.submit({ schemaVersion: SCHEMA_VERSION, revision, answers: cleanAnswers(answers, ctx), files: added().map((f) => f.id) });
+    const { reference } = await store.submit({ schemaVersion: SCHEMA_VERSION, revision, answers: cleanAnswers(answers, ctx) });
     if (!reference) throw new Error("no receipt");
     submitted = true;
     receipt(reference);
-  } catch {
+  } catch (err) {
+    if (HALTS.includes(err.code)) return halt(err.code);
+    if (!summary.isConnected) return; // another screen has already explained what happened
     summary.hidden = false;
     summary.replaceChildren(h("h2", {}, "That didn't send"), h("p", {}, "Your answers are still here. Check your connection and try again. If it keeps happening, email ", mail(), "."));
     summary.focus();

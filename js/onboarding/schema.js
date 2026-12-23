@@ -1,5 +1,5 @@
 /* schema.js, the client onboarding questions as plain data.
-   No DOM, no network, no dependencies, so Grove can use the same definition.
+   No DOM, no network, no dependencies, so the browser and the server share one definition.
    Rules that act on this data live in validate.js.
 
    Field keys
@@ -7,6 +7,7 @@
      type      text | textarea | email | emails | tel | url | domain | date | single | multi | list | files | check
      req       true when required (only counts while the field is showing)
      when      condition for showing the field (see visible() in validate.js)
+     short     clearer name for the team's follow-up list
      unsure    label of an explicit "not sure" choice, saved as { unknown: true } and flagged for review
      pub       "public"  = meant for the website
                "private" = only for the Evergreen team
@@ -386,7 +387,7 @@ export const STEPS = [
         multi("legalPages", "Which of these do you already have?", [
           o("privacy", "Privacy policy"), o("terms", "Terms"), o("returns", "Returns policy"), o("other", "Other notices"),
           o("none", "None yet", { flag: true, alone: true }), UNSURE,
-        ], R),
+        ], { ...R, short: "Privacy and legal pages they already have:" }),
       ] },
     ],
   },
@@ -425,7 +426,7 @@ export const STEPS = [
   },
 ];
 
-/* ── Files. Mirrors packages/core/src/files.ts in Grove, which has the final say. ── */
+/* ── Files. 4 MB keeps uploads under Vercel's request size limit. The server also checks the contents. ── */
 export const FILE_MAX_BYTES = 4 * 1024 * 1024;
 const IMAGES = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", heic: "image/heic" };
 const DOCS = {

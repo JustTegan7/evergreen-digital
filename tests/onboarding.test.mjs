@@ -40,7 +40,7 @@ test("the schema is sound: eight steps, unique ids, conditions point backwards a
       if (field.fields) { const inner = new Map(); for (const sub of field.fields) { check(sub.when, inner); inner.set(sub.id, sub); } }
     }
   }
-  assert.deepEqual(JSON.parse(JSON.stringify(STEPS)), STEPS, "plain data, so Grove can load it");
+  assert.deepEqual(JSON.parse(JSON.stringify(STEPS)), STEPS, "plain data, so the server can load it");
 });
 
 test("the smallest complete form passes, with no logo and unknowns flagged", () => {
@@ -176,10 +176,12 @@ test("the sample fixture only uses real questions and reserved example addresses
 });
 
 test("the private page has no trackers, inline code or indexing, and no em dashes in its copy", () => {
-  const html = fs.readFileSync(new URL("../onboarding/index.html", import.meta.url), "utf8");
-  assert.doesNotMatch(html, /googletagmanager|calendly|gtag|<script(?![^>]*src=)|style="/i);
-  assert.match(html, /noindex/); assert.match(html, /no-referrer/);
-  for (const file of ["schema", "validate", "app", "sample", "fields"]) {
+  for (const page of ["../onboarding/index.html", "../onboarding/staff/index.html"]) {
+    const html = fs.readFileSync(new URL(page, import.meta.url), "utf8");
+    assert.doesNotMatch(html, /googletagmanager|calendly|gtag|<script(?![^>]*src=)|style="/i);
+    assert.match(html, /noindex/); assert.match(html, /no-referrer/);
+  }
+  for (const file of ["schema", "validate", "app", "sample", "fields", "server-store", "summary", "staff"]) {
     const js = fs.readFileSync(new URL(`../js/onboarding/${file}.js`, import.meta.url), "utf8");
     assert.doesNotMatch(js, /\u2014/, file);
     assert.doesNotMatch(js, /localStorage|sessionStorage|innerHTML|document\.cookie/, file);

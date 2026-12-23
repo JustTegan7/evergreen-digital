@@ -2,17 +2,25 @@
   "name": "evergreen-digital",
   "private": true,
   "type": "module",
-  "description": "Evergreen Digital marketing site. Static HTML/CSS/JS plus two Vercel serverless functions in /api. No dependencies.",
+  "description": "Evergreen Digital marketing site. Static HTML/CSS/JS plus Vercel functions in /api. The only dependencies are the two storage clients used by client onboarding.",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
+    "dev:onboarding": "node scripts/onboarding-dev.mjs",
     "pages": "node scripts/build-landing-pages.mjs",
     "demos": "node scripts/build-demos.mjs",
     "css": "node scripts/build-css.mjs",
     "community": "node scripts/build-community.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser/onboarding.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2",
+    "@vercel/blob": "3.0.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4"
   }
 }

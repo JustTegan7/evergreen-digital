@@ -1,4 +1,5 @@
-/* Walks the sample onboarding in a real browser, with the live security headers applied.
+/* Walks onboarding in a real browser, with the live security headers applied: first the sample,
+   then the real thing (team link, client, second device, submission, team page) on an in-memory server.
    Not part of npm test, since the site itself has no dependencies.
    Usage: npm i --no-save playwright && npx playwright install chromium && npm run test:browser
    Set SHOTS=folder to save screenshots. */
@@ -8,8 +9,10 @@ import fs from "node:fs";
 import { chromium } from "playwright";
 
 const PORT = 3111, BASE = `http://localhost:${PORT}`, SHOTS = process.env.SHOTS;
-const server = spawn("node", ["scripts/dev-server.mjs"], { env: { ...process.env, PORT }, stdio: "ignore" });
-await new Promise((r) => setTimeout(r, 700));
+const server = spawn("node", ["scripts/onboarding-dev.mjs"], { env: { ...process.env, PORT }, stdio: ["ignore", "pipe", "inherit"] });
+let printed = "";
+server.stdout.on("data", (d) => { printed += d; });
+while (!printed.includes("dev server")) await new Promise((r) => setTimeout(r, 100));
 const rule = JSON.parse(fs.readFileSync("vercel.json", "utf8")).headers.find((x) => x.source === "/onboarding(.*)");
 const headers = Object.fromEntries(rule.headers.map((x) => [x.key.toLowerCase(), x.value]));
 const browser = await chromium.launch();
@@ -18,11 +21,11 @@ const problems = [], outside = [];
 async function open(hash, viewport = { width: 1280, height: 900 }, touch = false) {
   const context = await browser.newContext({ viewport, hasTouch: touch, isMobile: touch });
   const page = await context.newPage();
-  page.on("console", (m) => { if (m.type() === "error" && !/ERR_INTERNET_DISCONNECTED/.test(m.text())) problems.push(m.text()); });
+  page.on("console", (m) => { if (m.type() === "error" && !/ERR_INTERNET_DISCONNECTED|status of (401|409|422)/.test(m.text())) problems.push(m.text()); });
   page.on("pageerror", (e) => problems.push(String(e)));
   page.on("request", (r) => { if (!r.url().startsWith(BASE) && !r.url().startsWith("blob:")) outside.push(r.url()); });
-  await page.route("**/onboarding/", async (route) => { const res = await route.fetch(); await route.fulfill({ response: res, headers: { ...res.headers(), ...headers } }); });
-  await page.goto(`${BASE}/onboarding/${hash}`);
+  await page.route(/\/onboarding\/(staff\/)?$/, async (route) => { const res = await route.fetch(); await route.fulfill({ response: res, headers: { ...res.headers(), ...headers } }); });
+  await page.goto(hash.startsWith("http") ? hash : `${BASE}/onboarding/${hash}`);
   await page.waitForSelector("h1");
   return { page, context };
 }
@@ -45,7 +48,7 @@ try {
     if (!hash) await shot(page, "inactive", false);
     await context.close();
   }
-  step("no invite, or any invite today, shows a neutral screen and clears the address");
+  step("no invite, or an unknown one, shows a neutral screen and clears the address");
 
   const { page: p, context } = await open("#sample");
   await shot(p, "welcome", false);
@@ -211,6 +214,91 @@ try {
     await c.close();
   }
   step("phones and tablets: no side scrolling, long and non-Latin text, 44px targets");
+
+  /* ── The real thing ── */
+  const { page: t, context: tc } = await open(`${BASE}/onboarding/staff/`);
+  await shot(t, "team-signin", false);
+  await t.getByLabel("Your Evergreen email").fill("tegan@evergreendigitalco.com");
+  await t.getByRole("button", { name: "Email me" }).click();
+  await t.getByText("Check your email").waitFor();
+  await t.goto(printed.match(/http\S+#login=\S+/)[0]);
+  await t.getByRole("button", { name: "New client link" }).waitFor();
+  assert.ok(!t.url().includes("login"));
+  await t.getByRole("button", { name: "Check setup" }).click();
+  await t.getByText("File storage: working").waitFor();
+  await t.getByRole("button", { name: "New client link" }).click();
+  await t.getByLabel("Business name").fill("Cedar & <i>Fern</i> Games");
+  await t.getByLabel("Contact name").fill("Sam Lee"); await t.getByLabel("Contact email").fill("sam@example.com");
+  await t.getByLabel("Plan", { exact: true }).selectOption("Growth");
+  await shot(t, "team-new");
+  await t.getByRole("button", { name: "Create link" }).click();
+  const link = await t.getByLabel("Client link").inputValue();
+  await shot(t, "team-link", false);
+  step("team: one-time sign-in, setup check, new client link");
+
+  const { page: a, context: ac } = await open(link);
+  assert.ok(!a.url().includes("invite"));
+  assert.match(await a.innerText("main"), /Your proposed plan[\s\S]*Growth/);
+  await a.getByRole("button", { name: "Get started" }).click();
+  assert.equal(await field(a, "businessName").locator("input").inputValue(), "Cedar & <i>Fern</i> Games");
+  await a.locator("[data-path=industry] select").selectOption("retail");
+  await fill(a, "description", "Games and gifts."); await fill(a, "publicEmail", "hello@cedar.example.com");
+  await next(a);
+  await pick(a, "siteStatus", "No"); await fill(a, "whyNow", "First site"); await fill(a, "lookFeel", "Warm"); await pick(a, "goals", "trust"); await pick(a, "primaryAction", "Shop"); await next(a);
+  await pick(a, "brandStatus", "Partly"); await pick(a, "logoPlan", "exactly");
+  await field(a, "files_logo").locator("input[type=file]").setInputFiles([{ name: "logo.png", mimeType: "image/png", buffer: png }, { name: "fake.png", mimeType: "image/png", buffer: Buffer.from("not a picture") }]);
+  await a.waitForSelector(".file[data-status=done]"); await a.waitForSelector(".file[data-status=rejected]");
+  assert.match(await a.locator(".file[data-status=rejected]").innerText(), /contents don't match/);
+  await a.getByLabel("What is logo.png?").selectOption("Main");
+  await a.waitForFunction(() => document.querySelector(".status").textContent === "Saved");
+  await a.reload(); await a.waitForSelector("h1");
+  assert.equal(await h1(a), "Brand and artwork");
+  assert.match(await field(a, "files_logo").locator(".files").innerText(), /logo\.png/);
+  step("client: private link, real save and upload, fake image refused, refresh keeps everything");
+
+  const { page: b, context: bc } = await open(link, { width: 390, height: 780 }, true);
+  assert.equal(await h1(b), "Brand and artwork");
+  assert.ok(await field(b, "brandStatus").locator("input").nth(1).isChecked());
+  await pick(b, "copyPlan", "A mix"); await b.waitForFunction(() => document.querySelector(".status").textContent === "Saved");
+  await pick(a, "copyPlan", "I'll provide it");
+  await a.getByRole("button", { name: "Load the latest version" }).click();
+  await a.locator("[data-path=copyPlan]").waitFor();
+  assert.ok(await field(a, "copyPlan").locator(".choice", { hasText: "A mix" }).locator("input").isChecked());
+  step("second device picks up where the first left off, and neither can overwrite the other");
+
+  await next(a); await pick(a, "accessModel", "Online only"); await next(a);
+  await fill(a, "offerings", "Games"); await fill(a, "topOfferings", "Retro"); await pick(a, "pricing", "Exact"); await next(a);
+  await pick(a, "domainPlan", "Not sure"); await pick(a, "legalPages", "None yet"); await next(a);
+  await pick(a, "assetState", "everything"); await next(a);
+  for (const c of ["confirmAccurate", "confirmRights", "confirmUse", "confirmPrivate"]) await field(a, c).locator("input").check();
+  await a.getByRole("button", { name: "Send to Evergreen" }).click();
+  await a.waitForSelector(".receipt");
+  assert.equal(await h1(a), "Thank you, Sam.");
+  const ref = await a.locator(".receipt strong").innerText();
+  await a.reload(); await a.waitForSelector(".receipt");
+  assert.equal(await h1(a), "We already have your answers");
+  await pick(b, "copyPlan", "I'll provide it"); await b.waitForSelector(".receipt");
+  assert.match(printed, /Onboarding submitted: Cedar/);
+  step("client: submitted once, receipt survives a refresh, the other device is told");
+
+  await t.goto(printed.match(/http\S+#client=\S+/)[0]);
+  await t.getByText(ref).waitFor();
+  const seen = await t.innerText("main");
+  for (const s of ["Cedar & <i>Fern</i> Games", "Ready to review", "Follow up on", "logo.png", "First site", "Private"]) assert.ok(seen.includes(s), s);
+  const [dl] = await Promise.all([t.waitForEvent("download"), t.getByRole("link", { name: "logo.png" }).click()]);
+  assert.deepEqual(fs.readFileSync(await dl.path()), png);
+  await t.waitForFunction(() => document.querySelector(".team__file img")?.naturalWidth === 1);
+  await shot(t, "team-client");
+  await t.getByRole("button", { name: "Mark reviewed" }).click(); await t.getByText(/Reviewed by tegan/).waitFor();
+  await t.getByRole("button", { name: "All clients" }).click(); await t.locator(".client").waitFor();
+  await shot(t, "team-list", false);
+  await t.setViewportSize({ width: 320, height: 700 }); await noSideScroll(t, "team list");
+  await t.locator(".client").click(); await t.getByText(ref).waitFor(); await noSideScroll(t, "team client");
+  await t.getByRole("button", { name: "Delete everything" }).click();
+  await t.getByRole("button", { name: "Press again to delete" }).click(); await t.getByText("No clients yet").waitFor();
+  await t.getByRole("button", { name: "Sign out" }).click(); await t.getByLabel("Your Evergreen email").waitFor();
+  await Promise.all([tc.close(), ac.close(), bc.close()]);
+  step("team: email link opens the submission, file downloads intact, review, delete, sign out");
 
   assert.deepEqual(outside, [], "no requests to other sites");
   assert.deepEqual(problems, [], "no console or security policy errors");
